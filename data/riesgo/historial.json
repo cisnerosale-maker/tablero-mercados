@@ -333,7 +333,7 @@
    "eeuu": {
     "fecha_datos": "2026-11-27",
     "val": 62.1,
-    "sen": 39.7,
+    "sen": 36.7,
     "postura": "Normal",
     "ind": {
      "pe_fwd": [
@@ -363,10 +363,6 @@
      "credito": [
       -3.5,
       56.1
-     ],
-     "volatilidad": [
-      23.81,
-      56.8
      ],
      "revisiones": [
       2.399,
