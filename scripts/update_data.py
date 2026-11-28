@@ -588,6 +588,12 @@ def fetch_rosario(items: dict, errors: list, history: dict):
         for key, patron in GRANOS_ROSARIO.items():
             m = re.search(patron + r"\s*(?:\(.*?\))?\s*\$?\s*([\d\.]+(?:,\d{1,2})?|S/C)", text, re.I)
             precio = parse_numero_ar(m.group(1)) if m else None
+            estimado = False
+            if precio is None and m:
+                # Sin cotización: la Cámara publica un precio estimado "S/C (E) $748.475,00" (girasol y sorgo suelen venir así)
+                e = re.search(patron + r"\s*S/C\s*\(E\)\s*\$\s*([\d\.]+(?:,\d{1,2})?)", text, re.I)
+                precio = parse_numero_ar(e.group(1)) if e else None
+                estimado = precio is not None
             if precio is None:
                 continue
             encontrados += 1
@@ -596,6 +602,8 @@ def fetch_rosario(items: dict, errors: list, history: dict):
             st = series_stats(sorted(h.items()), 0)
             ros = {"ars_tn": st.get("valor"), "var_pct": st.get("var_pct"), "fecha": fecha,
                    "prom_anio": st.get("prom_anio"), "usd_tn": round(precio / mayorista, 1) if mayorista else None}
+            if estimado:
+                ros["estimado"] = True
             items.setdefault(key, item(NOMBRES_GRANO.get(key, key), "US$/tn", "—"))["rosario"] = ros
         if not encontrados:
             raise ValueError("no se encontraron precios en la página (¿cambió el formato o no hubo pizarra?)")
