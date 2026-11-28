@@ -558,7 +558,9 @@ def merval_usd(items: dict, raw_yahoo: dict, dolares: dict, errors: list):
 
 
 # ----------------------------------------------------------------- Pizarra Rosario
-GRANOS_ROSARIO = {"soja": "Soja", "maiz": "Ma[ií]z", "trigo": "Trigo"}
+GRANOS_ROSARIO = {"soja": "Soja", "maiz": "Ma[ií]z", "trigo": "Trigo", "girasol": "Girasol", "sorgo": "Sorgo"}
+# girasol y sorgo no tienen tarjeta en el tablero: se guardan para la web de previas (existencias)
+NOMBRES_GRANO = {"soja": "Soja", "maiz": "Maíz", "trigo": "Trigo", "girasol": "Girasol", "sorgo": "Sorgo"}
 
 
 def parse_numero_ar(s: str):
@@ -594,7 +596,7 @@ def fetch_rosario(items: dict, errors: list, history: dict):
             st = series_stats(sorted(h.items()), 0)
             ros = {"ars_tn": st.get("valor"), "var_pct": st.get("var_pct"), "fecha": fecha,
                    "prom_anio": st.get("prom_anio"), "usd_tn": round(precio / mayorista, 1) if mayorista else None}
-            items.setdefault(key, item(key, "US$/tn", "—"))["rosario"] = ros
+            items.setdefault(key, item(NOMBRES_GRANO.get(key, key), "US$/tn", "—"))["rosario"] = ros
         if not encontrados:
             raise ValueError("no se encontraron precios en la página (¿cambió el formato o no hubo pizarra?)")
     except Exception as e:
