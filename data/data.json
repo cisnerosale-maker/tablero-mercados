@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-28T12:11-03:00",
+ "actualizado": "2026-11-28T12:14-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
@@ -3536,6 +3536,32 @@
    ],
    "tem": 1.6,
    "tea": 21.05
+  },
+  "girasol": {
+   "nombre": "Girasol",
+   "unidad": "US$/tn",
+   "fuente": "—",
+   "rosario": {
+    "ars_tn": 748475.0,
+    "var_pct": null,
+    "fecha": "2026-11-26",
+    "prom_anio": 748475.0,
+    "usd_tn": 466.3,
+    "estimado": true
+   }
+  },
+  "sorgo": {
+   "nombre": "Sorgo",
+   "unidad": "US$/tn",
+   "fuente": "—",
+   "rosario": {
+    "ars_tn": 289500.0,
+    "var_pct": null,
+    "fecha": "2026-11-26",
+    "prom_anio": 289500.0,
+    "usd_tn": 180.4,
+    "estimado": true
+   }
   },
   "riesgo_ar": {
    "nombre": "Riesgo país Argentina",
