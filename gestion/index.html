@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Gestión de Inversiones · Alejandro Cisneros</title>
+<link rel="icon" type="image/svg+xml" href="../assets/icono.svg?v=1">
+<link rel="apple-touch-icon" href="../assets/icono-180.png?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --bg: #E9EEF4; --surface: #FFFFFF; --sunken: #F1F5F9; --ink: #14202C; --muted: #52657A; --line: #CFDAE6;
+  --accent: #1F5E8C; --brand: #1F3864; --up: #1E7A4C; --down: #B42318; --warn: #A15C07; --bar: #2a78d6;
+  --verde: #1E7A4C; --amarilla: #B7791F; --roja: #B42318;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --f-data: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0D1724; --surface: #142131; --sunken: #111C2A; --ink: #E3ECF5; --muted: #93A6BA; --line: #26374B;
+    --accent: #6FB2E6; --brand: #8DBDEB; --up: #5CC795; --down: #F27B6F; --warn: #F0A43A; --bar: #3987e5;
+    --verde: #5CC795; --amarilla: #F0C04A; --roja: #F27B6F;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.45;
+  padding: max(18px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 70px max(14px, env(safe-area-inset-left));
+}
+.wrap { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+h1, h2, h3 { font-family: var(--f-display); margin: 0; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(24px, 4vw, 34px); font-weight: 700; color: var(--brand); }
+h2 { font-size: 19px; font-weight: 700; }
+h3 { font-size: 15.5px; font-weight: 700; }
+.muted { color: var(--muted); }
+[hidden] { display: none !important; }
+a { color: var(--accent); }
+p { margin: 0; }
+
+header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px 24px; }
+.marca { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; color: var(--brand); }
+nav.tabs { display: flex; flex-wrap: wrap; gap: 3px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 4px; }
+nav.tabs a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 13.5px; padding: 6px 10px; border-radius: 5px; white-space: nowrap; }
+nav.tabs a[aria-current="page"] { background: var(--brand); color: #fff; }
+@media (prefers-color-scheme: dark) { nav.tabs a[aria-current="page"] { color: #0D1724; } }
+
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.between { justify-content: space-between; }
+button.btn, label.btn, a.btn { font: inherit; font-size: 13.5px; font-weight: 600; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 6px 11px; border-radius: 6px; cursor: pointer; display: inline-block; }
+button.btn.primary, a.btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+@media (prefers-color-scheme: dark) { button.btn.primary { color: #0D1724; } }
+button.btn.sm, a.btn.sm { font-size: 12.5px; padding: 3px 8px; }
+button.btn.danger { color: var(--down); }
+button.btn:disabled { opacity: .5; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+a.btn { text-decoration: none; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 3px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 3px; }
+.seg button { font: inherit; font-size: 13.5px; font-weight: 600; border: 0; background: transparent; color: var(--muted); padding: 5px 10px; border-radius: 5px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--sunken); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+
+input.in, select.in, textarea.in { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 5px; background: var(--sunken); color: var(--ink); min-width: 0; }
+input.in.n { font-family: var(--f-data); text-align: right; width: 100px; }
+textarea.in { width: 100%; min-height: 70px; resize: vertical; }
+label.f { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); font-weight: 600; }
+label.f > .in { font-weight: 400; }
+.form { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px 12px; }
+.form .full { grid-column: 1 / -1; }
+
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.kpi .k { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.kpi .v { font-family: var(--f-data); font-size: 19px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi .s { font-size: 12px; color: var(--muted); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 14px; }
+.note { font-size: 12.5px; color: var(--muted); }
+.banner { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--warn); padding: 10px 14px; border-radius: 6px; }
+.banner.ok { border-left-color: var(--up); }
+
+table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.t th, table.t td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; vertical-align: top; }
+table.t th:first-child, table.t td:first-child, table.t .l { text-align: left; }
+table.t th { color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; vertical-align: bottom; }
+table.t td { font-family: var(--f-data); font-variant-numeric: tabular-nums; }
+table.t td.txt { font-family: var(--f-body); white-space: normal; }
+table.t tr.clic { cursor: pointer; }
+table.t tr.clic:hover td { background: var(--sunken); }
+table.t tr.tot td { background: var(--sunken); font-weight: 700; }
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.sticky th:first-child, .sticky td:first-child { position: sticky; left: 0; background: var(--surface); z-index: 1; }
+.up { color: var(--up); } .down { color: var(--down); } .warn { color: var(--warn); }
+.tk { font-family: var(--f-body); font-weight: 600; }
+.tk small { display: block; font-weight: 400; color: var(--muted); font-size: 11px; max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
+.tag { display: inline-block; font-family: var(--f-body); font-size: 11px; font-weight: 600; padding: 0 6px; border-radius: 3px; border: 1px solid var(--line); color: var(--muted); margin: 1px 2px 1px 0; white-space: nowrap; }
+.tag.r { color: var(--down); border-color: currentColor; }
+.tag.a { color: var(--warn); border-color: currentColor; }
+.tag.v { color: var(--up); border-color: currentColor; }
+.tag.i { color: var(--accent); border-color: currentColor; }
+.tags { white-space: normal; min-width: 180px; max-width: 360px; font-family: var(--f-body); }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: middle; margin-right: 4px; background: var(--line); }
+.dot.verde { background: var(--verde); } .dot.amarilla { background: var(--amarilla); } .dot.roja { background: var(--roja); }
+.pbar { position: relative; height: 8px; background: var(--sunken); border-radius: 4px; min-width: 70px; margin-top: 3px; }
+.pbar .fi { position: absolute; left: 0; top: 0; bottom: 0; background: var(--bar); border-radius: 4px; }
+.pbar .fi.a { background: var(--warn); } .pbar .fi.r { background: var(--down); }
+.pbar .mk { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--ink); opacity: .55; }
+
+ul.al { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+ul.al li.r { color: var(--down); } ul.al li.a { color: var(--warn); } ul.al li.v { color: var(--up); }
+ul.al li a { color: inherit; }
+.dl { display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; font-size: 14px; }
+.dl dt { color: var(--muted); } .dl dd { margin: 0; font-family: var(--f-data); }
+.dict { font-family: var(--f-display); font-size: 22px; font-weight: 700; padding: 8px 12px; border-radius: 6px; border: 2px solid currentColor; display: inline-block; }
+.ok { color: var(--up); } .no { color: var(--down); }
+details.box { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+details.box summary { cursor: pointer; font-weight: 600; }
+.lock { max-width: 460px; margin: 30px auto; }
+.lock input[type=password] { font: inherit; width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--sunken); color: var(--ink); }
+#barGuardar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 2px solid var(--warn); padding: 10px max(14px, env(safe-area-inset-left)) max(10px, env(safe-area-inset-bottom)); display: flex; gap: 10px; align-items: center; justify-content: center; z-index: 5; flex-wrap: wrap; }
+.tarea { display: grid; grid-template-columns: 96px 1fr auto; gap: 6px 10px; align-items: start; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.tarea .fe { font-family: var(--f-data); font-size: 13px; }
+.tarea.venc .fe { color: var(--down); font-weight: 600; }
+.tarea.hecha { opacity: .65; }
+.tarea ol { margin: 4px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+.cond td input, .cond td select { width: 100%; }
+@media (max-width: 640px) { .tarea { grid-template-columns: 82px 1fr; } .tarea .acc { grid-column: 1 / -1; } }
+@media print {
+  body { background: #fff; padding: 0; font-size: 12px; }
+  nav.tabs, .noprint, #barGuardar, .banner, button { display: none !important; }
+  .card, details.box { border: 0; padding: 4px 0; break-inside: avoid; }
+  details.box > *:not(summary) { display: block !important; }
+  table.t { font-size: 10.5px; }
+  .scroll { overflow: visible; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="marca">Alejandro Cisneros · Reglamento de Inversiones v1.0</div>
+      <h1>Gestión de Inversiones</h1>
+    </div>
+    <nav class="tabs" id="nav" aria-label="Secciones" hidden>
+      <a href="#inicio">Inicio</a>
+      <a href="#evaluar">Evaluar entrada</a>
+      <a href="#movimientos">Movimientos</a>
+      <a href="#asignacion">Asignación</a>
+      <a href="#controles">Controles</a>
+      <a href="#parametros">Parámetros</a>
+      <a href="#ajustes">Ajustes</a>
+    </nav>
+  </header>
+
+  <div class="banner" id="banner" hidden></div>
+
+  <section class="card lock" id="lock" hidden>
+    <h2>Acceso</h2>
+    <p class="muted" id="lockTxt">Ingresá la misma contraseña de la Cartera del Tablero. Se pide una sola vez por aparato.</p>
+    <form id="lockForm" class="row" autocomplete="off">
+      <input type="password" id="pw" placeholder="Contraseña" aria-label="Contraseña" autocomplete="current-password">
+      <label class="note"><input type="checkbox" id="pwRec" checked> Recordar en este aparato</label>
+      <button class="btn primary" type="submit">Entrar</button>
+    </form>
+    <p class="note" id="lockMsg" role="status"></p>
+  </section>
+
+  <main id="main" hidden></main>
+</div>
+<div id="barGuardar" hidden>
+  <span id="barTxt">Hay cambios sin guardar.</span>
+  <button class="btn primary" id="btnGuardar" type="button">Guardar cambios</button>
+</div>
+<script src="../assets/exportar.js?v=2"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

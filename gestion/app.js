@@ -1,0 +1,929 @@
+/* Gestión de Inversiones — aplica el Reglamento de Inversiones v1.0.
+   Lee la Cartera del Tablero (cantidades cifradas, precios y ratios) y guarda sus propios datos
+   cifrados con la misma contraseña en data/gestion/gestion.enc.json. */
+(function () {
+  "use strict";
+  const REPO = "cisnerosale-maker/tablero-mercados";
+  const BASE = "../";
+  const F_G = "data/gestion/gestion.enc.json", F_C = "data/cartera/cartera.enc.json", F_T = "data/gestion/tickers.json";
+  const LK = { key: "cartera.key", salt: "cartera.salt", gh: "cartera.gh", cborr: "cartera.borrador", gborr: "gestion.borrador", vista: "gestion.vista" };
+  const BROKERS = ["IOL", "PPI", "IBKR"];
+  const ACC = new Set(["Acción argentina", "Acción EEUU", "CEDEAR"]);
+  const CATS = ["ÍNDICE", "CORE", "CERCA DE CORE", "CÍCLICAS", "RIESGO", "TURNAROUND", "ARGENTINA", "APUESTA"];
+  const CARRIL = { "CORE": "Calidad", "CERCA DE CORE": "Calidad", "CÍCLICAS": "Oportunidad", "RIESGO": "Oportunidad", "TURNAROUND": "Oportunidad", "APUESTA": "Oportunidad", "ARGENTINA": "Calidad", "ÍNDICE": "—" };
+  const MOTIVOS = ["Entrada nueva", "Ampliación bajo nivel de compra", "Segundo / tercer tramo", "Recorte por peso", "Toma de ganancia por valuación", "Tesis rota", "Estancamiento", "Rotación", "Renta fija por TIR objetivo o vencimiento", "Aviso de posición chica", "Liquidez / colocación", "Otro"];
+  const TIPOS_COND = ["Calidad", "Crecimiento", "Cobertura", "Revaluación de múltiplo", "Dividendo / recompras", "Ciclo", "Turnaround", "Otro"];
+  const MULT = [["p", "Precio (US$)"], ["l", "P/E LTM"], ["n", "P/E NTM"], ["e", "EV/EBITDA LTM"]];
+  const COLORES = { verde: "Verde", amarilla: "Amarilla", roja: "Roja" };
+  const PASOS = {
+    Semanal: ["Correr la lista SEGUIMIENTO NIVELES de TIKR (o mirar la pantalla Inicio).", "Revisar señales de ampliación (precio o múltiplo debajo del nivel de compra).", "Revisar señales de venta por valuación (objetivo base u optimista).", "Mirar las fechas de balance próximas y las noticias importantes.", "Si no hay señales, no se opera."],
+    Mensual: ["Actualizar cantidades en la Cartera y conciliar con los movimientos.", "Comparar cada peso con su tope de compra y de recorte; ejecutar recortes.", "Controlar los topes globales y la liquidez mínima.", "Revisar avisos de posición chica y excepciones próximas a vencer.", "Guardar los indicadores de cumplimiento (se guardan al marcar este control como hecho).", "Renovar cauciones y colocaciones de liquidez."],
+    Trimestral: ["Comparar los resultados con las condiciones de la tesis.", "Revisar el guidance y cómo viene cumpliendo la gerencia.", "Actualizar el Valuador: valor intrínseco, escenarios y TIR base.", "Actualizar objetivos vigentes de venta y nivel de compra.", "Registrar la revisión en la ficha con el color de la tesis.", "Ver si corresponde un cambio de categoría."],
+    Anual: ["Calcular el rendimiento del año en USD y compararlo con 15% y con SPY.", "Revisar posiciones estancadas (6 trimestres sin avance).", "Revisar categorías, excepciones vencidas y cantidad de posiciones.", "Analizar qué motivos de compra y venta dieron mejor resultado.", "Decidir cambios al reglamento y subir la versión."],
+    "Transición": ["Abrir cada posición con aviso «Sin tesis».", "Escribir la tesis de mantenimiento con el precio de hoy.", "Empezar por las posiciones más grandes."],
+    "Excepción": ["Ver si el límite sigue excedido.", "Decidir: mantener con nueva fecha, reducir o vender."]
+  };
+
+  const $ = id => document.getElementById(id);
+  const ls = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
+    del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const ok = x => x != null && isFinite(x);
+  const fmt = (n, d = 2) => !ok(n) ? "—" : Number(n).toLocaleString("es-AR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const pc = (x, d = 1) => !ok(x) ? "—" : fmt(x * 100, d) + "%";
+  const pcs = (x, d = 1) => !ok(x) ? "—" : (x > 0 ? "+" : "") + fmt(x * 100, d) + "%";
+  const pcc = (x, d = 1) => !ok(x) ? '<span class="muted">—</span>' : `<span class="${x > 0.00005 ? "up" : x < -0.00005 ? "down" : ""}">${pcs(x, d)}</span>`;
+  const usd = (n, d = 0) => !ok(n) ? "—" : "US$ " + fmt(n, d);
+  const mx = x => !ok(x) || x <= 0 ? '<span class="muted">—</span>' : fmt(x, 1) + "x";
+  const dmy = s => s ? s.slice(8, 10) + "/" + s.slice(5, 7) + "/" + s.slice(0, 4) : "—";
+  const qf = q => !q ? "0" : fmt(q, Math.abs(q % 1) > 1e-9 ? 4 : 0);
+  const num = v => { if (v == null) return null; const s = String(v).trim().replace(/\s/g, ""); if (!s) return null; const t = s.includes(",") ? s.replace(/\./g, "").replace(",", ".") : s; const n = Number(t); return isFinite(n) ? n : null; };
+  const vin = v => v == null || !isFinite(v) ? "" : String(Math.round(v * 10000) / 10000).replace(".", ",");
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  function hoy() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function addD(s, n) { const d = new Date(s + "T12:00:00"); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); }
+  function dias(a, b) { return Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5); }
+  const posKey = a => ((a.indice ? "SPY" : a.fund) || a.ticker).replace(/-/g, ".");
+
+  // ------------------------------------------------------------------ cifrado (igual que la Cartera)
+  const b64 = buf => { const u = new Uint8Array(buf); let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
+  const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const utf8b64 = s => b64(new TextEncoder().encode(s));
+  async function derivar(pw, salt, iter) {
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+    return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations: iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, true, ["encrypt", "decrypt"]);
+  }
+  async function descifrar(file, key) {
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(file.iv) }, key, unb64(file.ct));
+    return JSON.parse(new TextDecoder().decode(pt));
+  }
+  async function cifrar(obj, key, saltB64, iter) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(JSON.stringify(obj)));
+    return { v: 1, alg: "AES-GCM", kdf: "PBKDF2-SHA256", iter, salt: saltB64, iv: b64(iv), ct: b64(ct), actualizado: obj.actualizado };
+  }
+  async function guardarClave(key, salt) { const raw = await crypto.subtle.exportKey("raw", key); ls.set(LK.key, b64(raw)); ls.set(LK.salt, salt); }
+  async function claveGuardada(salt) {
+    const k = ls.get(LK.key), s = ls.get(LK.salt);
+    if (!k || s !== salt) return null;
+    try { return await crypto.subtle.importKey("raw", unb64(k), { name: "AES-GCM" }, true, ["encrypt", "decrypt"]); } catch (e) { return null; }
+  }
+
+  // ------------------------------------------------------------------ estado
+  let CFG, D, M, CENC, GENC, TK, KEY = null, GKEY_ALT = null, U = null, G = null, dirty = false, lockModo = "c";
+  const getJ = async (f, opt) => { const r = await fetch(BASE + f + "?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) { if (opt) return null; throw new Error(f + ": HTTP " + r.status); } return r.json(); };
+  const banner = (html, okb) => { const b = $("banner"); b.hidden = !html; b.className = "banner" + (okb ? " ok" : ""); b.innerHTML = html || ""; };
+
+  function gVacio() {
+    return {
+      v: 1, actualizado: new Date().toISOString(), inicio: hoy(),
+      params: {
+        topes: { "ÍNDICE": [20, 25], "CORE": [10, 12.5], "CERCA DE CORE": [7, 9], "CÍCLICAS": [5, 6.5], "RIESGO": [5, 6.5], "TURNAROUND": [5, 6.5], "ARGENTINA": [5, 6.5], "APUESTA": [3, 4] },
+        topes_activo: { BABA: [7, 9] },
+        globales: { sector: 25, energia_ar: 20, argentina: 40, argentina_meta: 35, soberanos: 20, emisor_ar: 8, china: 15, liquidez_min: 5, posiciones: 20, chica: 2 },
+        umbrales: { margen_calidad: 0, margen_calidad_flex: -5, flex_puntos: 3, margen_oportunidad: 25, rel_base: 1.8, rel_opt: 2.5, un_tramo: 2.2, tir_exigida: 15 },
+        salidas: { tir_escalon1: 4, tir_escalon2: 2, estancamiento_trim: 6, rotacion_puntos: 5, balance_aviso_dias: 14, revision_dias_post_balance: 3 },
+        temas: [{ nombre: "Capex en IA", tickers: ["GOOGL", "AMZN", "META", "TSM"] }, { nombre: "Bancos argentinos", tickers: ["GGAL", "BMA"] }],
+        liquidez_ids: ["FC:DEL.AHO.PLUS.A", "FC:FIMA.CPL.A", "FC:IOLDOLD"]
+      },
+      activos: {}, evaluaciones: [], tesis: {}, movimientos: [], excepciones: [], controles: {}, cumplimiento: []
+    };
+  }
+  function normalizarG(g) {
+    const v = gVacio();
+    const x = Object.assign(v, g || {});
+    x.params = Object.assign(v.params, (g || {}).params || {});
+    ["topes", "topes_activo", "globales", "umbrales", "salidas"].forEach(k => { x.params[k] = Object.assign({}, gVacio().params[k], ((g || {}).params || {})[k] || {}); });
+    ["activos", "tesis", "controles"].forEach(k => { x[k] = x[k] || {}; });
+    ["evaluaciones", "movimientos", "excepciones", "cumplimiento"].forEach(k => { x[k] = x[k] || []; });
+    return x;
+  }
+  function cambio(rerender = true) {
+    dirty = true; G.actualizado = new Date().toISOString();
+    ls.set(LK.gborr, JSON.stringify({ G, guardado: false }));
+    $("barGuardar").hidden = false;
+    $("barTxt").textContent = ls.get(LK.gh) ? "Hay cambios sin guardar." : "Hay cambios guardados solo en este aparato (falta la clave de GitHub en Ajustes).";
+    if (rerender) render();
+  }
+
+  // ------------------------------------------------------------------ arranque
+  async function iniciar() {
+    try {
+      [CFG, D] = await Promise.all([getJ("data/cartera/activos.json"), getJ("data/cartera/datos.json")]);
+      [M, CENC, GENC, TK] = await Promise.all([getJ("data/gestion/mercado.json", 1), getJ(F_C, 1), getJ(F_G, 1), getJ(F_T, 1)]);
+    } catch (e) { banner("No se pudieron leer los datos (" + esc(e.message) + "). Probá recargar en un rato."); return; }
+    if (!CENC) { banner("No se encontró la cartera cifrada del Tablero."); return; }
+    KEY = await claveGuardada(CENC.salt);
+    if (KEY) { try { await abrir(); return; } catch (e) { if (e.message === "G") return; KEY = null; } }
+    mostrarLock("c");
+  }
+  function mostrarLock(modo) {
+    lockModo = modo;
+    $("lockTxt").textContent = modo === "c" ? "Ingresá la misma contraseña de la Cartera del Tablero. Se pide una sola vez por aparato."
+      : "Los datos de Gestión están cifrados con una contraseña anterior de la Cartera. Ingresá esa contraseña anterior una vez: al guardar se pasan a la contraseña actual.";
+    $("lock").hidden = false; $("main").hidden = true; $("pw").focus();
+  }
+  async function abrir() {
+    let u = await descifrar(CENC, KEY);
+    try { const cb = JSON.parse(ls.get(LK.cborr) || "null"); if (cb && cb.U && (cb.U.actualizado || "") > (u.actualizado || "")) u = cb.U; } catch (e) {}
+    U = Object.assign({ cant: {}, cat: {}, efectivo: {} }, u);
+    let g = null;
+    if (GENC) {
+      const k = GKEY_ALT || (GENC.salt === CENC.salt ? KEY : null);
+      if (!k) { mostrarLock("g"); throw new Error("G"); }
+      try { g = await descifrar(GENC, k); } catch (e) { mostrarLock("g"); throw new Error("G"); }
+      if (GKEY_ALT) dirty = true;
+    }
+    G = normalizarG(g);
+    try {
+      const gb = JSON.parse(ls.get(LK.gborr) || "null");
+      if (gb && gb.G && (gb.G.actualizado || "") > (G.actualizado || "")) {
+        G = normalizarG(gb.G);
+        if (!gb.guardado) dirty = true;
+      } else if (gb) ls.del(LK.gborr);
+    } catch (e) {}
+    $("lock").hidden = true; $("main").hidden = false; $("nav").hidden = false;
+    const c1 = saldoInicio(), c2 = generarTrimestrales();
+    if (c1 || c2 || dirty) cambio(false);
+    if (c1) banner("Se cargaron tus posiciones actuales como <b>Saldo inicio</b> (" + G.movimientos.length + " movimientos). Tocá «Guardar cambios» para dejarlas registradas.", true);
+    window.addEventListener("hashchange", () => { banner(""); render(); window.scrollTo(0, 0); });
+    render();
+  }
+  $("lockForm").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    $("lockMsg").textContent = "Abriendo…";
+    try {
+      if (lockModo === "c") {
+        const key = await derivar($("pw").value, unb64(CENC.salt), CENC.iter);
+        await descifrar(CENC, key);
+        KEY = key;
+        if ($("pwRec").checked) await guardarClave(key, CENC.salt);
+      } else {
+        const key = await derivar($("pw").value, unb64(GENC.salt), GENC.iter);
+        await descifrar(GENC, key);
+        GKEY_ALT = key;
+      }
+      $("pw").value = ""; $("lockMsg").textContent = "";
+      await abrir();
+    } catch (e) { if (e.message !== "G") $("lockMsg").textContent = "Contraseña incorrecta."; else $("lockMsg").textContent = ""; }
+  });
+
+  // ------------------------------------------------------------------ cálculos de cartera (mismo criterio que la Cartera)
+  function fundDe(a) {
+    if (!ACC.has(a.tipo)) return null;
+    const key = a.indice ? "SPY" : a.fund;
+    const F = Object.assign({}, D.fundamentos[key] || {});
+    const C = (D.control || {})[key];
+    F.avisos = (F.avisos || []).slice();
+    if (C) {
+      const usar = Array.isArray(C.usar) ? C.usar : (C.usar ? ["pe_ltm", "pe_ntm", "ev_ebitda"] : []);
+      const ajuste = F.precio && C.precio ? F.precio / C.precio : 1;
+      usar.filter(k => C[k] != null).forEach(k => { F[k] = C[k] * ajuste; });
+    }
+    if (a.financiera) F.ev_ebitda = null;
+    return F;
+  }
+  function calc() {
+    const mep = D.dolar.mep;
+    const rows = [];
+    for (const a of CFG.activos) {
+      const qb = U.cant[a.id] || {};
+      const q = BROKERS.reduce((s, b) => s + (+qb[b] || 0), 0);
+      const p = D.precios[a.id] || {};
+      const div = a.por100 ? 100 : 1;
+      let vU = 0;
+      if (p.precio) vU = a.moneda === "ARS" ? q * p.precio / div / mep : q * p.precio / div;
+      rows.push({ a, qb, q, p, vU, tipo: a.tipo });
+    }
+    for (const b of BROKERS) for (const m of ["ARS", "USD"]) {
+      const amt = +((U.efectivo || {})[b] || {})[m] || 0;
+      rows.push({ a: { id: "EF:" + b + m, ticker: "Efectivo " + b + " " + m, tipo: "Efectivo", pais: "—", emisor: "" }, q: amt, qb: {}, p: {}, vU: m === "ARS" ? amt / mep : amt, tipo: "Efectivo" });
+    }
+    const total = rows.reduce((s, r) => s + r.vU, 0);
+    rows.forEach(r => { r.w = total ? r.vU / total : 0; });
+    const pos = {};
+    rows.filter(r => ACC.has(r.tipo)).forEach(r => {
+      const k = posKey(r.a);
+      const P = pos[k] || (pos[k] = { key: k, rows: [], vU: 0, w: 0, q: 0 });
+      P.rows.push(r); P.vU += r.vU; P.w += r.w; P.q += r.q;
+    });
+    Object.values(pos).forEach(P => {
+      const a0 = (P.rows.find(r => r.tipo === "CEDEAR") || P.rows.find(r => r.tipo === "Acción EEUU") || P.rows[0]).a;
+      P.a0 = a0; P.nombre = a0.empresa || a0.nombre; P.sector = a0.sector; P.pais = a0.pais;
+      P.energia = P.rows.some(r => r.a.energia_ar); P.financiera = !!a0.financiera; P.emisor = a0.emisor;
+      P.cat = ((G.activos[P.key] || {}).categoria) || (U.cat || {})[P.nombre] || a0.categoria;
+      P.F = fundDe(a0); P.held = P.vU > 0.5;
+      const loc = P.rows.find(r => r.tipo === "Acción argentina");
+      P.local = loc && loc.a.ticker !== P.key ? loc.a.ticker : null;
+    });
+    return { rows, pos, total, mep };
+  }
+  let _C = null;
+  const C = () => _C || (_C = calc());
+
+  function datos(k) {
+    const P = C().pos[k];
+    const m = (M && M.tickers && M.tickers[k]) || {};
+    const F = P ? P.F : null;
+    const fusd = F && F.precio && F.moneda_cot !== "ARS";
+    const precio = fusd ? F.precio : (m.precio != null ? m.precio : (F && F.precio ? F.precio : null));
+    let dist = m.dist_ma200;
+    if (precio && m.ma200) dist = (precio / m.ma200 - 1) * 100;
+    let pb = (F && F.prox_balance) || m.prox_balance || null;
+    if (!pb && G.activos[k] && G.activos[k].balance) pb = G.activos[k].balance;
+    return {
+      precio, moneda: fusd || m.precio != null ? "USD" : (F && F.moneda_cot) || "USD",
+      var_dia: m.var_dia != null ? m.var_dia / 100 : (P && P.rows[0].p.var_dia != null ? P.rows[0].p.var_dia / 100 : null),
+      fecha: m.fecha || (F && F.fecha), ma200: m.ma200, dist: ok(dist) ? dist / 100 : null, max52: m.max52, min52: m.min52,
+      l: F ? F.pe_ltm : m.pe_ltm, n: F ? F.pe_ntm : m.pe_ntm, e: F ? F.ev_ebitda : m.ev_ebitda, p: precio,
+      prox_balance: pb, fuente: F ? "Cartera del Tablero (Yahoo con control TIKR)" : (m.precio != null ? "Yahoo (lista de seguimiento)" : "sin datos todavía"),
+      avisosF: F ? F.avisos : []
+    };
+  }
+  const topesDe = (k, cat) => (G.params.topes_activo || {})[k] || G.params.topes[cat] || null;
+  const tesisDe = k => G.tesis[k] && G.tesis[k].original ? G.tesis[k] : null;
+  const ultimaEval = k => G.evaluaciones.filter(e => e.key === k).sort((a, b) => (b.fecha + b.id).localeCompare(a.fecha + a.id))[0] || null;
+  const excDe = k => G.excepciones.filter(x => x.key === k && !x.cerrada);
+
+  function enNivel(k, d) {
+    const A = G.activos[k] || {}, nv = A.niveles, out = [];
+    if (nv) MULT.forEach(([m, lab]) => { const v = d[m], n = nv[m]; if (n > 0 && v > 0 && v <= n) out.push(m === "p" ? "precio" : lab); });
+    if (A.valuador && A.valuador.compra > 0 && d.precio > 0 && d.precio <= A.valuador.compra) out.push("valor compra");
+    return out;
+  }
+  function enVenta(k, d) {
+    const t = tesisDe(k); if (!t || !t.vigente) return null;
+    for (const [esc_, nom] of [["opt", 2], ["base", 1]]) {
+      const ob = t.vigente[esc_] || {}, por = [];
+      MULT.forEach(([m, lab]) => { const v = d[m], o = ob[m]; if (o > 0 && v > 0 && v >= o) por.push(m === "p" ? "precio" : lab); });
+      if (por.length) return { escalon: nom, por };
+    }
+    return null;
+  }
+  function avisos(k) {
+    const P = C().pos[k], d = datos(k), out = [], t = G.tesis[k], tz = tesisDe(k), gl = G.params.globales;
+    if (P && P.held) {
+      const tp = topesDe(k, P.cat), w = P.w * 100;
+      if (tp && w > tp[1]) out.push({ n: "r", t: `Supera recorte (${fmt(w, 1)}% > ${fmt(tp[1], 1)}%): vender hasta ${fmt(tp[0], 1)}%`, o: 1 });
+      else if (tp && w > tp[0]) out.push({ n: "a", t: `Sobre tope de compra (${fmt(tp[0], 1)}%): no ampliar`, o: 5 });
+      if (w < gl.chica && P.cat !== "APUESTA" && !(t && t.primer_tramo)) out.push({ n: "a", t: `Posición chica (${fmt(w, 2)}% < ${gl.chica}%): subirla o vender`, o: 6 });
+      if (!tz) out.push({ n: "a", t: t && t.borrador ? "Tesis en borrador" : "Sin tesis (Saldo inicio)", o: 7 });
+      if (excDe(k).length) out.push({ n: "i", t: "Excepción registrada", o: 9 });
+    }
+    if (tz && tz.color === "roja") out.push({ n: "r", t: "Tesis roja: vender 100%", o: 0 });
+    if (tz && tz.color === "amarilla") out.push({ n: "a", t: "Tesis amarilla: no ampliar", o: 3 });
+    const ve = enVenta(k, d);
+    if (ve) out.push({ n: "r", t: `Venta ${ve.escalon === 2 ? "2.º escalón (objetivo optimista)" : "1.er escalón (objetivo base)"}: ${ve.por.join(", ")}`, o: 2 });
+    const niv = enNivel(k, d);
+    if (niv.length) {
+      const tp = P ? topesDe(k, P.cat) : null;
+      const cupo = !P || !P.held || !tp || P.w * 100 < tp[0];
+      const verde = !tz || tz.color === "verde";
+      if (P && P.held) out.push({ n: cupo && verde && tz ? "v" : "i", t: `${cupo && verde && tz ? "Señal de ampliación" : "En nivel de compra"}: ${niv.join(", ")}${!cupo ? " (sin cupo)" : ""}${!tz ? " (falta tesis)" : ""}`, o: 4 });
+      else out.push({ n: "v", t: "En nivel de compra: " + niv.join(", "), o: 4 });
+    }
+    if (d.prox_balance) { const dd = dias(hoy(), d.prox_balance); if (dd >= 0 && dd <= G.params.salidas.balance_aviso_dias && (P && P.held || G.tesis[k])) out.push({ n: "i", t: `Balance ${dd === 0 ? "hoy" : "en " + dd + " días"} (${dmy(d.prox_balance)})`, o: 8 }); }
+    const venc = tareas().filter(x => x.ticker === k && !x.hecho && x.fecha < hoy());
+    if (venc.length) out.push({ n: "a", t: "Revisión trimestral pendiente", o: 6 });
+    return out.sort((a, b) => a.o - b.o);
+  }
+  const tagsHTML = av => av.map(x => `<span class="tag ${x.n}">${esc(x.t)}</span>`).join("");
+
+  // ------------------------------------------------------------------ evaluación
+  function evalCalc(x) {
+    const U_ = G.params.umbrales, P = x.precio, vi = x.vi || {}, p5 = x.p5 || {};
+    const tir = (ok(x.tir) ? x.tir : U_.tir_exigida) / 100, dv = (x.div || 0) / 100;
+    const mg = v => v > 0 && P > 0 ? (v - P) / v : null;
+    const cg = v => v > 0 && P > 0 ? Math.pow(v / P, 1 / 5) - 1 + dv : null;
+    const perd = P - vi.pes, sinPerdida = !(vi.pes > 0) ? false : !(perd > 0);
+    const rel = v => !(P > 0 && vi.pes > 0 && v > 0) ? null : sinPerdida ? Infinity : (v - P) / perd;
+    const r = {
+      margen: { pes: mg(vi.pes), base: mg(vi.base), opt: mg(vi.opt) },
+      cagr: { pes: cg(p5.pes), base: cg(p5.base), opt: cg(p5.opt) },
+      rel_base: rel(vi.base), rel_opt: rel(vi.opt), sinPerdida, tir
+    };
+    r.pmax_tir = p5.base > 0 ? p5.base / Math.pow(1 + tir - dv, 5) : null;
+    const cal = x.carril !== "Oportunidad";
+    const mB = r.margen.base, cB = r.cagr.base;
+    r.ok = {
+      margen: mB != null && (cal ? (mB >= U_.margen_calidad / 100 - 1e-9 || (mB >= U_.margen_calidad_flex / 100 && cB != null && cB >= tir + U_.flex_puntos / 100)) : mB >= U_.margen_oportunidad / 100 - 1e-9),
+      cagr: cB != null && cB >= tir - 1e-9,
+      rel_base: r.rel_base != null && r.rel_base >= U_.rel_base - 1e-9,
+      rel_opt: r.rel_opt != null && r.rel_opt >= U_.rel_opt - 1e-9
+    };
+    const lim = [r.pmax_tir, vi.base > 0 ? vi.base * (1 - (cal ? U_.margen_calidad : U_.margen_oportunidad) / 100) : null];
+    if (vi.pes > 0 && vi.base > 0) lim.push((vi.base + U_.rel_base * vi.pes) / (1 + U_.rel_base));
+    if (vi.pes > 0 && vi.opt > 0) lim.push((vi.opt + U_.rel_opt * vi.pes) / (1 + U_.rel_opt));
+    const lv = lim.filter(v => v > 0);
+    r.p_todo = lv.length ? Math.min(...lv) : null;
+    const completo = P > 0 && vi.pes > 0 && vi.base > 0 && vi.opt > 0 && p5.base > 0;
+    if (!completo) r.dictamen = "Faltan datos";
+    else if (x.categoria === "ÍNDICE") r.dictamen = "Por asignación";
+    else if (x.descartar) r.dictamen = "Descartar";
+    else if (r.ok.margen && r.ok.cagr && r.ok.rel_base && r.ok.rel_opt) r.dictamen = r.sinPerdida || r.rel_base >= U_.un_tramo - 1e-9 ? "Aprobada" : "Aprobada en tramos";
+    else r.dictamen = "Esperar";
+    return r;
+  }
+  const dictClase = d => d === "Aprobada" || d === "Aprobada en tramos" ? "ok" : d === "Descartar" ? "no" : "warn";
+
+  // ------------------------------------------------------------------ saldo inicio y controles
+  function saldoInicio() {
+    if (G.saldo_inicio) return false;
+    const movs = [];
+    for (const a of CFG.activos) {
+      const qb = U.cant[a.id] || {};
+      for (const b of BROKERS) {
+        const q = +qb[b] || 0; if (!q) continue;
+        const p = D.precios[a.id] || {};
+        movs.push({ id: uid(), fecha: G.inicio, broker: b, aid: a.id, key: ACC.has(a.tipo) ? posKey(a) : a.ticker, tipo: "Saldo inicio", cantidad: q, precio: p.precio || null, moneda: a.moneda, motivo: "Saldo inicio", nota: "Tenencia al empezar a aplicar el reglamento" });
+      }
+    }
+    G.movimientos = movs.concat(G.movimientos);
+    G.saldo_inicio = G.inicio;
+    return true;
+  }
+  function generarTrimestrales() {
+    let n = false;
+    Object.values(C().pos).filter(P => P.held && P.cat !== "ÍNDICE").forEach(P => {
+      const pb = datos(P.key).prox_balance;
+      if (!pb || pb < G.inicio) return;
+      const id = "tri-" + P.key + "-" + pb;
+      if (G.controles[id]) return;
+      G.controles[id] = { prog: { fecha: addD(pb, G.params.salidas.revision_dias_post_balance), tipo: "Trimestral", titulo: `Revisión trimestral de ${P.key} (balance del ${dmy(pb)})`, ticker: P.key } };
+      n = true;
+    });
+    return n;
+  }
+  function ultimoHabil(y, m) { const d = new Date(y, m + 1, 0, 12); while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() - 1); return d.toISOString().slice(0, 10); }
+  function tareas() {
+    const out = [], ini = G.inicio, hasta = addD(hoy(), 400);
+    let d = ini; while (new Date(d + "T12:00:00").getDay() !== 5) d = addD(d, 1);
+    for (; d <= hasta; d = addD(d, 7)) out.push({ id: "sem-" + d, fecha: d, tipo: "Semanal", titulo: "Revisión semanal de valores" });
+    const i0 = new Date(ini + "T12:00:00");
+    for (let k = 0; k < 15; k++) {
+      const y = i0.getFullYear() + Math.floor((i0.getMonth() + k) / 12), m = (i0.getMonth() + k) % 12;
+      const f = ultimoHabil(y, m); if (f < ini || f > hasta) continue;
+      out.push({ id: "men-" + f.slice(0, 7), fecha: f, tipo: "Mensual", titulo: "Revisión mensual de asignación" });
+    }
+    for (let y = i0.getFullYear(); y <= i0.getFullYear() + 2; y++) { const f = y + "-12-15"; if (f >= ini && f <= hasta) out.push({ id: "anu-" + y, fecha: f, tipo: "Anual", titulo: "Revisión anual integral (y del reglamento)" }); }
+    out.push({ id: "tra-saldo", fecha: "2027-03-15", tipo: "Transición", titulo: "Completar las tesis de Saldo inicio, empezando por las posiciones más grandes" });
+    Object.entries(G.controles).forEach(([id, c]) => { if (c.prog) out.push(Object.assign({ id }, c.prog)); });
+    G.excepciones.filter(x => x.revisar && !x.cerrada).forEach(x => out.push({ id: "exc-" + x.id, fecha: x.revisar, tipo: "Excepción", titulo: "Revisar excepción: " + x.limite + (x.key ? " (" + x.key + ")" : ""), ticker: x.key }));
+    out.forEach(t => { const c = G.controles[t.id]; if (c && c.hecho) { t.hecho = c.hecho; t.nota = c.nota; } });
+    return out.sort((a, b) => a.fecha.localeCompare(b.fecha));
+  }
+
+  // ------------------------------------------------------------------ asignación y cumplimiento
+  function asignacion() {
+    const c = C(), gl = G.params.globales, reglas = [];
+    const pos = Object.values(c.pos).filter(P => P.held);
+    pos.forEach(P => { const tp = topesDe(P.key, P.cat); if (tp) reglas.push({ grupo: "Posición", nombre: P.key + " (" + P.cat + ")", key: P.key, actual: P.w * 100, tope: tp[1], compra: tp[0], max: true }); });
+    const sec = {};
+    pos.filter(P => P.cat !== "ÍNDICE").forEach(P => { sec[P.sector] = (sec[P.sector] || 0) + P.w * 100; });
+    Object.entries(sec).forEach(([s, w]) => reglas.push({ grupo: "Sector", nombre: s, actual: w, tope: gl.sector, max: true }));
+    (G.params.temas || []).forEach(t => { const w = pos.filter(P => t.tickers.includes(P.key)).reduce((s, P) => s + P.w * 100, 0); reglas.push({ grupo: "Tesis temática", nombre: t.nombre, actual: w, tope: gl.sector, max: true }); });
+    const sumR = f => c.rows.filter(f).reduce((s, r) => s + r.w * 100, 0);
+    reglas.push({ grupo: "Global", nombre: "Energía argentina", actual: sumR(r => r.a.energia_ar), tope: gl.energia_ar, max: true });
+    reglas.push({ grupo: "Global", nombre: "Argentina total (acciones + bonos + ONs)", actual: sumR(r => r.a.pais === "Argentina" && r.tipo !== "FCI" && r.tipo !== "Efectivo"), tope: gl.argentina, meta: gl.argentina_meta, max: true });
+    reglas.push({ grupo: "Global", nombre: "Bonos soberanos argentinos", actual: sumR(r => r.a.soberano), tope: gl.soberanos, max: true });
+    const emi = {};
+    c.rows.filter(r => r.a.pais === "Argentina" && (r.tipo === "Acción argentina" || r.tipo === "ON" || r.tipo === "CEDEAR")).forEach(r => { emi[r.a.emisor] = (emi[r.a.emisor] || 0) + r.w * 100; });
+    Object.entries(emi).filter(([, w]) => w > 0).forEach(([e, w]) => reglas.push({ grupo: "Emisor argentino", nombre: e, actual: w, tope: gl.emisor_ar, max: true }));
+    reglas.push({ grupo: "Global", nombre: "China total", actual: sumR(r => r.a.pais === "China"), tope: gl.china, max: true });
+    const liq = sumR(r => r.tipo === "Efectivo" || (G.params.liquidez_ids || []).includes(r.a.id));
+    reglas.push({ grupo: "Global", nombre: "Liquidez mínima", actual: liq, tope: gl.liquidez_min, max: false });
+    reglas.push({ grupo: "Global", nombre: "Posiciones de renta variable", actual: pos.length, tope: gl.posiciones, max: true, cuenta: true });
+    reglas.forEach(r => { r.ok = r.max ? r.actual <= r.tope + 1e-9 : r.actual >= r.tope - 1e-9; r.exceso = r.cuenta ? 0 : r.max ? Math.max(0, r.actual - r.tope) : 0; r.exc = r.key ? excDe(r.key).length > 0 : G.excepciones.some(x => !x.cerrada && x.limite === r.nombre); });
+    const cumplidas = reglas.filter(r => r.ok).length;
+    return { reglas, pos, pctReglas: reglas.length ? cumplidas / reglas.length : 1, cumplidas, total: reglas.length, exceso: reglas.filter(r => r.grupo === "Posición").reduce((s, r) => s + r.exceso, 0) / 100, liq };
+  }
+
+  // ------------------------------------------------------------------ guardado
+  async function subir(path, contenido, mensaje) {
+    const tok = ls.get(LK.gh); if (!tok) throw new Error("sin clave");
+    const url = `https://api.github.com/repos/${REPO}/contents/${path}`;
+    const h = { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json" };
+    let sha;
+    const g = await fetch(url + "?ref=main&t=" + Date.now(), { headers: h, cache: "no-store" });
+    if (g.ok) sha = (await g.json()).sha; else if (g.status !== 404) throw new Error("GitHub " + g.status);
+    const p = await fetch(url, { method: "PUT", headers: h, body: JSON.stringify({ message: mensaje, content: utf8b64(contenido), sha, branch: "main" }) });
+    if (!p.ok) { let m = p.status; try { m = (await p.json()).message || m; } catch (e) {} throw new Error("GitHub: " + m); }
+  }
+  async function guardar() {
+    const btn = $("btnGuardar"); btn.disabled = true;
+    try {
+      G.actualizado = new Date().toISOString();
+      if (!ls.get(LK.gh)) {
+        ls.set(LK.gborr, JSON.stringify({ G, guardado: false }));
+        banner("Los cambios quedaron guardados en este aparato. Para que queden en GitHub y se vean en tus otros aparatos, cargá la clave de GitHub en <a href='#ajustes'>Ajustes</a> y volvé a tocar «Guardar cambios».");
+        return;
+      }
+      const f = await cifrar(G, KEY, CENC.salt, CENC.iter);
+      await subir(F_G, JSON.stringify(f, null, 1) + "\n", "Gestión: datos (cifrados)");
+      GENC = f; GKEY_ALT = null;
+      const nuevos = Object.keys(G.activos).filter(k => !(TK && TK.tickers || []).includes(k) && !C().pos[k]);
+      if (nuevos.length && TK) {
+        TK.tickers = TK.tickers.concat(nuevos).sort();
+        try { await subir(F_T, JSON.stringify(TK, null, 1) + "\n", "Gestión: tickers de seguimiento"); } catch (e) { /* se reintenta en el próximo guardado */ }
+      }
+      dirty = false; $("barGuardar").hidden = true;
+      ls.set(LK.gborr, JSON.stringify({ G, guardado: true }));
+      banner("Guardado en GitHub. En un par de minutos se ve igual en todos tus aparatos.", true);
+    } catch (e) { banner("No se pudo guardar: " + esc(e.message) + ". Los cambios siguen en este aparato."); }
+    finally { btn.disabled = false; }
+  }
+  $("btnGuardar").addEventListener("click", guardar);
+  window.addEventListener("beforeunload", e => { if (dirty && ls.get(LK.gh)) { e.preventDefault(); e.returnValue = ""; } });
+
+  // ------------------------------------------------------------------ exportación
+  const xn = (v, z) => ok(v) ? (z ? { v: Math.round(v * 1e6) / 1e6, t: "n", z } : Math.round(v * 1e6) / 1e6) : null;
+  async function xls(nombre, hojas) { try { await Exportar.excel(nombre + "_" + Exportar.hoy() + ".xlsx", hojas); } catch (e) { banner(esc(e.message)); } }
+  const pdf = t => Exportar.pdf(t + " " + Exportar.hoy());
+  function hojasTodo() {
+    const c = C(), A = asignacion();
+    const h = [];
+    h.push({ nombre: "Cartera", filas: [["Activo", "Nombre", "Categoría", "Valor US$", "Peso", "Tope compra", "Recorte", "Precio US$", "P/E LTM", "P/E NTM", "EV/EBITDA", "Dist. media 200", "Tesis", "Avisos"]].concat(
+      Object.values(c.pos).filter(P => P.held).sort((a, b) => b.vU - a.vU).map(P => { const d = datos(P.key), tp = topesDe(P.key, P.cat) || [], t = tesisDe(P.key); return [P.key, P.nombre, P.cat, xn(P.vU), xn(P.w, "0.00%"), xn(tp[0] / 100, "0.0%"), xn(tp[1] / 100, "0.0%"), xn(d.precio), xn(d.l), xn(d.n), xn(d.e), xn(d.dist, "0.0%"), t ? COLORES[t.color] : "Sin tesis", avisos(P.key).map(a => a.t).join(" · ")]; })) });
+    h.push({ nombre: "Seguimiento", filas: [["Activo", "Nombre", "Precio US$", "P/E LTM", "P/E NTM", "EV/EBITDA", "Nivel precio", "Nivel P/E NTM", "Nivel P/E LTM", "Nivel EV/EBITDA", "Valor intrínseco", "Valor compra", "Última evaluación", "Señales"]].concat(
+      Object.keys(G.activos).filter(k => !(c.pos[k] && c.pos[k].held)).sort().map(k => { const A_ = G.activos[k], d = datos(k), nv = A_.niveles || {}, va = A_.valuador || {}, ev = ultimaEval(k); return [k, A_.nombre || "", xn(d.precio), xn(d.l), xn(d.n), xn(d.e), xn(nv.p), xn(nv.n), xn(nv.l), xn(nv.e), xn(va.vi), xn(va.compra), ev ? ev.r.dictamen + " (" + dmy(ev.fecha) + ")" : "", avisos(k).map(a => a.t).join(" · ")]; })) });
+    h.push({ nombre: "Evaluaciones", filas: [["Fecha", "Activo", "Categoría", "Carril", "Precio", "TIR exigida", "VI pesimista", "VI base", "VI optimista", "Precio 5a pes.", "Precio 5a base", "Precio 5a opt.", "Margen base", "CAGR base", "Rel. base/pes.", "Rel. opt./pes.", "Precio máx. (TIR)", "Precio que cumple todo", "Dictamen", "Nota"]].concat(
+      G.evaluaciones.slice().sort((a, b) => b.fecha.localeCompare(a.fecha)).map(e => [e.fecha, e.key, e.categoria, e.carril, xn(e.precio), xn(e.tir / 100, "0.0%"), xn(e.vi.pes), xn(e.vi.base), xn(e.vi.opt), xn(e.p5.pes), xn(e.p5.base), xn(e.p5.opt), xn(e.r.margen.base, "0.0%"), xn(e.r.cagr.base, "0.0%"), e.r.sinPerdida ? "sin pérdida" : xn(e.r.rel_base), e.r.sinPerdida ? "sin pérdida" : xn(e.r.rel_opt), xn(e.r.pmax_tir), xn(e.r.p_todo), e.r.dictamen, e.nota || ""])) });
+    h.push({ nombre: "Tesis", filas: [["Activo", "Tipo", "Fecha", "Color", "Por qué entro / qué espero", "Condiciones", "Precio entrada", "Obj. base precio", "Obj. opt. precio", "Obj. base vigente", "Obj. opt. vigente", "Tamaño objetivo", "Tramos"]].concat(
+      Object.entries(G.tesis).filter(([, t]) => t.original).map(([k, t]) => { const o = t.original; return [k, o.tipo, o.fecha, COLORES[t.color], o.porque, (o.condiciones || []).map(c => `${c.tipo}: ${c.indicador} ${c.esperado} (ruptura ${c.ruptura})`).join(" | "), xn(o.entrada.p), xn(o.base.p), xn(o.opt.p), xn(t.vigente.base.p), xn(t.vigente.opt.p), xn(o.tamano / 100, "0.0%"), o.tramos]; })) });
+    const rev = []; Object.entries(G.tesis).forEach(([k, t]) => (t.revisiones || []).forEach(r => rev.push([r.fecha, k, COLORES[r.color], r.texto, xn(r.base && r.base.p), xn(r.opt && r.opt.p)])));
+    h.push({ nombre: "Revisiones", filas: [["Fecha", "Activo", "Color", "Texto", "Obj. base precio", "Obj. opt. precio"]].concat(rev.sort((a, b) => b[0].localeCompare(a[0]))) });
+    h.push({ nombre: "Movimientos", filas: [["Fecha", "Activo", "Instrumento", "Broker", "Tipo", "Cantidad", "Precio", "Moneda", "Motivo", "Nota"]].concat(G.movimientos.slice().sort((a, b) => b.fecha.localeCompare(a.fecha)).map(m => [m.fecha, m.key, m.aid, m.broker, m.tipo, xn(m.cantidad), xn(m.precio), m.moneda, m.motivo, m.nota || ""])) });
+    h.push({ nombre: "Asignación", filas: [["Grupo", "Límite", "Actual", "Tope", "Estado", "Excepción"]].concat(A.reglas.map(r => [r.grupo, r.nombre, r.cuenta ? r.actual : xn(r.actual / 100, "0.00%"), r.cuenta ? r.tope : xn(r.tope / 100, "0.0%"), r.ok ? "Cumple" : "No cumple", r.exc ? "Sí" : ""])) });
+    h.push({ nombre: "Controles", filas: [["Fecha", "Tipo", "Control", "Hecho el", "Nota"]].concat(tareas().filter(t => t.fecha <= addD(hoy(), 60) || t.hecho).map(t => [t.fecha, t.tipo, t.titulo, t.hecho || "", t.nota || ""])) });
+    h.push({ nombre: "Cumplimiento", filas: [["Fecha", "Reglas cumplidas", "Exceso en posiciones", "Nota"]].concat(G.cumplimiento.map(x => [x.fecha, xn(x.reglas, "0.0%"), xn(x.exceso, "0.00%"), x.nota || ""])) });
+    h.push({ nombre: "Excepciones", filas: [["Límite", "Activo", "Justificación", "Plan", "Revisar el", "Estado"]].concat(G.excepciones.map(x => [x.limite, x.key || "", x.justificacion, x.plan, x.revisar, x.cerrada ? "Cerrada" : "Abierta"])) });
+    return h;
+  }
+
+  // ------------------------------------------------------------------ vistas
+  function render() {
+    _C = null;
+    const h = (location.hash || "#inicio").slice(1), [v, arg] = h.split("/");
+    document.querySelectorAll("#nav a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + v || (v === "ficha" && a.getAttribute("href") === "#inicio") || (v === "tesis" && a.getAttribute("href") === "#inicio") ? "page" : "false"));
+    const fn = { inicio: vInicio, ficha: vFicha, evaluar: vEvaluar, tesis: vTesis, movimientos: vMovs, asignacion: vAsig, controles: vControles, parametros: vParams, ajustes: vAjustes }[v] || vInicio;
+    try { fn(arg ? decodeURIComponent(arg) : null); } catch (e) { $("main").innerHTML = `<div class="banner">Error al mostrar esta pantalla: ${esc(e.message)}</div>`; console.error(e); }
+  }
+  const on = (sel, ev, f) => document.querySelectorAll(sel).forEach(el => el.addEventListener(ev, f));
+  const kpi = (k, v, s) => `<div class="kpi"><span class="k">${k}</span><span class="v">${v}</span>${s ? `<span class="s">${s}</span>` : ""}</div>`;
+  const barra = (w, tp) => { if (!tp) return ""; const mxv = Math.max(tp[1] * 1.25, w); const cl = w > tp[1] ? "r" : w > tp[0] ? "a" : ""; return `<div class="pbar" title="Tope de compra ${fmt(tp[0], 1)}% · recorte ${fmt(tp[1], 1)}%"><div class="fi ${cl}" style="width:${Math.min(100, w / mxv * 100)}%"></div><div class="mk" style="left:${tp[0] / mxv * 100}%"></div><div class="mk" style="left:${tp[1] / mxv * 100}%"></div></div>`; };
+  const tesisCel = k => { const t = tesisDe(k); return t ? `<span class="dot ${t.color}"></span>${COLORES[t.color]}` : (G.tesis[k] && G.tesis[k].borrador ? '<span class="muted">borrador</span>' : '<span class="muted">sin tesis</span>'); };
+  const dist = (v, ref) => v > 0 && ref > 0 ? v / ref - 1 : null;
+
+  // ---- Inicio
+  function vInicio() {
+    const c = C(), A = asignacion(), vista = ls.get(LK.vista) || "cartera";
+    const held = Object.values(c.pos).filter(P => P.held).sort((a, b) => b.vU - a.vU);
+    const tar = tareas(), venc = tar.filter(t => !t.hecho && t.fecha < hoy()), prox = tar.filter(t => !t.hecho && t.fecha >= hoy() && t.fecha <= addD(hoy(), 7));
+    const att = [];
+    const chicas = [];
+    held.forEach(P => avisos(P.key).filter(a => a.n === "r" || a.n === "v" || (a.n === "a" && !/Sin tesis|borrador/.test(a.t))).forEach(a => { if (/^Posición chica/.test(a.t)) chicas.push(P.key); else att.push({ n: a.n, k: P.key, t: a.t }); }));
+    const sinT = held.filter(P => !tesisDe(P.key)).length;
+    Object.keys(G.activos).filter(k => !(c.pos[k] && c.pos[k].held)).forEach(k => { const n = enNivel(k, datos(k)); if (n.length >= 2 || n.includes("valor compra")) att.push({ n: "v", k, t: "Seguimiento en nivel de compra: " + n.join(", ") }); });
+    const orden = { r: 0, a: 1, v: 2, i: 3 };
+    att.sort((a, b) => orden[a.n] - orden[b.n]);
+    let html = `<div class="kpis">
+      ${kpi("Cartera total", usd(c.total), "dólar MEP " + fmt(c.mep, 1))}
+      ${kpi("Posiciones RV", held.length + " / " + G.params.globales.posiciones, held.length > G.params.globales.posiciones ? '<span class="warn">sobre la meta</span>' : "dentro de la meta")}
+      ${kpi("Reglas cumplidas", pc(A.pctReglas, 0), A.cumplidas + " de " + A.total)}
+      ${kpi("Exceso en posiciones", pc(A.exceso, 2), "sobre sus topes de recorte")}
+      ${kpi("Tesis cargadas", (held.length - sinT) + " / " + held.length, sinT ? "faltan " + sinT : "completas")}
+      ${kpi("Controles", venc.length ? `<span class="down">${venc.length} vencidos</span>` : "al día", prox.length + " en los próximos 7 días")}
+    </div>`;
+    html += `<section class="card"><div class="row between"><h2>Requiere atención</h2><span class="note">Señales, no órdenes: la decisión es tuya y se registra con su motivo.</span></div>`;
+    if (venc.length || att.length || chicas.length || sinT) {
+      html += `<ul class="al">${venc.slice(0, 6).map(t => `<li class="a"><a href="#controles">Control vencido (${dmy(t.fecha)}): ${esc(t.titulo)}</a></li>`).join("")}${chicas.length ? `<li class="a">Posiciones chicas (menos de ${G.params.globales.chica}%): subirlas o venderlas — ${chicas.map(k => `<a href="#ficha/${encodeURIComponent(k)}"><b>${esc(k)}</b></a>`).join(", ")}</li>` : ""}${sinT ? `<li class="a">Tesis de Saldo inicio pendientes: ${sinT} posiciones (plazo: próxima revisión trimestral)</li>` : ""}${att.slice(0, 30).map(a => `<li class="${a.n === "i" ? "" : a.n}"><a href="#ficha/${encodeURIComponent(a.k)}"><b>${esc(a.k)}</b> — ${esc(a.t)}</a></li>`).join("")}</ul>`;
+      if (att.length > 30) html += `<p class="note">y ${att.length - 30} más en las tablas.</p>`;
+    } else html += `<p class="muted">Nada pendiente. Si todo está en orden, no se opera.</p>`;
+    html += `</section>`;
+    html += `<section class="card"><div class="row between"><div class="seg" role="group" aria-label="Lista">
+      <button type="button" data-v="cartera" aria-pressed="${vista === "cartera"}">En cartera (${held.length})</button>
+      <button type="button" data-v="seg" aria-pressed="${vista === "seg"}">Seguimiento (${Object.keys(G.activos).filter(k => !(c.pos[k] && c.pos[k].held)).length})</button></div>
+      <div class="row noprint"><input class="in" id="buscar" placeholder="Buscar ticker" aria-label="Buscar ticker" style="width:140px"><button class="btn" id="xInicio">Excel</button><button class="btn" id="pInicio">PDF</button></div></div><div class="scroll sticky">`;
+    if (vista === "cartera") {
+      html += `<table class="t" id="tbl"><thead><tr><th>Activo</th><th class="l">Categoría</th><th>Peso</th><th>Precio US$</th><th>Día</th><th>P/E NTM</th><th>vs nivel precio</th><th>vs valor compra</th><th>vs obj. base</th><th>Tesis</th><th class="l">Situación</th></tr></thead><tbody>`;
+      html += held.map(P => {
+        const d = datos(P.key), nv = (G.activos[P.key] || {}).niveles || {}, va = (G.activos[P.key] || {}).valuador || {}, t = tesisDe(P.key), tp = topesDe(P.key, P.cat);
+        return `<tr class="clic" data-k="${esc(P.key)}"><td class="tk">${esc(P.key)}<small>${esc(P.nombre)}${P.local ? " · " + esc(P.local) + " en BYMA" : ""}</small></td><td class="txt">${esc(P.cat)}</td>
+        <td>${fmt(P.w * 100, 2)}%${barra(P.w * 100, tp)}</td><td>${d.moneda === "USD" ? fmt(d.precio, 2) : '<span class="muted">' + fmt(d.precio, 1) + " " + esc(d.moneda) + "</span>"}</td><td>${pcc(d.var_dia)}</td><td>${mx(d.n)}</td>
+        <td>${pcc(dist(d.precio, nv.p))}</td><td>${pcc(dist(d.precio, va.compra))}</td><td>${t && t.vigente ? pcc(dist(d.precio, t.vigente.base.p)) : '<span class="muted">—</span>'}</td><td class="txt">${tesisCel(P.key)}</td><td class="tags">${tagsHTML(avisos(P.key))}</td></tr>`;
+      }).join("");
+      html += `</tbody></table>`;
+    } else {
+      const keys = Object.keys(G.activos).filter(k => !(c.pos[k] && c.pos[k].held)).sort();
+      html += `<table class="t" id="tbl"><thead><tr><th>Activo</th><th>Precio US$</th><th>Día</th><th>P/E NTM</th><th>P/E LTM</th><th>EV/EBITDA</th><th>vs nivel precio</th><th>vs valor compra</th><th>vs valor intrínseco</th><th class="l">Última evaluación</th><th class="l">Señales</th></tr></thead><tbody>`;
+      html += keys.map(k => {
+        const A_ = G.activos[k], d = datos(k), nv = A_.niveles || {}, va = A_.valuador || {}, ev = ultimaEval(k);
+        return `<tr class="clic" data-k="${esc(k)}"><td class="tk">${esc(k)}<small>${esc(A_.nombre || "")}</small></td><td>${fmt(d.precio, 2)}</td><td>${pcc(d.var_dia)}</td><td>${mx(d.n)}</td><td>${mx(d.l)}</td><td>${mx(d.e)}</td>
+        <td>${pcc(dist(d.precio, nv.p))}</td><td>${pcc(dist(d.precio, va.compra))}</td><td>${pcc(dist(d.precio, va.vi))}</td><td class="txt">${ev ? `<span class="${dictClase(ev.r.dictamen)}">${esc(ev.r.dictamen)}</span> <span class="muted">${dmy(ev.fecha)}</span>` : '<span class="muted">—</span>'}</td><td class="tags">${tagsHTML(avisos(k))}</td></tr>`;
+      }).join("");
+      html += `</tbody></table>`;
+    }
+    html += `</div><p class="note">Precios en dólares de la acción en EE.UU. o del ADR (las decisiones se toman con el precio internacional). «vs» = cuánto está el precio arriba (+) o abajo (−) de cada referencia. Datos: ${M ? "Yahoo al " + dmy((M.actualizado || "").slice(0, 10)) + "; " : ""}Cartera del Tablero al ${dmy((D.actualizado || "").slice(0, 10))}.</p></section>`;
+    $("main").innerHTML = html;
+    on(".seg button[data-v]", "click", e => { ls.set(LK.vista, e.currentTarget.dataset.v); render(); });
+    on("tr.clic", "click", e => { location.hash = "#ficha/" + encodeURIComponent(e.currentTarget.dataset.k); });
+    $("buscar").addEventListener("input", e => { const q = e.target.value.trim().toUpperCase(); document.querySelectorAll("#tbl tbody tr").forEach(tr => { tr.hidden = q && !tr.dataset.k.includes(q); }); });
+    $("xInicio").onclick = () => xls("Gestion_Inicio", hojasTodo().slice(0, 2));
+    $("pInicio").onclick = () => pdf("Gestion Inicio");
+  }
+
+  // ---- Ficha
+  function vFicha(k) {
+    if (!k) { location.hash = "#inicio"; return; }
+    const c = C(), P = c.pos[k], A_ = G.activos[k] || (G.activos[k] = { nombre: P ? P.nombre : "" });
+    const d = datos(k), t = G.tesis[k] || {}, tz = tesisDe(k), nv = A_.niveles || {}, va = A_.valuador || {};
+    const cat = P ? P.cat : (A_.categoria || "");
+    const tp = P ? topesDe(k, P.cat) : null;
+    let html = `<section class="card"><div class="row between"><div><div class="note"><a href="#inicio">← Inicio</a></div><h2>${esc(k)} <span class="muted" style="font-weight:600">${esc(A_.nombre || (P && P.nombre) || "")}</span></h2>
+      <div class="row" style="margin-top:6px"><label class="note">Categoría <select class="in" id="fCat">${["", ...CATS].map(x => `<option ${x === cat ? "selected" : ""}>${x}</option>`).join("")}</select></label>
+      <span class="note">Carril: ${esc(CARRIL[cat] || "—")}</span><span class="note">Tesis: ${tesisCel(k)}</span></div></div>
+      <div class="row noprint"><a class="btn" href="#evaluar/${encodeURIComponent(k)}">Evaluar</a>${tz ? "" : `<a class="btn primary" href="#tesis/${encodeURIComponent(k)}">${t.borrador ? "Seguir la tesis" : "Escribir tesis"}</a>`}<button class="btn" id="fX">Excel</button><button class="btn" id="fP">PDF</button></div></div>
+      <div>${tagsHTML(avisos(k))}</div></section>`;
+    html += `<div class="grid2"><section class="card"><h3>Datos de hoy</h3><dl class="dl">
+      <dt>Precio</dt><dd>${d.moneda === "USD" ? usd(d.precio, 2) : fmt(d.precio, 2) + " " + esc(d.moneda)} ${pcc(d.var_dia)} <span class="muted">${dmy(d.fecha)}</span></dd>
+      <dt>P/E LTM · NTM</dt><dd>${mx(d.l)} · ${mx(d.n)}</dd><dt>EV/EBITDA LTM</dt><dd>${mx(d.e)}</dd>
+      <dt>Media de 200 ruedas</dt><dd>${fmt(d.ma200, 2)} <span class="muted">(precio ${pcs(d.dist)})</span></dd>
+      <dt>Rango 52 semanas</dt><dd>${fmt(d.min52, 2)} – ${fmt(d.max52, 2)}</dd>
+      <dt>Próximo balance</dt><dd>${dmy(d.prox_balance)}</dd></dl>
+      <p class="note">Fuente: ${esc(d.fuente)}. La media de 200 ruedas es solo una referencia para el momento de un tramo.${(d.avisosF || []).length ? "<br>⚠ " + d.avisosF.map(esc).join(" · ") : ""}</p></section>`;
+    if (P && P.held) {
+      const ced = P.rows.find(r => r.tipo === "CEDEAR"), us = P.rows.find(r => r.tipo === "Acción EEUU");
+      let ratio = (G.params.ratios_cedear || {})[k] || null, rFijo = !!ratio; if (!ratio && ced && ced.p.precio && d.precio && d.moneda === "USD") { const x = d.precio * D.dolar.ccl / ced.p.precio; ratio = x >= 1.5 ? Math.round(x) : Math.round(x * 10) / 10; }
+      const eq = ced ? ced.q + (us && ratio ? us.q * ratio : 0) : null;
+      html += `<section class="card"><h3>Posición</h3><dl class="dl"><dt>Valor</dt><dd>${usd(P.vU)} (MEP)</dd><dt>Peso</dt><dd>${fmt(P.w * 100, 2)}%${tp ? ` <span class="muted">· compra hasta ${fmt(tp[0], 1)}% · recorte al pasar ${fmt(tp[1], 1)}%</span>` : ""}</dd></dl>${barra(P.w * 100, tp)}
+        <table class="t"><thead><tr><th>Instrumento</th>${BROKERS.map(b => `<th>${b}</th>`).join("")}<th>Total</th></tr></thead><tbody>${P.rows.filter(r => r.q).map(r => `<tr><td class="txt">${esc(r.a.ticker)} <span class="muted">${esc(r.tipo)}</span></td>${BROKERS.map(b => `<td>${qf(+r.qb[b] || 0)}</td>`).join("")}<td>${qf(r.q)}</td></tr>`).join("")}</tbody></table>
+        ${eq != null && us && us.q ? `<p class="note">Todo junto equivale a <b>${qf(Math.round(eq))} CEDEARs</b> (${rFijo ? "relación " + fmt(ratio, ratio < 1.5 ? 1 : 0) + " CEDEARs por acción, fijada en Parámetros" : "relación aproximada ≈" + fmt(ratio, ratio < 1.5 ? 1 : 0) + " CEDEARs por acción, calculada con precio, CEDEAR y CCL; se puede fijar en Parámetros"}).</p>` : ""}</section>`;
+    }
+    html += `</div>`;
+    // niveles y valuador
+    html += `<section class="card"><div class="row between"><h3>Niveles de compra y Valuador</h3><button class="btn sm noprint" id="fGuardarNiv">Aplicar cambios</button></div><div class="scroll"><table class="t"><thead><tr><th>Medida</th><th>Actual</th><th>Nivel de compra</th><th>vs nivel</th></tr></thead><tbody>
+      ${MULT.map(([m, lab]) => `<tr><td class="txt">${lab}</td><td>${m === "p" ? fmt(d.p, 2) : mx(d[m])}</td><td><input class="in n" data-niv="${m}" value="${vin(nv[m])}" aria-label="Nivel ${lab}"></td><td>${pcc(dist(d[m], nv[m]))}</td></tr>`).join("")}
+      <tr><td class="txt">Valor intrínseco (Valuador)</td><td>${fmt(d.precio, 2)}</td><td><input class="in n" id="fVI" value="${vin(va.vi)}" aria-label="Valor intrínseco"></td><td>${pcc(dist(d.precio, va.vi))}</td></tr>
+      <tr><td class="txt">Valor compra (Valuador)</td><td>${fmt(d.precio, 2)}</td><td><input class="in n" id="fVC" value="${vin(va.compra)}" aria-label="Valor compra"></td><td>${pcc(dist(d.precio, va.compra))}</td></tr>
+      </tbody></table></div><p class="note">Niveles: ${nv.fecha ? "fijados al " + dmy(nv.fecha) + (nv.origen ? " (" + esc(nv.origen) + ")" : "") : "sin fijar"}. Valuador: ${va.fecha ? dmy(va.fecha) : "sin fecha"}. Se puede usar coma decimal.</p></section>`;
+    // tesis
+    if (tz) {
+      const o = tz.original;
+      html += `<section class="card"><div class="row between"><h3>Tesis ${o.tipo === "mantenimiento" ? "de mantenimiento" : "de entrada"} — ${dmy(o.fecha)} <span class="note">(congelada)</span></h3><span><span class="dot ${tz.color}"></span>${COLORES[tz.color]}</span></div>
+        <p style="white-space:pre-wrap">${esc(o.porque)}</p>
+        ${(o.condiciones || []).length ? `<div class="scroll"><table class="t"><thead><tr><th>Tipo</th><th class="l">Indicador</th><th class="l">Esperado</th><th class="l">Ruptura</th></tr></thead><tbody>${o.condiciones.map(x => `<tr><td class="txt">${esc(x.tipo)}</td><td class="txt">${esc(x.indicador)}</td><td class="txt">${esc(x.esperado)}</td><td class="txt">${esc(x.ruptura)}</td></tr>`).join("")}</tbody></table></div>` : ""}
+        <div class="scroll"><table class="t"><thead><tr><th>Medida</th><th>Entrada</th><th>Venta base (orig.)</th><th>Venta opt. (orig.)</th><th>Base vigente</th><th>Opt. vigente</th><th>Actual</th><th>vs base vigente</th></tr></thead><tbody>
+        ${MULT.map(([m, lab]) => `<tr><td class="txt">${lab}</td><td>${fmt(o.entrada[m], m === "p" ? 2 : 1)}</td><td>${fmt(o.base[m], m === "p" ? 2 : 1)}</td><td>${fmt(o.opt[m], m === "p" ? 2 : 1)}</td><td>${fmt(tz.vigente.base[m], m === "p" ? 2 : 1)}</td><td>${fmt(tz.vigente.opt[m], m === "p" ? 2 : 1)}</td><td>${fmt(d[m], m === "p" ? 2 : 1)}</td><td>${pcc(dist(d[m], tz.vigente.base[m]))}</td></tr>`).join("")}
+        </tbody></table></div>
+        <dl class="dl"><dt>Escenarios a 5 años</dt><dd>${o.escenarios ? `VI ${fmt(o.escenarios.vi.pes, 2)} / ${fmt(o.escenarios.vi.base, 2)} / ${fmt(o.escenarios.vi.opt, 2)} · precio 5a ${fmt(o.escenarios.p5.pes, 2)} / ${fmt(o.escenarios.p5.base, 2)} / ${fmt(o.escenarios.p5.opt, 2)}` : "—"}</dd>
+        <dt>Tamaño objetivo · tramos</dt><dd>${fmt(o.tamano, 1)}% · ${esc(o.tramos)}${tz.primer_tramo ? ' <span class="tag a">segundo tramo pendiente</span>' : ""}</dd><dt>Siguiente tramo</dt><dd style="font-family:var(--f-body)">${esc(o.siguiente || "—")}</dd></dl></section>`;
+      // revisiones
+      html += `<section class="card"><h3>Revisiones</h3>${(tz.revisiones || []).length ? `<div class="scroll"><table class="t"><thead><tr><th>Fecha</th><th class="l">Color</th><th class="l">Revisión</th><th>Obj. base</th><th>Obj. opt.</th></tr></thead><tbody>${tz.revisiones.slice().reverse().map(r => `<tr><td>${dmy(r.fecha)}</td><td class="txt"><span class="dot ${r.color}"></span>${COLORES[r.color]}</td><td class="txt" style="min-width:240px;white-space:pre-wrap">${esc(r.texto)}</td><td>${fmt(r.base.p, 2)}</td><td>${fmt(r.opt.p, 2)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="muted">Todavía sin revisiones.</p>'}
+        <details class="box noprint"><summary>Registrar una revisión (trimestral o por un hecho relevante)</summary><div class="form" style="margin-top:10px">
+          <label class="f">Fecha<input class="in" type="date" id="rF" value="${hoy()}"></label>
+          <label class="f">Color de la tesis<select class="in" id="rC">${Object.entries(COLORES).map(([v, l]) => `<option value="${v}" ${v === tz.color ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+          <label class="f">¿Segundo tramo pendiente?<select class="in" id="rT"><option value="0">No</option><option value="1" ${tz.primer_tramo ? "selected" : ""}>Sí</option></select></label>
+          <label class="f full">Qué pasó, cómo vienen las condiciones de la tesis, guidance<textarea class="in" id="rX"></textarea></label>
+          ${MULT.map(([m, lab]) => `<label class="f">Base vigente · ${lab}<input class="in n" data-rb="${m}" value="${vin(tz.vigente.base[m])}"></label>`).join("")}
+          ${MULT.map(([m, lab]) => `<label class="f">Opt. vigente · ${lab}<input class="in n" data-ro="${m}" value="${vin(tz.vigente.opt[m])}"></label>`).join("")}
+          <div class="full row"><button class="btn primary" id="rG">Agregar revisión</button><span class="note">Si había un control trimestral pendiente de este activo, queda marcado como hecho con esta fecha.</span></div></div></details></section>`;
+    } else if (t.borrador) html += `<section class="card"><h3>Tesis en borrador</h3><p>Hay una tesis empezada sin confirmar. <a href="#tesis/${encodeURIComponent(k)}">Seguirla</a>.</p></section>`;
+    // evaluaciones y movimientos
+    const evs = G.evaluaciones.filter(e => e.key === k).sort((a, b) => b.fecha.localeCompare(a.fecha));
+    html += `<div class="grid2"><section class="card"><h3>Evaluaciones</h3>${evs.length ? `<div class="scroll"><table class="t"><thead><tr><th>Fecha</th><th>Precio</th><th>Margen base</th><th>CAGR base</th><th>Rel. base</th><th>Precio que cumple todo</th><th class="l">Dictamen</th></tr></thead><tbody>${evs.map(e => `<tr><td>${dmy(e.fecha)}</td><td>${fmt(e.precio, 2)}</td><td>${pc(e.r.margen.base)}</td><td>${pc(e.r.cagr.base)}</td><td>${e.r.sinPerdida ? "sin pérdida" : fmt(e.r.rel_base, 2) + "x"}</td><td>${fmt(e.r.p_todo, 2)}</td><td class="txt ${dictClase(e.r.dictamen)}">${esc(e.r.dictamen)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="muted">Sin evaluaciones.</p>'}</section>`;
+    const mv = G.movimientos.filter(m => m.key === k).sort((a, b) => b.fecha.localeCompare(a.fecha));
+    html += `<section class="card"><h3>Movimientos</h3>${mv.length ? `<div class="scroll"><table class="t"><thead><tr><th>Fecha</th><th class="l">Instrumento</th><th class="l">Broker</th><th class="l">Tipo</th><th>Cantidad</th><th>Precio</th><th class="l">Motivo</th></tr></thead><tbody>${mv.map(m => `<tr><td>${dmy(m.fecha)}</td><td class="txt">${esc(m.aid)}</td><td class="txt">${esc(m.broker)}</td><td class="txt">${esc(m.tipo)}</td><td>${qf(m.cantidad)}</td><td>${fmt(m.precio, 2)} <span class="muted">${esc(m.moneda || "")}</span></td><td class="txt">${esc(m.motivo)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="muted">Sin movimientos.</p>'}<a class="btn sm noprint" href="#movimientos/${encodeURIComponent(k)}" style="align-self:flex-start">Registrar movimiento</a></section></div>`;
+    $("main").innerHTML = html;
+    $("fCat").onchange = e => { A_.categoria = e.target.value || undefined; cambio(); };
+    $("fGuardarNiv").onclick = () => {
+      const n2 = Object.assign({}, nv); let camb = false;
+      document.querySelectorAll("[data-niv]").forEach(i => { const v = num(i.value); if (v !== (nv[i.dataset.niv] == null ? null : nv[i.dataset.niv])) { n2[i.dataset.niv] = v; camb = true; } });
+      if (camb) { n2.fecha = hoy(); n2.origen = "Alejandro"; A_.niveles = n2; }
+      const vi = num($("fVI").value), vc = num($("fVC").value);
+      if (vi !== (va.vi == null ? null : va.vi) || vc !== (va.compra == null ? null : va.compra)) { A_.valuador = { vi, compra: vc, fecha: hoy() }; camb = true; }
+      if (camb) cambio(); else banner("No hubo cambios en niveles ni en el Valuador.", true);
+    };
+    if (tz) $("rG").onclick = () => {
+      const tx = $("rX").value.trim(); if (!tx) { banner("Escribí qué pasó en la revisión."); return; }
+      const base = {}, opt = {};
+      document.querySelectorAll("[data-rb]").forEach(i => { base[i.dataset.rb] = num(i.value); });
+      document.querySelectorAll("[data-ro]").forEach(i => { opt[i.dataset.ro] = num(i.value); });
+      const f = $("rF").value || hoy();
+      tz.revisiones = tz.revisiones || []; tz.revisiones.push({ fecha: f, color: $("rC").value, texto: tx, base, opt });
+      tz.color = $("rC").value; tz.vigente = { base, opt }; tz.primer_tramo = $("rT").value === "1";
+      tareas().filter(x => x.ticker === k && x.tipo === "Trimestral" && !x.hecho && x.fecha <= addD(f, 30)).forEach(x => { G.controles[x.id] = Object.assign(G.controles[x.id] || {}, { hecho: f, nota: "Revisión registrada en la ficha" }); });
+      cambio();
+    };
+    $("fX").onclick = () => {
+      const filas = [["Dato", "Valor"], ["Activo", k], ["Nombre", A_.nombre || ""], ["Categoría", cat], ["Precio", xn(d.precio)], ["P/E LTM", xn(d.l)], ["P/E NTM", xn(d.n)], ["EV/EBITDA", xn(d.e)], ["Media 200", xn(d.ma200)], ["Próximo balance", d.prox_balance || ""]];
+      if (P && P.held) filas.push(["Valor US$", xn(P.vU)], ["Peso", xn(P.w, "0.00%")]);
+      MULT.forEach(([m, lab]) => filas.push(["Nivel " + lab, xn(nv[m])]));
+      filas.push(["Valor intrínseco", xn(va.vi)], ["Valor compra", xn(va.compra)]);
+      const hh = [{ nombre: "Ficha", filas }];
+      if (tz) {
+        const o = tz.original;
+        hh.push({ nombre: "Tesis", filas: [["Campo", "Valor"], ["Tipo", o.tipo], ["Fecha", o.fecha], ["Color", COLORES[tz.color]], ["Por qué / qué espero", o.porque], ["Tamaño objetivo", xn(o.tamano / 100, "0.0%")], ["Tramos", o.tramos], ["Siguiente tramo", o.siguiente || ""]].concat((o.condiciones || []).map(x => ["Condición " + x.tipo, `${x.indicador}: ${x.esperado} (ruptura ${x.ruptura})`])) });
+        hh.push({ nombre: "Objetivos", filas: [["Medida", "Entrada", "Base orig.", "Opt. orig.", "Base vigente", "Opt. vigente", "Actual"]].concat(MULT.map(([m, lab]) => [lab, xn(o.entrada[m]), xn(o.base[m]), xn(o.opt[m]), xn(tz.vigente.base[m]), xn(tz.vigente.opt[m]), xn(d[m])])) });
+        hh.push({ nombre: "Revisiones", filas: [["Fecha", "Color", "Texto", "Obj. base", "Obj. opt."]].concat((tz.revisiones || []).map(r => [r.fecha, COLORES[r.color], r.texto, xn(r.base.p), xn(r.opt.p)])) });
+      }
+      hh.push({ nombre: "Evaluaciones", filas: [["Fecha", "Precio", "Margen base", "CAGR base", "Rel. base", "Rel. opt.", "Precio máx. TIR", "Precio cumple todo", "Dictamen"]].concat(evs.map(e => [e.fecha, xn(e.precio), xn(e.r.margen.base, "0.0%"), xn(e.r.cagr.base, "0.0%"), e.r.sinPerdida ? "sin pérdida" : xn(e.r.rel_base), e.r.sinPerdida ? "sin pérdida" : xn(e.r.rel_opt), xn(e.r.pmax_tir), xn(e.r.p_todo), e.r.dictamen])) });
+      hh.push({ nombre: "Movimientos", filas: [["Fecha", "Instrumento", "Broker", "Tipo", "Cantidad", "Precio", "Moneda", "Motivo"]].concat(mv.map(m => [m.fecha, m.aid, m.broker, m.tipo, xn(m.cantidad), xn(m.precio), m.moneda, m.motivo])) });
+      xls("Ficha_" + k, hh);
+    };
+    $("fP").onclick = () => pdf("Ficha " + k);
+  }
+
+  // ---- Evaluar entrada
+  let EV = null;
+  function vEvaluar(k0) {
+    const c = C();
+    if (!EV || (k0 && EV.key !== k0)) {
+      const k = k0 || "", P = c.pos[k], A_ = G.activos[k] || {}, d = k ? datos(k) : {}, le = k ? ultimaEval(k) : null;
+      const cat = (P && P.cat) || A_.categoria || "";
+      EV = { key: k, fecha: hoy(), categoria: cat, carril: CARRIL[cat] && CARRIL[cat] !== "—" ? CARRIL[cat] : "Calidad", precio: d.precio || null, tir: le ? le.tir : G.params.umbrales.tir_exigida, div: le ? le.div : null,
+        vi: le ? Object.assign({}, le.vi) : { pes: null, base: A_.valuador ? A_.valuador.vi : null, opt: null }, p5: le ? Object.assign({}, le.p5) : { pes: null, base: null, opt: null },
+        mult: { p: d.precio || null, l: d.l || null, n: d.n || null, e: d.e || null }, nota: "", descartar: false };
+    }
+    const keys = Array.from(new Set(Object.keys(G.activos).concat(Object.keys(c.pos)))).sort();
+    let html = `<section class="card"><div class="row between"><h2>Evaluar entrada</h2><span class="note">Pilar 1 del reglamento. Los resultados se calculan mientras cargás.</span></div>
+      <div class="form">
+        <label class="f">Activo (ticker)<input class="in" id="eK" list="eKl" value="${esc(EV.key)}" placeholder="ej. ADBE" autocapitalize="characters"><datalist id="eKl">${keys.map(x => `<option value="${esc(x)}">`).join("")}</datalist></label>
+        <label class="f">Fecha<input class="in" type="date" id="eF" value="${EV.fecha}"></label>
+        <label class="f">Categoría<select class="in" id="eCat">${["", ...CATS].map(x => `<option ${x === EV.categoria ? "selected" : ""}>${x}</option>`).join("")}</select></label>
+        <label class="f">Carril<select class="in" id="eCar">${["Calidad", "Oportunidad"].map(x => `<option ${x === EV.carril ? "selected" : ""}>${x}</option>`).join("")}</select></label>
+        <label class="f">Precio de hoy (US$)<input class="in n" data-e="precio" value="${vin(EV.precio)}"></label>
+        <label class="f">TIR exigida (%)<input class="in n" data-e="tir" value="${vin(EV.tir)}"></label>
+        <label class="f">Dividendos + recompras (% anual, opcional)<input class="in n" data-e="div" value="${vin(EV.div)}"></label>
+      </div>
+      <div class="scroll"><table class="t"><thead><tr><th></th><th>Pesimista</th><th>Base</th><th>Optimista</th></tr></thead><tbody>
+        <tr><td class="txt">Valor intrínseco hoy (US$)</td>${["pes", "base", "opt"].map(s => `<td><input class="in n" data-vi="${s}" value="${vin(EV.vi[s])}"></td>`).join("")}</tr>
+        <tr><td class="txt">Precio estimado a 5 años (US$)</td>${["pes", "base", "opt"].map(s => `<td><input class="in n" data-p5="${s}" value="${vin(EV.p5[s])}"></td>`).join("")}</tr>
+      </tbody></table></div>
+      <div class="form">${MULT.slice(1).map(([m, lab]) => `<label class="f">${lab} de entrada<input class="in n" data-mu="${m}" value="${vin(EV.mult[m])}"></label>`).join("")}
+        <label class="f full">Nota (métodos de valuación usados, fuentes)<input class="in" id="eN" value="${esc(EV.nota)}"></label></div>
+      <div id="eRes"></div>
+      <div class="row noprint"><button class="btn" id="eGuardar">Guardar evaluación</button><button class="btn primary" id="eTesis">Guardar y escribir tesis</button><label class="note"><input type="checkbox" id="eDesc" ${EV.descartar ? "checked" : ""}> Descartar (no califica por calidad o riesgo)</label><button class="btn" id="eNueva">Nueva evaluación</button><button class="btn" id="eP">PDF</button></div>
+    </section>`;
+    const evs = G.evaluaciones.slice().sort((a, b) => (b.fecha + b.id).localeCompare(a.fecha + a.id));
+    html += `<section class="card"><div class="row between"><h3>Evaluaciones guardadas (${evs.length})</h3><button class="btn sm noprint" id="eX">Excel</button></div>${evs.length ? `<div class="scroll"><table class="t"><thead><tr><th>Fecha</th><th>Activo</th><th>Precio</th><th>Margen base</th><th>CAGR base</th><th>Rel. base</th><th>Rel. opt.</th><th>Precio máx. (TIR)</th><th>Cumple todo hasta</th><th class="l">Dictamen</th><th></th></tr></thead><tbody>
+      ${evs.map(e => `<tr><td>${dmy(e.fecha)}</td><td class="tk"><a href="#ficha/${encodeURIComponent(e.key)}">${esc(e.key)}</a></td><td>${fmt(e.precio, 2)}</td><td>${pc(e.r.margen.base)}</td><td>${pc(e.r.cagr.base)}</td><td>${e.r.sinPerdida ? "sin pérdida" : fmt(e.r.rel_base, 2) + "x"}</td><td>${e.r.sinPerdida ? "sin pérdida" : fmt(e.r.rel_opt, 2) + "x"}</td><td>${fmt(e.r.pmax_tir, 2)}</td><td>${fmt(e.r.p_todo, 2)}</td><td class="txt ${dictClase(e.r.dictamen)}">${esc(e.r.dictamen)}</td><td class="noprint"><button class="btn sm" data-del="${e.id}">Borrar</button></td></tr>`).join("")}</tbody></table></div>` : '<p class="muted">Todavía no hay evaluaciones.</p>'}</section>`;
+    $("main").innerHTML = html;
+    const leer = () => {
+      EV.key = $("eK").value.trim().toUpperCase(); EV.fecha = $("eF").value || hoy(); EV.categoria = $("eCat").value; EV.carril = $("eCar").value; EV.nota = $("eN").value; EV.descartar = $("eDesc").checked;
+      document.querySelectorAll("[data-e]").forEach(i => { EV[i.dataset.e] = num(i.value); });
+      document.querySelectorAll("[data-vi]").forEach(i => { EV.vi[i.dataset.vi] = num(i.value); });
+      document.querySelectorAll("[data-p5]").forEach(i => { EV.p5[i.dataset.p5] = num(i.value); });
+      document.querySelectorAll("[data-mu]").forEach(i => { EV.mult[i.dataset.mu] = num(i.value); });
+      EV.mult.p = EV.precio;
+    };
+    const mostrar = () => {
+      leer();
+      const r = evalCalc(EV), U_ = G.params.umbrales, cal = EV.carril !== "Oportunidad";
+      const chk = (b, t) => `<li class="${b ? "ok" : "no"}">${b ? "✓" : "✗"} ${t}</li>`;
+      $("eRes").innerHTML = `<div class="grid2"><div class="scroll"><table class="t"><thead><tr><th></th><th>Pesimista</th><th>Base</th><th>Optimista</th></tr></thead><tbody>
+        <tr><td class="txt">Margen de seguridad</td><td>${pcc(r.margen.pes)}</td><td>${pcc(r.margen.base)}</td><td>${pcc(r.margen.opt)}</td></tr>
+        <tr><td class="txt">CAGR a 5 años${EV.div ? " (con dividendos)" : ""}</td><td>${pcc(r.cagr.pes)}</td><td>${pcc(r.cagr.base)}</td><td>${pcc(r.cagr.opt)}</td></tr>
+        <tr><td class="txt">Relación acierto / error</td><td>—</td><td>${r.rel_base == null ? "—" : r.sinPerdida ? "sin pérdida" : fmt(r.rel_base, 2) + "x"}</td><td>${r.rel_opt == null ? "—" : r.sinPerdida ? "sin pérdida" : fmt(r.rel_opt, 2) + "x"}</td></tr>
+        </tbody></table></div>
+        <div class="card" style="border:0;padding:0"><div><span class="dict ${dictClase(r.dictamen)}">${esc(r.dictamen)}</span></div>
+        <ul class="al" style="list-style:none;padding-left:0">${chk(r.ok.margen, `Margen base ${pc(r.margen.base)} (${cal ? `≥ ${U_.margen_calidad}%, o ≥ ${U_.margen_calidad_flex}% si el CAGR base supera la TIR en ${U_.flex_puntos} puntos` : `≥ ${U_.margen_oportunidad}%`})`)}
+        ${chk(r.ok.cagr, `CAGR base ${pc(r.cagr.base)} (≥ TIR exigida ${fmt(r.tir * 100, 1)}%)`)}
+        ${chk(r.ok.rel_base, `Base / pesimista ${r.sinPerdida ? "sin pérdida" : fmt(r.rel_base, 2) + "x"} (≥ ${fmt(U_.rel_base, 1)}x)`)}
+        ${chk(r.ok.rel_opt, `Optimista / pesimista ${r.sinPerdida ? "sin pérdida" : fmt(r.rel_opt, 2) + "x"} (≥ ${fmt(U_.rel_opt, 1)}x)`)}</ul>
+        <dl class="dl"><dt>Precio máximo de compra (TIR)</dt><dd>${usd(r.pmax_tir, 2)}</dd><dt>Precio que cumple todos los umbrales</dt><dd>${usd(r.p_todo, 2)}</dd>
+        <dt>Tramos</dt><dd style="font-family:var(--f-body)">${r.dictamen === "Aprobada" ? "Se puede entrar en 1 tramo" : r.dictamen === "Aprobada en tramos" ? "2 tramos (50/50 o 60/40)" : "—"}</dd></dl></div></div>`;
+    };
+    document.querySelectorAll("#main input, #main select").forEach(i => i.addEventListener("input", mostrar));
+    $("eK").addEventListener("change", () => { const k = $("eK").value.trim().toUpperCase(); if (k && k !== EV.key) { EV = null; vEvaluar(k); } });
+    $("eCat").addEventListener("change", () => { const cr = CARRIL[$("eCat").value]; if (cr && cr !== "—") $("eCar").value = cr; mostrar(); });
+    mostrar();
+    const guardarEv = () => {
+      leer();
+      if (!EV.key) { banner("Falta el ticker."); return null; }
+      const r = evalCalc(EV);
+      if (r.dictamen === "Faltan datos") { banner("Faltan datos: precio, los tres valores intrínsecos y el precio base a 5 años."); return null; }
+      const e = JSON.parse(JSON.stringify(EV)); e.id = uid(); e.r = r; delete e.r.tir;
+      e.r.rel_base = r.sinPerdida ? null : r.rel_base; e.r.rel_opt = r.sinPerdida ? null : r.rel_opt;
+      G.evaluaciones.push(e);
+      const A_ = G.activos[EV.key] || (G.activos[EV.key] = {});
+      if (EV.categoria) A_.categoria = EV.categoria;
+      if (!A_.nombre && C().pos[EV.key]) A_.nombre = C().pos[EV.key].nombre;
+      return e;
+    };
+    $("eGuardar").onclick = () => { const e = guardarEv(); if (e) { banner(`Evaluación de ${esc(e.key)} guardada: <b>${esc(e.r.dictamen)}</b>.`, true); cambio(); } };
+    $("eTesis").onclick = () => { const e = guardarEv(); if (e) { cambio(false); location.hash = "#tesis/" + encodeURIComponent(e.key); } };
+    $("eNueva").onclick = () => { EV = null; location.hash = "#evaluar"; vEvaluar(null); };
+    $("eP").onclick = () => pdf("Evaluacion " + (EV.key || ""));
+    $("eX").onclick = () => xls("Evaluaciones", [hojasTodo()[2]]);
+    on("[data-del]", "click", e => { if (!confirm("¿Borrar esta evaluación?")) return; G.evaluaciones = G.evaluaciones.filter(x => x.id !== e.currentTarget.dataset.del); cambio(); });
+  }
+
+  // ---- Tesis (escribir / confirmar)
+  function vTesis(k) {
+    if (!k) { location.hash = "#inicio"; return; }
+    if (tesisDe(k)) { location.hash = "#ficha/" + encodeURIComponent(k); return; }
+    const c = C(), P = c.pos[k], d = datos(k), le = ultimaEval(k);
+    const T = G.tesis[k] || (G.tesis[k] = {});
+    const held = P && P.held;
+    const b = T.borrador || {
+      tipo: held && !le ? "mantenimiento" : "entrada", fecha: hoy(), porque: "", condiciones: [{ tipo: "Calidad", indicador: "", esperado: "", ruptura: "" }, { tipo: "Crecimiento", indicador: "", esperado: "", ruptura: "" }],
+      entrada: { p: d.precio || (le && le.precio) || null, l: d.l || (le && le.mult && le.mult.l) || null, n: d.n || (le && le.mult && le.mult.n) || null, e: d.e || (le && le.mult && le.mult.e) || null }, base: {}, opt: {}, tamano: P && topesDe(k, P.cat) ? topesDe(k, P.cat)[0] : null, tramos: le && le.r.dictamen === "Aprobada" ? "1 tramo" : "2 tramos (50/50)", siguiente: "",
+      escenarios: le ? { vi: le.vi, p5: le.p5, eval: le.id, dictamen: le.r.dictamen } : null
+    };
+    if (!b.base.p && le) {
+      b.base.p = le.vi.base; b.opt.p = le.vi.opt;
+      ["l", "n", "e"].forEach(m => { if (b.entrada[m] > 0 && b.entrada.p > 0) { b.base[m] = Math.round(b.entrada[m] * b.base.p / b.entrada.p * 10) / 10; b.opt[m] = Math.round(b.entrada[m] * b.opt.p / b.entrada.p * 10) / 10; } });
+    }
+    const condRow = (x, i) => `<tr class="cond"><td><select class="in" data-c="tipo" data-i="${i}">${TIPOS_COND.map(t => `<option ${t === x.tipo ? "selected" : ""}>${t}</option>`).join("")}</select></td><td><input class="in" data-c="indicador" data-i="${i}" value="${esc(x.indicador)}" placeholder="ej. Margen operativo"></td><td><input class="in" data-c="esperado" data-i="${i}" value="${esc(x.esperado)}" placeholder="ej. ≥ 30%"></td><td><input class="in" data-c="ruptura" data-i="${i}" value="${esc(x.ruptura)}" placeholder="ej. < 25% dos trimestres"></td><td><button class="btn sm danger" data-cdel="${i}" type="button">✕</button></td></tr>`;
+    let html = `<section class="card"><div class="note"><a href="#ficha/${encodeURIComponent(k)}">← Ficha de ${esc(k)}</a></div><h2>Tesis de ${esc(k)}</h2>
+      <p class="note">Se escribe antes de comprar (o, en Saldo inicio, con el precio de hoy). Al confirmarla queda congelada: los cambios posteriores se registran como revisiones.</p>
+      ${b.escenarios ? `<p class="note">Basada en la evaluación del ${dmy((G.evaluaciones.find(e => e.id === b.escenarios.eval) || {}).fecha)}: ${esc(b.escenarios.dictamen)}.</p>` : (held ? "" : '<p class="banner">No hay una evaluación de este activo. Conviene <a href="#evaluar/' + encodeURIComponent(k) + '">evaluarlo</a> antes.</p>')}
+      <div class="form"><label class="f">Tipo<select class="in" id="tTipo"><option value="entrada" ${b.tipo === "entrada" ? "selected" : ""}>Tesis de entrada</option><option value="mantenimiento" ${b.tipo === "mantenimiento" ? "selected" : ""}>Tesis de mantenimiento (Saldo inicio)</option></select></label>
+        <label class="f">Fecha<input class="in" type="date" id="tF" value="${b.fecha}"></label>
+        <label class="f">Tamaño objetivo (% cartera)<input class="in n" id="tTam" value="${vin(b.tamano)}"></label>
+        <label class="f">Tramos<select class="in" id="tTr">${["1 tramo", "2 tramos (50/50)", "2 tramos (60/40)", "3 tramos"].map(x => `<option ${x === b.tramos ? "selected" : ""}>${x}</option>`).join("")}</select></label>
+        <label class="f full">Por qué entro y qué espero (3 a 5 líneas)<textarea class="in" id="tPq">${esc(b.porque)}</textarea></label>
+        <label class="f full">Qué dispara el siguiente tramo (retroceso a un precio, o confirmación en el próximo balance)<input class="in" id="tSig" value="${esc(b.siguiente)}"></label></div>
+      <h3>Condiciones prioritarias</h3><div class="scroll"><table class="t"><thead><tr><th>Tipo</th><th class="l">Indicador</th><th class="l">Valor esperado</th><th class="l">Ruptura</th><th></th></tr></thead><tbody id="tCond">${b.condiciones.map(condRow).join("")}</tbody></table></div>
+      <div><button class="btn sm" id="tAdd" type="button">+ Condición</button></div>
+      <h3>Entrada y objetivos de venta</h3><p class="note">Venta base y optimista = precio y múltiplos a los que, con lo que sabés hoy, la acción estaría sobrevaluada. La alerta salta con lo que llegue primero.</p>
+      <div class="scroll"><table class="t"><thead><tr><th>Medida</th><th>Entrada</th><th>Venta base</th><th>Venta optimista</th></tr></thead><tbody>
+        ${MULT.map(([m, lab]) => `<tr><td class="txt">${lab}</td><td><input class="in n" data-te="${m}" value="${vin(b.entrada[m])}"></td><td><input class="in n" data-tb="${m}" value="${vin(b.base[m])}"></td><td><input class="in n" data-to="${m}" value="${vin(b.opt[m])}"></td></tr>`).join("")}
+      </tbody></table></div>
+      <div class="row"><button class="btn" id="tBorr">Guardar borrador</button><button class="btn primary" id="tConf">Confirmar y congelar</button><a class="btn" href="#ficha/${encodeURIComponent(k)}">Volver</a></div></section>`;
+    $("main").innerHTML = html;
+    const leer = () => {
+      b.tipo = $("tTipo").value; b.fecha = $("tF").value || hoy(); b.tamano = num($("tTam").value); b.tramos = $("tTr").value; b.porque = $("tPq").value.trim(); b.siguiente = $("tSig").value.trim();
+      document.querySelectorAll("[data-c]").forEach(i => { b.condiciones[+i.dataset.i][i.dataset.c] = i.value.trim(); });
+      document.querySelectorAll("[data-te]").forEach(i => { b.entrada[i.dataset.te] = num(i.value); });
+      document.querySelectorAll("[data-tb]").forEach(i => { b.base[i.dataset.tb] = num(i.value); });
+      document.querySelectorAll("[data-to]").forEach(i => { b.opt[i.dataset.to] = num(i.value); });
+    };
+    $("tAdd").onclick = () => { leer(); b.condiciones.push({ tipo: "Otro", indicador: "", esperado: "", ruptura: "" }); T.borrador = b; vTesis(k); };
+    on("[data-cdel]", "click", e => { leer(); b.condiciones.splice(+e.currentTarget.dataset.cdel, 1); T.borrador = b; vTesis(k); });
+    $("tBorr").onclick = () => { leer(); T.borrador = b; banner("Borrador guardado.", true); cambio(false); };
+    $("tConf").onclick = () => {
+      leer();
+      const falt = [];
+      if (!b.porque) falt.push("por qué entro"); if (!b.condiciones.some(x => x.indicador && x.ruptura)) falt.push("al menos una condición con ruptura");
+      if (!(b.base.p > 0) && !(b.base.n > 0)) falt.push("objetivo de venta base"); if (!(b.entrada.p > 0)) falt.push("precio de entrada");
+      if (falt.length) { banner("Para confirmar falta: " + falt.join(", ") + "."); return; }
+      if (!confirm("Al confirmar, la tesis queda congelada. ¿Seguimos?")) return;
+      b.condiciones = b.condiciones.filter(x => x.indicador);
+      G.tesis[k] = { original: b, vigente: { base: Object.assign({}, b.base), opt: Object.assign({}, b.opt) }, color: "verde", revisiones: [], primer_tramo: /2 tramos|3 tramos/.test(b.tramos) && b.tipo === "entrada" };
+      cambio(false); location.hash = "#ficha/" + encodeURIComponent(k);
+    };
+  }
+
+  // ---- Movimientos
+  function vMovs(kf) {
+    const c = C();
+    const conc = [];
+    const sum = {};
+    G.movimientos.forEach(m => { const s = sum[m.aid] || (sum[m.aid] = {}); s[m.broker] = (s[m.broker] || 0) + (m.tipo === "Venta" ? -1 : 1) * (+m.cantidad || 0); });
+    CFG.activos.forEach(a => BROKERS.forEach(b => { const q = +((U.cant[a.id] || {})[b]) || 0, s = (sum[a.id] || {})[b] || 0; if (Math.abs(q - s) > 1e-6) conc.push({ a, b, q, s, dif: q - s }); }));
+    const ids = CFG.activos.slice().sort((x, y) => x.ticker.localeCompare(y.ticker));
+    const pre = kf ? ids.find(a => ACC.has(a.tipo) && posKey(a) === kf) : null;
+    let html = `<section class="card"><h2>Registrar movimiento</h2><div class="form">
+      <label class="f">Fecha<input class="in" type="date" id="mF" value="${hoy()}"></label>
+      <label class="f">Instrumento<select class="in" id="mA">${ids.map(a => `<option value="${esc(a.id)}" ${pre && pre.id === a.id ? "selected" : ""}>${esc(a.ticker)} · ${esc(a.tipo)}</option>`).join("")}</select></label>
+      <label class="f">Broker<select class="in" id="mB">${BROKERS.map(b => `<option>${b}</option>`).join("")}</select></label>
+      <label class="f">Tipo<select class="in" id="mT"><option>Compra</option><option>Venta</option></select></label>
+      <label class="f">Cantidad<input class="in n" id="mQ"></label>
+      <label class="f">Precio (moneda del instrumento)<input class="in n" id="mP"></label>
+      <label class="f">Motivo<select class="in" id="mM">${MOTIVOS.map(x => `<option>${x}</option>`).join("")}</select></label>
+      <label class="f full">Nota<input class="in" id="mN" placeholder="ej. primer tramo; recorte a 10%"></label></div>
+      <div class="row"><button class="btn primary" id="mG">Registrar</button><span class="note">Acordate de actualizar también la cantidad en la Cartera del Tablero.</span></div></section>`;
+    html += `<section class="card"><h3>Conciliación con la Cartera</h3>${conc.length ? `<p class="note">Estas cantidades de la Cartera no coinciden con la suma de los movimientos registrados. Registrá el movimiento que falta o corregí la Cartera.</p><div class="scroll"><table class="t"><thead><tr><th>Instrumento</th><th class="l">Broker</th><th>Cartera</th><th>Movimientos</th><th>Diferencia</th><th></th></tr></thead><tbody>${conc.map((x, i) => `<tr><td class="txt">${esc(x.a.ticker)} <span class="muted">${esc(x.a.tipo)}</span></td><td class="txt">${x.b}</td><td>${qf(x.q)}</td><td>${qf(x.s)}</td><td class="${x.dif > 0 ? "up" : "down"}">${x.dif > 0 ? "+" : ""}${qf(x.dif)}</td><td><button class="btn sm" data-conc="${i}">Cargar en el formulario</button></td></tr>`).join("")}</tbody></table></div>` : '<p class="ok">✓ La Cartera coincide con los movimientos registrados.</p>'}</section>`;
+    const movs = G.movimientos.filter(m => !kf || m.key === kf).sort((a, b) => (b.fecha + b.id).localeCompare(a.fecha + a.id));
+    html += `<section class="card"><div class="row between"><h3>Movimientos ${kf ? "de " + esc(kf) : ""} (${movs.length})</h3><div class="row noprint">${kf ? '<a class="btn sm" href="#movimientos">Ver todos</a>' : ""}<button class="btn sm" id="mX">Excel</button><button class="btn sm" id="mPdf">PDF</button></div></div>
+      <div class="scroll"><table class="t"><thead><tr><th>Fecha</th><th class="l">Activo</th><th class="l">Instrumento</th><th class="l">Broker</th><th class="l">Tipo</th><th>Cantidad</th><th>Precio</th><th class="l">Motivo</th><th class="l">Nota</th><th></th></tr></thead><tbody>
+      ${movs.map(m => `<tr><td>${dmy(m.fecha)}</td><td class="tk"><a href="#ficha/${encodeURIComponent(m.key)}">${esc(m.key)}</a></td><td class="txt">${esc(m.aid)}</td><td class="txt">${esc(m.broker)}</td><td class="txt">${esc(m.tipo)}</td><td>${qf(m.cantidad)}</td><td>${fmt(m.precio, 2)} <span class="muted">${esc(m.moneda || "")}</span></td><td class="txt">${esc(m.motivo)}</td><td class="txt">${esc(m.nota || "")}</td><td class="noprint">${m.tipo === "Saldo inicio" ? "" : `<button class="btn sm" data-mdel="${m.id}">Borrar</button>`}</td></tr>`).join("")}</tbody></table></div></section>`;
+    $("main").innerHTML = html;
+    $("mG").onclick = () => {
+      const a = CFG.activos.find(x => x.id === $("mA").value), q = num($("mQ").value);
+      if (!(q > 0)) { banner("Falta la cantidad."); return; }
+      G.movimientos.push({ id: uid(), fecha: $("mF").value || hoy(), broker: $("mB").value, aid: a.id, key: ACC.has(a.tipo) ? posKey(a) : a.ticker, tipo: $("mT").value, cantidad: q, precio: num($("mP").value), moneda: a.moneda, motivo: $("mM").value, nota: $("mN").value.trim() });
+      banner("Movimiento registrado.", true); cambio();
+    };
+    on("[data-conc]", "click", e => { const x = conc[+e.currentTarget.dataset.conc]; $("mA").value = x.a.id; $("mB").value = x.b; $("mT").value = x.dif > 0 ? "Compra" : "Venta"; $("mQ").value = vin(Math.abs(x.dif)); $("mP").value = vin((D.precios[x.a.id] || {}).precio); $("mQ").focus(); });
+    on("[data-mdel]", "click", e => { if (!confirm("¿Borrar este movimiento?")) return; G.movimientos = G.movimientos.filter(m => m.id !== e.currentTarget.dataset.mdel); cambio(); });
+    $("mX").onclick = () => xls("Movimientos", [hojasTodo()[5]]);
+    $("mPdf").onclick = () => pdf("Movimientos");
+  }
+
+  // ---- Asignación
+  function vAsig() {
+    const A = asignacion(), gl = G.params.globales;
+    const fila = r => `<tr><td class="txt">${esc(r.nombre)}${r.exc ? ' <span class="tag i">excepción</span>' : ""}</td><td>${r.cuenta ? r.actual : fmt(r.actual, 2) + "%"}${r.compra ? barra(r.actual, [r.compra, r.tope]) : ""}</td><td>${r.cuenta ? r.tope : (r.max ? "≤ " : "≥ ") + fmt(r.tope, 1) + "%"}${r.compra ? ` <span class="muted">(compra ${fmt(r.compra, 1)}%)</span>` : ""}${r.meta ? ` <span class="muted">(meta ${fmt(r.meta, 0)}%)</span>` : ""}</td><td class="txt ${r.ok ? "ok" : "no"}">${r.ok ? (r.compra && r.actual > r.compra ? '<span class="warn">Entre topes: no ampliar</span>' : "Cumple") : "No cumple"}</td></tr>`;
+    const grupos = ["Posición", "Global", "Sector", "Tesis temática", "Emisor argentino"];
+    let html = `<div class="kpis">${kpi("Reglas cumplidas", pc(A.pctReglas, 0), A.cumplidas + " de " + A.total)}${kpi("Exceso en posiciones", pc(A.exceso, 2), "suma de lo que pasa los topes de recorte")}${kpi("Liquidez", fmt(A.liq, 1) + "%", "mínimo " + gl.liquidez_min + "%")}${kpi("Posiciones RV", A.pos.length + " / " + gl.posiciones, "")}</div>
+      <section class="card"><div class="row between"><h2>Límites</h2><div class="row noprint"><button class="btn" id="aFoto">Guardar foto de cumplimiento</button><button class="btn" id="aX">Excel</button><button class="btn" id="aP">PDF</button></div></div>
+      ${grupos.map(g => { const rs = A.reglas.filter(r => r.grupo === g).sort((a, b) => (a.ok - b.ok) || (b.actual - a.actual)); return rs.length ? `<h3>${g === "Posición" ? "Por posición" : g === "Global" ? "Globales" : g === "Sector" ? "Por sector" : g === "Tesis temática" ? "Tesis temáticas" : "Por emisor argentino (acción + ONs)"}</h3><div class="scroll"><table class="t"><thead><tr><th>Límite</th><th>Actual</th><th>Tope</th><th class="l">Estado</th></tr></thead><tbody>${rs.map(fila).join("")}</tbody></table></div>` : ""; }).join("")}
+      <p class="note">Base: valor total de la cartera consolidada en dólares MEP, liquidez incluida. Un activo en dos categorías toma el tope más bajo. La liquidez suma efectivo y los FCI marcados en Parámetros.</p></section>`;
+    html += `<section class="card"><h3>Excepciones</h3>${G.excepciones.length ? `<div class="scroll"><table class="t"><thead><tr><th>Límite</th><th class="l">Activo</th><th class="l">Justificación</th><th class="l">Plan</th><th>Revisar</th><th class="l">Estado</th><th></th></tr></thead><tbody>${G.excepciones.map(x => `<tr><td class="txt">${esc(x.limite)}</td><td class="txt">${esc(x.key || "")}</td><td class="txt">${esc(x.justificacion)}</td><td class="txt">${esc(x.plan)}</td><td>${dmy(x.revisar)}</td><td class="txt">${x.cerrada ? "Cerrada" : "Abierta"}</td><td class="noprint"><button class="btn sm" data-xc="${x.id}">${x.cerrada ? "Reabrir" : "Cerrar"}</button></td></tr>`).join("")}</tbody></table></div>` : '<p class="muted">Sin excepciones registradas.</p>'}
+      <details class="box noprint"><summary>Registrar una excepción</summary><div class="form" style="margin-top:10px">
+        <label class="f">Límite excedido<input class="in" id="xL" list="xLl" placeholder="ej. Posición GGAL"><datalist id="xLl">${A.reglas.filter(r => !r.ok).map(r => `<option value="${esc(r.grupo === "Posición" ? "Posición " + r.key : r.nombre)}">`).join("")}</datalist></label>
+        <label class="f">Activo (si corresponde)<input class="in" id="xK" placeholder="ej. GGAL"></label>
+        <label class="f">Revisar el<input class="in" type="date" id="xR" value="${addD(hoy(), 90)}"></label>
+        <label class="f">Plan<select class="in" id="xP"><option>Mantener</option><option>Reducir de a poco</option><option>Vender</option></select></label>
+        <label class="f full">Justificación<input class="in" id="xJ"></label>
+        <div class="full"><button class="btn primary" id="xG">Registrar excepción</button></div></div></details></section>`;
+    html += `<section class="card"><h3>Evolución del cumplimiento</h3>${G.cumplimiento.length ? `<div class="scroll"><table class="t"><thead><tr><th>Fecha</th><th>Reglas cumplidas</th><th>Exceso en posiciones</th><th class="l">Nota</th></tr></thead><tbody>${G.cumplimiento.slice().reverse().map(x => `<tr><td>${dmy(x.fecha)}</td><td>${pc(x.reglas, 0)}</td><td>${pc(x.exceso, 2)}</td><td class="txt">${esc(x.nota || "")}</td></tr>`).join("")}</tbody></table></div>` : '<p class="muted">Se guarda una foto cada vez que marcás hecho el control mensual (o con el botón de arriba).</p>'}</section>`;
+    $("main").innerHTML = html;
+    $("aFoto").onclick = () => { G.cumplimiento.push({ fecha: hoy(), reglas: A.pctReglas, exceso: A.exceso, nota: "Foto manual" }); cambio(); };
+    $("aX").onclick = () => { const h = hojasTodo(); xls("Asignacion", [h[6], h[8], h[9]]); };
+    $("aP").onclick = () => pdf("Asignacion");
+    $("xG").onclick = () => {
+      const l = $("xL").value.trim(), j = $("xJ").value.trim(); if (!l || !j) { banner("Completá el límite y la justificación."); return; }
+      G.excepciones.push({ id: uid(), limite: l, key: $("xK").value.trim().toUpperCase() || (l.startsWith("Posición ") ? l.slice(9).trim() : ""), justificacion: j, plan: $("xP").value, revisar: $("xR").value, alta: hoy() });
+      cambio();
+    };
+    on("[data-xc]", "click", e => { const x = G.excepciones.find(y => y.id === e.currentTarget.dataset.xc); x.cerrada = !x.cerrada; cambio(); });
+  }
+
+  // ---- Controles
+  function vControles() {
+    const tar = tareas(), h0 = hoy();
+    const venc = tar.filter(t => !t.hecho && t.fecha < h0), prox = tar.filter(t => !t.hecho && t.fecha >= h0 && t.fecha <= addD(h0, 30)), luego = tar.filter(t => !t.hecho && t.fecha > addD(h0, 30) && t.fecha <= addD(h0, 400)), hechas = tar.filter(t => t.hecho).sort((a, b) => b.hecho.localeCompare(a.hecho));
+    const item = t => `<div class="tarea ${t.hecho ? "hecha" : t.fecha < h0 ? "venc" : ""}"><div class="fe">${dmy(t.fecha)}</div><div><span class="tag ${t.tipo === "Trimestral" ? "i" : ""}">${esc(t.tipo)}</span> ${t.ticker ? `<a href="#ficha/${encodeURIComponent(t.ticker)}">${esc(t.titulo)}</a>` : esc(t.titulo)}
+      ${t.hecho ? `<div class="note">Hecho el ${dmy(t.hecho)}${t.nota ? " — " + esc(t.nota) : ""}</div>` : `<details><summary class="note">Qué hacer</summary><ol>${(PASOS[t.tipo] || []).map(p => `<li>${esc(p)}</li>`).join("")}</ol></details>`}</div>
+      <div class="acc noprint">${t.hecho ? `<button class="btn sm" data-undo="${esc(t.id)}">Deshacer</button>` : `<div class="row"><input class="in" type="date" value="${h0}" data-fh="${esc(t.id)}" aria-label="Fecha en que lo hiciste" style="width:140px"><input class="in" placeholder="Nota" data-nh="${esc(t.id)}" style="width:140px"><button class="btn sm primary" data-hecho="${esc(t.id)}">Hecho</button></div>`}</div></div>`;
+    let html = `<section class="card"><div class="row between"><h2>Controles</h2><div class="row noprint"><button class="btn" id="cX">Excel</button><button class="btn" id="cP">PDF</button></div></div>
+      <p class="note">Semanal (viernes), mensual (último día hábil), trimestral por empresa (${G.params.salidas.revision_dias_post_balance} días después de cada balance) y anual (diciembre). Marcá cada uno con la fecha en que lo hiciste.</p>
+      <h3>${venc.length ? `<span class="down">Vencidos (${venc.length})</span>` : "Vencidos"}</h3>${venc.length ? venc.map(item).join("") : '<p class="muted">Ninguno.</p>'}
+      <h3>Próximos 30 días</h3>${prox.length ? prox.map(item).join("") : '<p class="muted">Ninguno.</p>'}
+      <details class="box"><summary>Más adelante (${luego.length})</summary>${luego.map(item).join("")}</details>
+      <details class="box"><summary>Hechos (${hechas.length})</summary>${hechas.map(item).join("")}</details></section>`;
+    $("main").innerHTML = html;
+    on("[data-hecho]", "click", e => {
+      const id = e.currentTarget.dataset.hecho, f = document.querySelector(`[data-fh="${CSS.escape(id)}"]`).value || hoy(), n = document.querySelector(`[data-nh="${CSS.escape(id)}"]`).value.trim();
+      G.controles[id] = Object.assign(G.controles[id] || {}, { hecho: f, nota: n });
+      if (id.startsWith("men-")) { const A = asignacion(); G.cumplimiento.push({ fecha: f, reglas: A.pctReglas, exceso: A.exceso, nota: "Control mensual" }); }
+      if (id.startsWith("exc-")) { /* la excepción sigue abierta hasta que se cierre o se cambie la fecha en Asignación */ }
+      cambio();
+    });
+    on("[data-undo]", "click", e => { const c = G.controles[e.currentTarget.dataset.undo]; if (c) { delete c.hecho; delete c.nota; if (!c.prog) delete G.controles[e.currentTarget.dataset.undo]; } cambio(); });
+    $("cX").onclick = () => xls("Controles", [hojasTodo()[7]]);
+    $("cP").onclick = () => pdf("Controles");
+  }
+
+  // ---- Parámetros
+  function vParams() {
+    const p = G.params, liqC = CFG.activos.filter(a => a.tipo === "FCI");
+    const inp = (grp, k, lab) => `<label class="f">${lab}<input class="in n" data-pg="${grp}" data-pk="${k}" value="${vin(p[grp][k])}"></label>`;
+    let html = `<section class="card"><div class="row between"><h2>Parámetros del reglamento</h2><button class="btn primary" id="pG">Aplicar cambios</button></div>
+      <p class="note">Según el reglamento, se cambian en la revisión anual (salvo un error evidente). Todos en %, salvo las relaciones (x) y las cantidades.</p>
+      <h3>Topes por posición (% de la cartera)</h3><div class="scroll"><table class="t"><thead><tr><th>Categoría</th><th>Tope de compra</th><th>Recorte al pasar</th><th>Carril</th></tr></thead><tbody>
+      ${CATS.map(cat => `<tr><td class="txt">${cat}</td><td><input class="in n" data-tc="${cat}" data-ti="0" value="${vin((p.topes[cat] || [])[0])}"></td><td><input class="in n" data-tc="${cat}" data-ti="1" value="${vin((p.topes[cat] || [])[1])}"></td><td class="txt">${CARRIL[cat]}</td></tr>`).join("")}</tbody></table></div>
+      <label class="f">Topes propios de un activo (uno por línea: TICKER compra recorte)<textarea class="in" id="pTA">${esc(Object.entries(p.topes_activo).map(([k, v]) => k + " " + vin(v[0]) + " " + vin(v[1])).join("\n"))}</textarea></label>
+      <h3>Topes globales</h3><div class="form">${inp("globales", "sector", "Sector o tesis temática")}${inp("globales", "energia_ar", "Energía argentina")}${inp("globales", "argentina", "Argentina total (tope)")}${inp("globales", "argentina_meta", "Argentina total (meta)")}${inp("globales", "soberanos", "Soberanos argentinos")}${inp("globales", "emisor_ar", "Emisor argentino")}${inp("globales", "china", "China total")}${inp("globales", "liquidez_min", "Liquidez mínima")}${inp("globales", "posiciones", "Posiciones RV (cantidad)")}${inp("globales", "chica", "Aviso de posición chica")}</div>
+      <label class="f">Relación de CEDEARs por acción (una por línea: TICKER relación). Sin dato se calcula aproximada<textarea class="in" id="pRC">${esc(Object.entries(p.ratios_cedear || {}).map(([k, v]) => k + " " + vin(v)).join("\n"))}</textarea></label>
+      <label class="f">Tesis temáticas (una por línea: Nombre: TICKER, TICKER)<textarea class="in" id="pTe">${esc((p.temas || []).map(t => t.nombre + ": " + t.tickers.join(", ")).join("\n"))}</textarea></label>
+      <div><span class="note">FCI que cuentan como liquidez:</span><div class="row">${liqC.map(a => `<label class="note"><input type="checkbox" data-liq="${esc(a.id)}" ${(p.liquidez_ids || []).includes(a.id) ? "checked" : ""}> ${esc(a.nombre)}</label>`).join("")}</div></div>
+      <h3>Umbrales de entrada</h3><div class="form">${inp("umbrales", "margen_calidad", "Margen base Calidad")}${inp("umbrales", "margen_calidad_flex", "Margen admitido con excepción")}${inp("umbrales", "flex_puntos", "Puntos de CAGR sobre la TIR para la excepción")}${inp("umbrales", "margen_oportunidad", "Margen base Oportunidad")}${inp("umbrales", "rel_base", "Relación base / pesimista (x)")}${inp("umbrales", "rel_opt", "Relación optimista / pesimista (x)")}${inp("umbrales", "un_tramo", "Relación para entrar en 1 tramo (x)")}${inp("umbrales", "tir_exigida", "TIR exigida por defecto")}</div>
+      <h3>Salidas y controles</h3><div class="form">${inp("salidas", "tir_escalon1", "TIR base para 1.er escalón")}${inp("salidas", "tir_escalon2", "TIR base para 2.º escalón")}${inp("salidas", "estancamiento_trim", "Trimestres de estancamiento")}${inp("salidas", "rotacion_puntos", "Puntos de CAGR para rotar")}${inp("salidas", "balance_aviso_dias", "Avisar balance con (días)")}${inp("salidas", "revision_dias_post_balance", "Revisión trimestral, días después del balance")}</div>
+    </section>`;
+    $("main").innerHTML = html;
+    $("pG").onclick = () => {
+      document.querySelectorAll("[data-tc]").forEach(i => { const c_ = i.dataset.tc; p.topes[c_] = p.topes[c_] || [null, null]; p.topes[c_][+i.dataset.ti] = num(i.value); });
+      const ta = {}; $("pTA").value.split("\n").forEach(l => { const x = l.trim().split(/\s+/); if (x.length >= 3) ta[x[0].toUpperCase()] = [num(x[1]), num(x[2])]; }); p.topes_activo = ta;
+      document.querySelectorAll("[data-pg]").forEach(i => { const v = num(i.value); if (v != null) p[i.dataset.pg][i.dataset.pk] = v; });
+      const rc = {}; $("pRC").value.split("\n").forEach(l => { const x = l.trim().split(/\s+/); if (x.length >= 2 && num(x[1]) > 0) rc[x[0].toUpperCase()] = num(x[1]); }); p.ratios_cedear = rc;
+      p.temas = $("pTe").value.split("\n").map(l => { const [n, t] = l.split(":"); return n && t ? { nombre: n.trim(), tickers: t.split(",").map(x => x.trim().toUpperCase()).filter(Boolean) } : null; }).filter(Boolean);
+      p.liquidez_ids = Array.from(document.querySelectorAll("[data-liq]")).filter(i => i.checked).map(i => i.dataset.liq);
+      banner("Parámetros actualizados.", true); cambio();
+    };
+  }
+
+  // ---- Ajustes
+  function vAjustes() {
+    const tok = ls.get(LK.gh);
+    let html = `<section class="card"><h2>Ajustes de este aparato</h2>
+      <h3>Clave de GitHub (guardado directo)</h3><p>${tok ? '<span class="ok">Este aparato guarda directo en GitHub.</span>' : "Este aparato todavía no tiene la clave: los cambios quedan solo acá hasta que la cargues."} La misma clave sirve para esta web y para la Cartera del Tablero.</p>
+      <ol class="note"><li>Entrá a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> con tu cuenta.</li><li>Nombre: <b>Tablero y Gestión</b>. Vencimiento: el más largo que te ofrezca.</li><li>En <b>Repository access</b> elegí <b>Only select repositories</b> → <b>tablero-mercados</b>.</li><li>En <b>Permissions → Repository permissions</b>, <b>Contents</b>: <b>Read and write</b>. Nada más.</li><li>Tocá <b>Generate token</b>, copiá la clave y pegala acá abajo. Hacelo una vez en la notebook y otra en el celular.</li></ol>
+      <div class="row"><input class="in" type="password" id="gTok" placeholder="github_pat_…" aria-label="Clave de GitHub" style="max-width:380px;width:100%" autocomplete="off"><button class="btn primary" id="gProbar">Probar y guardar</button>${tok ? '<button class="btn" id="gQuitar">Quitar</button>' : ""}</div>
+      <h3>Exportar todo</h3><div class="row"><button class="btn" id="gX">Excel completo</button><button class="btn" id="gResp">Descargar respaldo (sin cifrar)</button><label class="btn">Cargar respaldo<input type="file" id="gFile" accept="application/json,.json" hidden></label></div>
+      <p class="note">El respaldo sin cifrar es un archivo con todos tus datos de Gestión. Guardalo en un lugar seguro.</p>
+      <h3>Contraseña</h3><p class="note">Es la misma de la Cartera. Si la cambiás en la Cartera, esta web te pide una vez la anterior y al guardar pasa sus datos a la nueva.</p>
+      <div class="row"><button class="btn" id="gOlv">Olvidar la contraseña en este aparato</button></div>
+      <p class="note">Datos de mercado: ${M ? "Yahoo, actualizados al " + esc(M.actualizado || "") + (M.avisos && M.avisos.length ? " · " + M.avisos.length + " avisos" : "") : "todavía no se generaron (se actualizan de lunes a viernes después del cierre)"}. Cartera: ${esc(D.actualizado || "")}.</p></section>`;
+    $("main").innerHTML = html;
+    $("gProbar").onclick = async () => {
+      const t = $("gTok").value.trim(); if (!t) return;
+      try { const r = await fetch(`https://api.github.com/repos/${REPO}`, { headers: { Authorization: "Bearer " + t, Accept: "application/vnd.github+json" } }); const j = await r.json(); if (!r.ok || !(j.permissions && j.permissions.push)) throw new Error(r.ok ? "la clave no tiene permiso de escritura" : (j.message || r.status)); ls.set(LK.gh, t); banner("Clave guardada en este aparato." + (dirty ? " Ahora tocá «Guardar cambios»." : ""), true); if (dirty) $("barTxt").textContent = "Hay cambios sin guardar."; render(); }
+      catch (e) { banner("La clave no funcionó: " + esc(e.message)); }
+    };
+    if (tok) $("gQuitar").onclick = () => { ls.del(LK.gh); render(); };
+    $("gX").onclick = () => xls("Gestion_completo", hojasTodo());
+    $("gResp").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(G, null, 1)], { type: "application/json" })); a.download = "gestion_respaldo_" + Exportar.hoy() + ".json"; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 500); };
+    $("gFile").onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const g = JSON.parse(await f.text()); if (!g.params || !g.activos) throw new Error("no parece un respaldo de Gestión"); if (!confirm("Esto reemplaza todos los datos de Gestión por los del archivo. ¿Seguimos?")) return; G = normalizarG(g); cambio(); banner("Respaldo cargado. Tocá «Guardar cambios».", true); } catch (er) { banner("No se pudo cargar: " + esc(er.message)); } };
+    $("gOlv").onclick = () => { if (!confirm("Se borra la contraseña recordada en este aparato (también para la Cartera). ¿Seguimos?")) return; ls.del(LK.key); ls.del(LK.salt); location.reload(); };
+  }
+
+  window.__gestion = { evalCalc: x => evalCalc(x), hojas: () => hojasTodo(), get G() { return G; } };
+  iniciar();
+})();
