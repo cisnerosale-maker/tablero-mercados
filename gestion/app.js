@@ -15,13 +15,24 @@
   const TIPOS_COND = ["Calidad", "Crecimiento", "Cobertura", "Revaluación de múltiplo", "Dividendo / recompras", "Ciclo", "Turnaround", "Otro"];
   const MULT = [["p", "Precio (US$)"], ["l", "P/E LTM"], ["n", "P/E NTM"], ["e", "EV/EBITDA LTM"]];
   const COLORES = { verde: "Verde", amarilla: "Amarilla", roja: "Roja" };
+  const LISTAS = {
+    idea: { nombre: "Ideas de inversión", corto: "Ideas de inversión", ayuda: "Acciones que estás analizando para entrar, ampliar, reducir, salir o dejar de seguir.",
+      campos: [["tipo", "Tipo de idea", "tipo"], ["titulo", "En qué consiste la idea", "txt"], ["detalle", "Qué estoy analizando", "area"], ["seguir", "Qué tengo que seguir", "area"], ["aviso", "Avisarme el", "fecha"]] },
+    seguimiento: { nombre: "Ideas de seguimiento", corto: "Seguimiento a futuro", ayuda: "Acciones que en algún momento querés analizar, para ver cómo evolucionan.",
+      campos: [["titulo", "Idea", "txt"], ["causa", "Por qué la quiero analizar", "area"], ["detalle", "Mi análisis / qué puede pasar", "area"], ["aviso", "Revisar el", "fecha"]] },
+    espera: { nombre: "Lista de espera", corto: "Lista de espera", ayuda: "Acciones ya evaluadas en las que querés entrar, pero por algo todavía no invertís.",
+      campos: [["titulo", "Por qué quiero entrar", "area"], ["condicion", "Por qué no entro todavía / qué tiene que pasar", "area"], ["precio_entrada", "Precio al que entraría (US$, opcional)", "num"], ["aviso", "Revisar el", "fecha"]] }
+  };
+  const TIPOS_IDEA = ["Entrar", "Ampliar", "Reducir", "Salir", "Dejar de seguir", "Otra"];
+  const ESTADOS_IDEA = ["Abierta", "Concretada", "Descartada"];
   const PASOS = {
     Semanal: ["Correr la lista SEGUIMIENTO NIVELES de TIKR (o mirar la pantalla Inicio).", "Revisar señales de ampliación (precio o múltiplo debajo del nivel de compra).", "Revisar señales de venta por valuación (objetivo base u optimista).", "Mirar las fechas de balance próximas y las noticias importantes.", "Si no hay señales, no se opera."],
     Mensual: ["Actualizar cantidades en la Cartera y conciliar con los movimientos.", "Comparar cada peso con su tope de compra y de recorte; ejecutar recortes.", "Controlar los topes globales y la liquidez mínima.", "Revisar avisos de posición chica y excepciones próximas a vencer.", "Guardar los indicadores de cumplimiento (se guardan al marcar este control como hecho).", "Renovar cauciones y colocaciones de liquidez."],
     Trimestral: ["Comparar los resultados con las condiciones de la tesis.", "Revisar el guidance y cómo viene cumpliendo la gerencia.", "Actualizar el Valuador: valor intrínseco, escenarios y TIR base.", "Actualizar objetivos vigentes de venta y nivel de compra.", "Registrar la revisión en la ficha con el color de la tesis.", "Ver si corresponde un cambio de categoría."],
     Anual: ["Calcular el rendimiento del año en USD y compararlo con 15% y con SPY.", "Revisar posiciones estancadas (6 trimestres sin avance).", "Revisar categorías, excepciones vencidas y cantidad de posiciones.", "Analizar qué motivos de compra y venta dieron mejor resultado.", "Decidir cambios al reglamento y subir la versión."],
     "Transición": ["Abrir cada posición con aviso «Sin tesis».", "Escribir la tesis de mantenimiento con el precio de hoy.", "Empezar por las posiciones más grandes."],
-    "Excepción": ["Ver si el límite sigue excedido.", "Decidir: mantener con nueva fecha, reducir o vender."]
+    "Excepción": ["Ver si el límite sigue excedido.", "Decidir: mantener con nueva fecha, reducir o vender."],
+    "Idea": ["Abrir la idea en la sección Ideas.", "Anotar qué pasó y decidir: seguir, cambiar de lista, concretar o descartar.", "Si sigue abierta, poner una nueva fecha de aviso."]
   };
 
   const $ = id => document.getElementById(id);
@@ -98,7 +109,7 @@
     x.params = Object.assign(v.params, (g || {}).params || {});
     ["topes", "topes_activo", "globales", "umbrales", "salidas"].forEach(k => { x.params[k] = Object.assign({}, gVacio().params[k], ((g || {}).params || {})[k] || {}); });
     ["activos", "tesis", "controles"].forEach(k => { x[k] = x[k] || {}; });
-    ["evaluaciones", "movimientos", "excepciones", "cumplimiento"].forEach(k => { x[k] = x[k] || []; });
+    ["evaluaciones", "movimientos", "excepciones", "cumplimiento", "ideas"].forEach(k => { x[k] = x[k] || []; });
     return x;
   }
   function cambio(rerender = true) {
@@ -369,6 +380,7 @@
       out.push({ id: "men-" + f.slice(0, 7), fecha: f, tipo: "Mensual", titulo: "Revisión mensual de asignación" });
     }
     for (let y = i0.getFullYear(); y <= i0.getFullYear() + 2; y++) { const f = y + "-12-15"; if (f >= ini && f <= hasta) out.push({ id: "anu-" + y, fecha: f, tipo: "Anual", titulo: "Revisión anual integral (y del reglamento)" }); }
+    (G.ideas || []).filter(x => x.aviso && x.estado === "Abierta").forEach(x => out.push({ id: "ide-" + x.id + "-" + x.aviso, fecha: x.aviso, tipo: "Idea", titulo: `${LISTAS[x.lista].corto}: ${x.ticker ? x.ticker + " — " : ""}${(x.titulo || "").slice(0, 90)}`, idea: x.id }));
     out.push({ id: "tra-saldo", fecha: "2027-03-15", tipo: "Transición", titulo: "Completar las tesis de Saldo inicio, empezando por las posiciones más grandes" });
     Object.entries(G.controles).forEach(([id, c]) => { if (c.prog) out.push(Object.assign({ id }, c.prog)); });
     G.excepciones.filter(x => x.revisar && !x.cerrada).forEach(x => out.push({ id: "exc-" + x.id, fecha: x.revisar, tipo: "Excepción", titulo: "Revisar excepción: " + x.limite + (x.key ? " (" + x.key + ")" : ""), ticker: x.key }));
@@ -460,6 +472,7 @@
     h.push({ nombre: "Controles", filas: [["Fecha", "Tipo", "Control", "Hecho el", "Nota"]].concat(tareas().filter(t => t.fecha <= addD(hoy(), 60) || t.hecho).map(t => [t.fecha, t.tipo, t.titulo, t.hecho || "", t.nota || ""])) });
     h.push({ nombre: "Cumplimiento", filas: [["Fecha", "Reglas cumplidas", "Exceso en posiciones", "Nota"]].concat(G.cumplimiento.map(x => [x.fecha, xn(x.reglas, "0.0%"), xn(x.exceso, "0.00%"), x.nota || ""])) });
     h.push({ nombre: "Excepciones", filas: [["Límite", "Activo", "Justificación", "Plan", "Revisar el", "Estado"]].concat(G.excepciones.map(x => [x.limite, x.key || "", x.justificacion, x.plan, x.revisar, x.cerrada ? "Cerrada" : "Abierta"])) });
+    h.push({ nombre: "Ideas", filas: [["Lista", "Fecha", "Ticker", "Tipo", "Idea", "Qué analizo / análisis", "Qué seguir", "Causa", "Por qué no entro", "Precio de entrada", "Aviso", "Estado", "Notas"]].concat((G.ideas || []).slice().sort((a, b) => b.fecha.localeCompare(a.fecha)).map(x => [LISTAS[x.lista].nombre, x.fecha, x.ticker || "", x.tipo || "", x.titulo || "", x.detalle || "", x.seguir || "", x.causa || "", x.condicion || "", xn(x.precio_entrada), x.aviso || "", x.estado, (x.notas || []).map(n => n.fecha + ": " + n.texto).join(" | ")])) });
     return h;
   }
 
@@ -468,7 +481,7 @@
     _C = null;
     const h = (location.hash || "#inicio").slice(1), [v, arg] = h.split("/");
     document.querySelectorAll("#nav a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + v || (v === "ficha" && a.getAttribute("href") === "#inicio") || (v === "tesis" && a.getAttribute("href") === "#inicio") ? "page" : "false"));
-    const fn = { inicio: vInicio, ficha: vFicha, evaluar: vEvaluar, tesis: vTesis, movimientos: vMovs, asignacion: vAsig, controles: vControles, parametros: vParams, ajustes: vAjustes }[v] || vInicio;
+    const fn = { inicio: vInicio, ideas: vIdeas, ficha: vFicha, evaluar: vEvaluar, tesis: vTesis, movimientos: vMovs, asignacion: vAsig, controles: vControles, parametros: vParams, ajustes: vAjustes }[v] || vInicio;
     try { fn(arg ? decodeURIComponent(arg) : null); } catch (e) { $("main").innerHTML = `<div class="banner">Error al mostrar esta pantalla: ${esc(e.message)}</div>`; console.error(e); }
   }
   const on = (sel, ev, f) => document.querySelectorAll(sel).forEach(el => el.addEventListener(ev, f));
@@ -487,6 +500,12 @@
     held.forEach(P => avisos(P.key).filter(a => a.n === "r" || a.n === "v" || (a.n === "a" && !/Sin tesis|borrador/.test(a.t))).forEach(a => { if (/^Posición chica/.test(a.t)) chicas.push(P.key); else att.push({ n: a.n, k: P.key, t: a.t }); }));
     const sinT = held.filter(P => !tesisDe(P.key)).length;
     Object.keys(G.activos).filter(k => !(c.pos[k] && c.pos[k].held)).forEach(k => { const n = enNivel(k, datos(k)); if (n.length >= 2 || n.includes("valor compra")) att.push({ n: "v", k, t: "Seguimiento en nivel de compra: " + n.join(", ") }); });
+    const ideasAv = (G.ideas || []).filter(x => x.estado === "Abierta").map(x => {
+      const r = [];
+      if (x.aviso && x.aviso <= addD(hoy(), 3)) r.push({ n: x.aviso < hoy() ? "r" : "a", t: `${x.aviso < hoy() ? "Aviso vencido" : "Aviso"} (${dmy(x.aviso)})` });
+      if (x.lista === "espera" && x.precio_entrada > 0 && x.ticker) { const d = datos(x.ticker); if (d.precio > 0 && d.precio <= x.precio_entrada) r.push({ n: "v", t: `Precio ${fmt(d.precio, 2)} en o debajo del precio de entrada (${fmt(x.precio_entrada, 2)})` }); }
+      return r.map(a => Object.assign(a, { x }));
+    }).flat();
     const orden = { r: 0, a: 1, v: 2, i: 3 };
     att.sort((a, b) => orden[a.n] - orden[b.n]);
     let html = `<div class="kpis">
@@ -497,12 +516,15 @@
       ${kpi("Tesis cargadas", (held.length - sinT) + " / " + held.length, sinT ? "faltan " + sinT : "completas")}
       ${kpi("Controles", venc.length ? `<span class="down">${venc.length} vencidos</span>` : "al día", prox.length + " en los próximos 7 días")}
     </div>`;
-    html += `<section class="card"><div class="row between"><h2>Requiere atención</h2><span class="note">Señales, no órdenes: la decisión es tuya y se registra con su motivo.</span></div>`;
-    if (venc.length || att.length || chicas.length || sinT) {
-      html += `<ul class="al">${venc.slice(0, 6).map(t => `<li class="a"><a href="#controles">Control vencido (${dmy(t.fecha)}): ${esc(t.titulo)}</a></li>`).join("")}${chicas.length ? `<li class="a">Posiciones chicas (menos de ${G.params.globales.chica}%): subirlas o venderlas — ${chicas.map(k => `<a href="#ficha/${encodeURIComponent(k)}"><b>${esc(k)}</b></a>`).join(", ")}</li>` : ""}${sinT ? `<li class="a">Tesis de Saldo inicio pendientes: ${sinT} posiciones (plazo: próxima revisión trimestral)</li>` : ""}${att.slice(0, 30).map(a => `<li class="${a.n === "i" ? "" : a.n}"><a href="#ficha/${encodeURIComponent(a.k)}"><b>${esc(a.k)}</b> — ${esc(a.t)}</a></li>`).join("")}</ul>`;
+    const nR = att.filter(a => a.n === "r").length, nA = att.filter(a => a.n === "a").length + (chicas.length ? 1 : 0) + (sinT ? 1 : 0), nV = att.filter(a => a.n === "v").length;
+    const abiertoAt = ls.get("gestion.atencion") === "1";
+    html += `<details class="box" id="atencion" ${abiertoAt ? "open" : ""}><summary><span style="font-family:var(--f-display);font-size:19px;font-weight:700">Requiere atención</span> <span class="note">— ${[venc.length ? `<span class="down">${venc.length} ${venc.length === 1 ? "control vencido" : "controles vencidos"}</span>` : "", nR ? `<span class="down">${nR} ${nR === 1 ? "roja" : "rojas"}</span>` : "", nA ? `<span class="warn">${nA} ${nA === 1 ? "amarilla" : "amarillas"}</span>` : "", nV ? `<span class="up">${nV} en nivel de compra</span>` : "", ideasAv.length ? `<span class="warn">${ideasAv.length} de ideas</span>` : ""].filter(Boolean).join(" · ") || "nada pendiente"}</span></summary>
+      <p class="note" style="margin:8px 0">Señales, no órdenes: la decisión es tuya y se registra con su motivo.</p>`;
+    if (venc.length || att.length || chicas.length || sinT || ideasAv.length) {
+      html += `<ul class="al">${ideasAv.map(a => `<li class="${a.n}"><a href="#ideas/${a.x.lista}"><b>${esc(a.x.ticker || LISTAS[a.x.lista].corto)}</b> — ${esc(LISTAS[a.x.lista].corto)}: ${esc((a.x.titulo || "").slice(0, 80))} · ${esc(a.t)}</a></li>`).join("")}${venc.slice(0, 6).map(t => `<li class="a"><a href="#controles">Control vencido (${dmy(t.fecha)}): ${esc(t.titulo)}</a></li>`).join("")}${chicas.length ? `<li class="a">Posiciones chicas (menos de ${G.params.globales.chica}%): subirlas o venderlas — ${chicas.map(k => `<a href="#ficha/${encodeURIComponent(k)}"><b>${esc(k)}</b></a>`).join(", ")}</li>` : ""}${sinT ? `<li class="a">Tesis de Saldo inicio pendientes: ${sinT} posiciones (plazo: próxima revisión trimestral)</li>` : ""}${att.slice(0, 30).map(a => `<li class="${a.n === "i" ? "" : a.n}"><a href="#ficha/${encodeURIComponent(a.k)}"><b>${esc(a.k)}</b> — ${esc(a.t)}</a></li>`).join("")}</ul>`;
       if (att.length > 30) html += `<p class="note">y ${att.length - 30} más en las tablas.</p>`;
     } else html += `<p class="muted">Nada pendiente. Si todo está en orden, no se opera.</p>`;
-    html += `</section>`;
+    html += `</details>`;
     html += `<section class="card"><div class="row between"><div class="seg" role="group" aria-label="Lista">
       <button type="button" data-v="cartera" aria-pressed="${vista === "cartera"}">En cartera (${held.length})</button>
       <button type="button" data-v="seg" aria-pressed="${vista === "seg"}">Seguimiento (${Object.keys(G.activos).filter(k => !(c.pos[k] && c.pos[k].held)).length})</button></div>
@@ -529,10 +551,78 @@
     html += `</div><p class="note">Precios en dólares de la acción en EE.UU. o del ADR (las decisiones se toman con el precio internacional). «vs» = cuánto está el precio arriba (+) o abajo (−) de cada referencia. Datos: ${M ? "Yahoo al " + dmy((M.actualizado || "").slice(0, 10)) + "; " : ""}Cartera del Tablero al ${dmy((D.actualizado || "").slice(0, 10))}.</p></section>`;
     $("main").innerHTML = html;
     on(".seg button[data-v]", "click", e => { ls.set(LK.vista, e.currentTarget.dataset.v); render(); });
+    $("atencion").addEventListener("toggle", e => ls.set("gestion.atencion", e.target.open ? "1" : "0"));
     on("tr.clic", "click", e => { location.hash = "#ficha/" + encodeURIComponent(e.currentTarget.dataset.k); });
     $("buscar").addEventListener("input", e => { const q = e.target.value.trim().toUpperCase(); document.querySelectorAll("#tbl tbody tr").forEach(tr => { tr.hidden = q && !tr.dataset.k.includes(q); }); });
     $("xInicio").onclick = () => xls("Gestion_Inicio", hojasTodo().slice(0, 2));
     $("pInicio").onclick = () => pdf("Gestion Inicio");
+  }
+
+  // ---- Ideas
+  let IDEA_ED = null;
+  function vIdeas(lista) {
+    lista = LISTAS[lista] ? lista : (ls.get("gestion.ideas") || "idea");
+    ls.set("gestion.ideas", lista);
+    const L = LISTAS[lista], todas = G.ideas || [];
+    const cnt = k => todas.filter(x => x.lista === k && x.estado === "Abierta").length;
+    const ed = IDEA_ED && IDEA_ED.lista === lista ? IDEA_ED : { lista, fecha: hoy(), ticker: "", tipo: "Entrar", estado: "Abierta" };
+    const keys = Array.from(new Set(Object.keys(G.activos).concat(Object.keys(C().pos)))).sort();
+    const campo = ([c, lab, t]) => t === "tipo" ? `<label class="f">${lab}<select class="in" data-if="${c}">${TIPOS_IDEA.map(x => `<option ${x === ed.tipo ? "selected" : ""}>${x}</option>`).join("")}</select></label>`
+      : t === "fecha" ? `<label class="f">${lab}<input class="in" type="date" data-if="${c}" value="${esc(ed[c] || "")}"></label>`
+      : t === "num" ? `<label class="f">${lab}<input class="in n" data-if="${c}" value="${vin(ed[c])}"></label>`
+      : t === "area" ? `<label class="f full">${lab}<textarea class="in" data-if="${c}">${esc(ed[c] || "")}</textarea></label>`
+      : `<label class="f full">${lab}<input class="in" data-if="${c}" value="${esc(ed[c] || "")}"></label>`;
+    let html = `<section class="card"><div class="row between"><h2>Ideas</h2><div class="row noprint"><button class="btn" id="iX">Excel</button><button class="btn" id="iP">PDF</button></div></div>
+      <div class="seg noprint" role="group" aria-label="Lista">${Object.entries(LISTAS).map(([k, v]) => `<button type="button" data-il="${k}" aria-pressed="${k === lista}">${v.nombre} (${cnt(k)})</button>`).join("")}</div>
+      <p class="note">${esc(L.ayuda)} Las fechas de aviso aparecen en Inicio («Requiere atención») y en Controles.</p>
+      <details class="box noprint" ${IDEA_ED ? "open" : ""}><summary>${IDEA_ED && IDEA_ED.id ? "Editar idea" : "Nueva idea en " + esc(L.nombre)}</summary><div class="form" style="margin-top:10px">
+        <label class="f">Fecha<input class="in" type="date" data-if="fecha" value="${esc(ed.fecha)}"></label>
+        <label class="f">Ticker<input class="in" data-if="ticker" list="iKl" value="${esc(ed.ticker || "")}" autocapitalize="characters" placeholder="ej. CRM"><datalist id="iKl">${keys.map(x => `<option value="${esc(x)}">`).join("")}</datalist></label>
+        ${L.campos.map(campo).join("")}
+        <div class="full row"><button class="btn primary" id="iG">${IDEA_ED && IDEA_ED.id ? "Guardar cambios de la idea" : "Agregar"}</button>${IDEA_ED ? '<button class="btn" id="iC">Cancelar</button>' : ""}</div></div></details>`;
+    const abiertas = todas.filter(x => x.lista === lista && x.estado === "Abierta").sort((a, b) => (a.aviso || "9999").localeCompare(b.aviso || "9999") || b.fecha.localeCompare(a.fecha));
+    const cerradas = todas.filter(x => x.lista === lista && x.estado !== "Abierta").sort((a, b) => b.fecha.localeCompare(a.fecha));
+    const item = x => {
+      const d = x.ticker ? datos(x.ticker) : {};
+      const venc = x.aviso && x.aviso < hoy() && x.estado === "Abierta";
+      const enP = x.lista === "espera" && x.precio_entrada > 0 && d.precio > 0;
+      return `<details class="box"><summary><span class="fe" style="font-family:var(--f-data);font-size:13px">${dmy(x.fecha)}</span> · <b>${esc(x.ticker || "—")}</b>${x.tipo ? ` <span class="tag i">${esc(x.tipo)}</span>` : ""} ${esc((x.titulo || "").slice(0, 110))}
+        ${x.aviso ? ` <span class="tag ${venc ? "r" : "a"}">${venc ? "aviso vencido" : "aviso"} ${dmy(x.aviso)}</span>` : ""}${enP ? ` <span class="tag ${d.precio <= x.precio_entrada ? "v" : ""}">precio ${fmt(d.precio, 2)} / entrada ${fmt(x.precio_entrada, 2)} (${pcs(d.precio / x.precio_entrada - 1)})</span>` : ""}${x.estado !== "Abierta" ? ` <span class="tag">${esc(x.estado)}</span>` : ""}</summary>
+        <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px">
+          <dl class="dl">${L.campos.filter(([c]) => c !== "aviso" && c !== "tipo" && x[c] != null && x[c] !== "").map(([c, lab]) => `<dt>${esc(lab)}</dt><dd style="font-family:var(--f-body);white-space:pre-wrap">${c === "precio_entrada" ? usd(x[c], 2) : esc(x[c])}</dd>`).join("")}
+          ${x.ticker && d.precio ? `<dt>Precio de hoy</dt><dd>${d.moneda === "USD" ? usd(d.precio, 2) : fmt(d.precio, 2)} · P/E NTM ${mx(d.n)}</dd>` : ""}</dl>
+          ${(x.notas || []).length ? `<div><span class="note">Seguimiento de la idea</span><ul class="al" style="font-size:13.5px">${x.notas.map(n => `<li><span class="muted">${dmy(n.fecha)}</span> — ${esc(n.texto)}</li>`).join("")}</ul></div>` : ""}
+          <div class="row noprint"><input class="in" type="date" value="${hoy()}" data-nf="${x.id}" style="width:140px" aria-label="Fecha de la nota"><input class="in" data-nt="${x.id}" placeholder="Agregar una nota: qué pasó, qué cambió" style="flex:1;min-width:200px"><button class="btn sm" data-na="${x.id}">Anotar</button></div>
+          <div class="row noprint">${x.ticker ? `<a class="btn sm" href="#ficha/${encodeURIComponent(x.ticker)}">Ficha</a><a class="btn sm" href="#evaluar/${encodeURIComponent(x.ticker)}">Evaluar</a>` : ""}
+            <button class="btn sm" data-ie="${x.id}">Editar</button>
+            <label class="note">Estado <select class="in" data-ies="${x.id}">${ESTADOS_IDEA.map(e => `<option ${e === x.estado ? "selected" : ""}>${e}</option>`).join("")}</select></label>
+            <label class="note">Pasar a <select class="in" data-iml="${x.id}"><option value="">—</option>${Object.entries(LISTAS).filter(([k]) => k !== x.lista).map(([k, v]) => `<option value="${k}">${v.nombre}</option>`).join("")}</select></label>
+            <button class="btn sm danger" data-id="${x.id}">Borrar</button></div>
+        </div></details>`;
+    };
+    html += `<div style="display:flex;flex-direction:column;gap:8px">${abiertas.length ? abiertas.map(item).join("") : '<p class="muted">No hay ideas abiertas en esta lista.</p>'}</div>`;
+    if (cerradas.length) html += `<details class="box"><summary>Concretadas y descartadas (${cerradas.length})</summary><div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">${cerradas.map(item).join("")}</div></details>`;
+    html += `</section>`;
+    $("main").innerHTML = html;
+    const busca = id => G.ideas.find(x => x.id === id);
+    on("[data-il]", "click", e => { IDEA_ED = null; location.hash = "#ideas/" + e.currentTarget.dataset.il; });
+    $("iG").onclick = () => {
+      const v = {};
+      document.querySelectorAll("[data-if]").forEach(i => { const c = i.dataset.if; v[c] = i.classList.contains("n") ? num(i.value) : i.value.trim(); });
+      v.ticker = (v.ticker || "").toUpperCase();
+      if (!v.titulo && !v.ticker) { banner("Poné al menos el ticker y la idea."); return; }
+      if (IDEA_ED && IDEA_ED.id) { Object.assign(busca(IDEA_ED.id), v); }
+      else G.ideas.push(Object.assign({ id: uid(), lista, estado: "Abierta", notas: [], alta: hoy() }, v));
+      IDEA_ED = null; banner("Idea guardada.", true); cambio();
+    };
+    if ($("iC")) $("iC").onclick = () => { IDEA_ED = null; render(); };
+    on("[data-ie]", "click", e => { IDEA_ED = Object.assign({}, busca(e.currentTarget.dataset.ie)); render(); window.scrollTo(0, 0); });
+    on("[data-na]", "click", e => { const id = e.currentTarget.dataset.na, t = document.querySelector(`[data-nt="${id}"]`).value.trim(); if (!t) return; const x = busca(id); x.notas = x.notas || []; x.notas.push({ fecha: document.querySelector(`[data-nf="${id}"]`).value || hoy(), texto: t }); cambio(); });
+    on("[data-ies]", "change", e => { const x = busca(e.currentTarget.dataset.ies); x.estado = e.currentTarget.value; x.notas = x.notas || []; x.notas.push({ fecha: hoy(), texto: "Estado: " + x.estado }); cambio(); });
+    on("[data-iml]", "change", e => { const k = e.currentTarget.value; if (!k) return; const x = busca(e.currentTarget.dataset.iml); x.notas = x.notas || []; x.notas.push({ fecha: hoy(), texto: `Pasó de ${LISTAS[x.lista].nombre} a ${LISTAS[k].nombre}` }); x.lista = k; banner(`La idea pasó a ${esc(LISTAS[k].nombre)}. Completá los datos que pide esa lista con «Editar».`, true); cambio(); });
+    on("[data-id]", "click", e => { if (!confirm("¿Borrar esta idea?")) return; G.ideas = G.ideas.filter(x => x.id !== e.currentTarget.dataset.id); cambio(); });
+    $("iX").onclick = () => xls("Ideas", [hojasTodo().find(h => h.nombre === "Ideas")]);
+    $("iP").onclick = () => { document.querySelectorAll("#main details").forEach(d => { d.open = true; }); pdf("Ideas " + L.nombre); };
   }
 
   // ---- Ficha
@@ -591,12 +681,15 @@
           ${MULT.map(([m, lab]) => `<label class="f">Opt. vigente · ${lab}<input class="in n" data-ro="${m}" value="${vin(tz.vigente.opt[m])}"></label>`).join("")}
           <div class="full row"><button class="btn primary" id="rG">Agregar revisión</button><span class="note">Si había un control trimestral pendiente de este activo, queda marcado como hecho con esta fecha.</span></div></div></details></section>`;
     } else if (t.borrador) html += `<section class="card"><h3>Tesis en borrador</h3><p>Hay una tesis empezada sin confirmar. <a href="#tesis/${encodeURIComponent(k)}">Seguirla</a>.</p></section>`;
+    const idsK = (G.ideas || []).filter(x => x.ticker === k);
+    if (idsK.length) html += `<section class="card"><h3>Ideas</h3><div class="scroll"><table class="t"><thead><tr><th>Fecha</th><th class="l">Lista</th><th class="l">Idea</th><th class="l">Estado</th><th>Aviso</th></tr></thead><tbody>${idsK.sort((a, b) => b.fecha.localeCompare(a.fecha)).map(x => `<tr class="clic" data-ir="${x.lista}"><td>${dmy(x.fecha)}</td><td class="txt">${esc(LISTAS[x.lista].corto)}${x.tipo ? " · " + esc(x.tipo) : ""}</td><td class="txt" style="min-width:220px">${esc(x.titulo)}</td><td class="txt">${esc(x.estado)}</td><td>${dmy(x.aviso)}</td></tr>`).join("")}</tbody></table></div></section>`;
     // evaluaciones y movimientos
     const evs = G.evaluaciones.filter(e => e.key === k).sort((a, b) => b.fecha.localeCompare(a.fecha));
     html += `<div class="grid2"><section class="card"><h3>Evaluaciones</h3>${evs.length ? `<div class="scroll"><table class="t"><thead><tr><th>Fecha</th><th>Precio</th><th>Margen base</th><th>CAGR base</th><th>Rel. base</th><th>Precio que cumple todo</th><th class="l">Dictamen</th></tr></thead><tbody>${evs.map(e => `<tr><td>${dmy(e.fecha)}</td><td>${fmt(e.precio, 2)}</td><td>${pc(e.r.margen.base)}</td><td>${pc(e.r.cagr.base)}</td><td>${e.r.sinPerdida ? "sin pérdida" : fmt(e.r.rel_base, 2) + "x"}</td><td>${fmt(e.r.p_todo, 2)}</td><td class="txt ${dictClase(e.r.dictamen)}">${esc(e.r.dictamen)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="muted">Sin evaluaciones.</p>'}</section>`;
     const mv = G.movimientos.filter(m => m.key === k).sort((a, b) => b.fecha.localeCompare(a.fecha));
     html += `<section class="card"><h3>Movimientos</h3>${mv.length ? `<div class="scroll"><table class="t"><thead><tr><th>Fecha</th><th class="l">Instrumento</th><th class="l">Broker</th><th class="l">Tipo</th><th>Cantidad</th><th>Precio</th><th class="l">Motivo</th></tr></thead><tbody>${mv.map(m => `<tr><td>${dmy(m.fecha)}</td><td class="txt">${esc(m.aid)}</td><td class="txt">${esc(m.broker)}</td><td class="txt">${esc(m.tipo)}</td><td>${qf(m.cantidad)}</td><td>${fmt(m.precio, 2)} <span class="muted">${esc(m.moneda || "")}</span></td><td class="txt">${esc(m.motivo)}</td></tr>`).join("")}</tbody></table></div>` : '<p class="muted">Sin movimientos.</p>'}<a class="btn sm noprint" href="#movimientos/${encodeURIComponent(k)}" style="align-self:flex-start">Registrar movimiento</a></section></div>`;
     $("main").innerHTML = html;
+    on("[data-ir]", "click", e => { location.hash = "#ideas/" + e.currentTarget.dataset.ir; });
     $("fCat").onchange = e => { A_.categoria = e.target.value || undefined; cambio(); };
     $("fGuardarNiv").onclick = () => {
       const n2 = Object.assign({}, nv); let camb = false;
@@ -849,7 +942,7 @@
   function vControles() {
     const tar = tareas(), h0 = hoy();
     const venc = tar.filter(t => !t.hecho && t.fecha < h0), prox = tar.filter(t => !t.hecho && t.fecha >= h0 && t.fecha <= addD(h0, 30)), luego = tar.filter(t => !t.hecho && t.fecha > addD(h0, 30) && t.fecha <= addD(h0, 400)), hechas = tar.filter(t => t.hecho).sort((a, b) => b.hecho.localeCompare(a.hecho));
-    const item = t => `<div class="tarea ${t.hecho ? "hecha" : t.fecha < h0 ? "venc" : ""}"><div class="fe">${dmy(t.fecha)}</div><div><span class="tag ${t.tipo === "Trimestral" ? "i" : ""}">${esc(t.tipo)}</span> ${t.ticker ? `<a href="#ficha/${encodeURIComponent(t.ticker)}">${esc(t.titulo)}</a>` : esc(t.titulo)}
+    const item = t => `<div class="tarea ${t.hecho ? "hecha" : t.fecha < h0 ? "venc" : ""}"><div class="fe">${dmy(t.fecha)}</div><div><span class="tag ${t.tipo === "Trimestral" ? "i" : ""}">${esc(t.tipo)}</span> ${t.idea ? `<a href="#ideas/${(G.ideas.find(i => i.id === t.idea) || {}).lista || "idea"}">${esc(t.titulo)}</a>` : t.ticker ? `<a href="#ficha/${encodeURIComponent(t.ticker)}">${esc(t.titulo)}</a>` : esc(t.titulo)}
       ${t.hecho ? `<div class="note">Hecho el ${dmy(t.hecho)}${t.nota ? " — " + esc(t.nota) : ""}</div>` : `<details><summary class="note">Qué hacer</summary><ol>${(PASOS[t.tipo] || []).map(p => `<li>${esc(p)}</li>`).join("")}</ol></details>`}</div>
       <div class="acc noprint">${t.hecho ? `<button class="btn sm" data-undo="${esc(t.id)}">Deshacer</button>` : `<div class="row"><input class="in" type="date" value="${h0}" data-fh="${esc(t.id)}" aria-label="Fecha en que lo hiciste" style="width:140px"><input class="in" placeholder="Nota" data-nh="${esc(t.id)}" style="width:140px"><button class="btn sm primary" data-hecho="${esc(t.id)}">Hecho</button></div>`}</div></div>`;
     let html = `<section class="card"><div class="row between"><h2>Controles</h2><div class="row noprint"><button class="btn" id="cX">Excel</button><button class="btn" id="cP">PDF</button></div></div>
