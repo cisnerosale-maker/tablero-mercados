@@ -1,13 +1,13 @@
 {
- "actualizado": "2026-11-30T18:34-03:00",
+ "actualizado": "2026-11-30T18:50-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
    "unidad": "US$/lb",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 5.553,
+   "valor": 5.552,
    "anterior": 5.517,
-   "var_pct": 0.65,
+   "var_pct": 0.63,
    "mm50": 6.329,
    "mm200": 6.214,
    "prom_anio": 6.171,
@@ -134,16 +134,16 @@
     5.363,
     5.332,
     5.517,
-    5.553
+    5.552
    ]
   },
   "oro": {
    "nombre": "Oro",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 3653.5,
+   "valor": 3652.6,
    "anterior": 3639.6,
-   "var_pct": 0.38,
+   "var_pct": 0.36,
    "mm50": 4033.8,
    "mm200": 4409.2,
    "prom_anio": 4459.4,
@@ -270,16 +270,16 @@
     3561.9,
     3535.8,
     3639.6,
-    3653.5
+    3652.6
    ]
   },
   "plata": {
    "nombre": "Plata",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 43.24,
+   "valor": 43.2,
    "anterior": 43.17,
-   "var_pct": 0.17,
+   "var_pct": 0.08,
    "mm50": 54.13,
    "mm200": 66.57,
    "prom_anio": 69.18,
@@ -406,7 +406,7 @@
     40.76,
     40.05,
     43.17,
-    43.24
+    43.2
    ]
   },
   "brent": {
@@ -550,9 +550,9 @@
    "nombre": "Petróleo WTI",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 82.56,
+   "valor": 82.65,
    "anterior": 83.08,
-   "var_pct": -0.63,
+   "var_pct": -0.52,
    "mm50": 92.14,
    "mm200": 88.75,
    "prom_anio": 85.28,
@@ -679,7 +679,7 @@
     82.05,
     83.68,
     83.08,
-    82.56
+    82.65
    ]
   },
   "soja": {
@@ -1980,13 +1980,13 @@
    "nombre": "Índice dólar (DXY)",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 104.43,
+   "valor": 104.44,
    "anterior": 104.01,
    "var_pct": 0.41,
    "mm50": 102.29,
    "mm200": 100.18,
    "prom_anio": 99.9,
-   "max52": 104.43,
+   "max52": 104.44,
    "min52": 96.22,
    "fecha": "2026-11-30",
    "serie": [
@@ -2109,7 +2109,7 @@
     103.81,
     103.67,
     104.01,
-    104.43
+    104.44
    ]
   },
   "ust10": {
