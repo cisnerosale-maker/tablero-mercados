@@ -1,0 +1,42 @@
+name: Actualizar a pedido
+
+# Lo dispara el botón «Actualizar precios» de la Cartera y de Gestión: la página guarda
+# data/pedido.json con la clave de GitHub del usuario y este workflow lanza las actualizaciones.
+on:
+  push:
+    paths:
+      - "data/pedido.json"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: pedido
+  cancel-in-progress: true
+
+jobs:
+  lanzar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Lanzar Datos, Cartera y Gestión
+        run: |
+          # En horario de rueda (lunes a viernes, 10 a 18 h de Argentina) quedan actualizando cada 15 minutos hasta el cierre.
+          H=$(TZ=America/Argentina/Buenos_Aires date +%H); D=$(TZ=America/Argentina/Buenos_Aires date +%u)
+          if [ "$D" -le 5 ] && [ "$H" -ge 10 ] && [ "$H" -lt 18 ]; then CICLO=true; else CICLO=false; fi
+          echo "Ciclo hasta el cierre: $CICLO"
+          lanzar () {
+            local wf=$1; shift
+            local activos
+            activos=$(gh api "repos/$REPO/actions/workflows/$wf/runs?status=in_progress&per_page=1" --jq '.total_count')
+            if [ "$activos" != "0" ]; then echo "$wf ya está corriendo: no hace falta lanzarlo."; return; fi
+            gh api -X POST "repos/$REPO/actions/workflows/$wf/dispatches" -f ref=main "$@" && echo "$wf lanzado."
+          }
+          lanzar actualizar.yml -f "inputs[ciclo]=$CICLO"
+          lanzar cartera.yml -f "inputs[ciclo]=$CICLO"
+          lanzar gestion.yml

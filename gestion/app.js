@@ -162,6 +162,7 @@
     if (c1) banner("Se cargaron tus posiciones actuales como <b>Saldo inicio</b> (" + G.movimientos.length + " movimientos). Tocá «Guardar cambios» para dejarlas registradas.", true);
     window.addEventListener("hashchange", () => { banner(""); render(); window.scrollTo(0, 0); });
     render();
+    precios();
   }
   $("lockForm").addEventListener("submit", async ev => {
     ev.preventDefault();
@@ -1015,6 +1016,21 @@
     $("gResp").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(G, null, 1)], { type: "application/json" })); a.download = "gestion_respaldo_" + Exportar.hoy() + ".json"; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 500); };
     $("gFile").onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const g = JSON.parse(await f.text()); if (!g.params || !g.activos) throw new Error("no parece un respaldo de Gestión"); if (!confirm("Esto reemplaza todos los datos de Gestión por los del archivo. ¿Seguimos?")) return; G = normalizarG(g); cambio(); banner("Respaldo cargado. Tocá «Guardar cambios».", true); } catch (er) { banner("No se pudo cargar: " + esc(er.message)); } };
     $("gOlv").onclick = () => { if (!confirm("Se borra la contraseña recordada en este aparato (también para la Cartera). ¿Seguimos?")) return; ls.del(LK.key); ls.del(LK.salt); location.reload(); };
+  }
+
+  // ------------------------------------------------------------------ precios: fecha y botón «Actualizar precios»
+  function precios() {
+    const a = D.actualizado || "";
+    $("precTxt").textContent = "Precios al " + dmy(a.slice(0, 10)) + " " + a.slice(11, 16);
+    $("precBox").hidden = false;
+    const ahora = new Date(), dow = ahora.getDay(), h = ahora.getHours();
+    const horas = (ahora - new Date(a)) / 36e5;
+    if (dow >= 1 && dow <= 5 && h >= 11 && h < 18 && horas > 1.5 && $("banner").hidden) banner(`Los precios son del ${dmy(a.slice(0, 10))} a las ${a.slice(11, 16)}. Tocá «Actualizar precios» para traer los de ahora.`);
+    if (!precios.listo && window.ActualizarPrecios) {
+      precios.listo = true;
+      ActualizarPrecios.init({ boton: $("btnPrecios"), desde: "Gestión", base: BASE, actual: () => D.actualizado, aviso: banner,
+        listo: async d => { D = d; try { M = (await getJ("data/gestion/mercado.json", 1)) || M; } catch (e) {} _C = null; render(); precios(); banner("Precios actualizados al " + dmy((d.actualizado || "").slice(0, 10)) + " " + (d.actualizado || "").slice(11, 16) + ".", true); } });
+    }
   }
 
   window.__gestion = { evalCalc: x => evalCalc(x), hojas: () => hojasTodo(), get G() { return G; } };

@@ -162,6 +162,7 @@ details.cfg ol { margin: 4px 0 0; padding-left: 20px; font-size: 13.5px; }
       <label class="chk"><input type="checkbox" id="ocultarCero" checked> Ocultar sin tenencia</label>
       <span style="flex:1"></span>
       <button class="btn primary" id="btnGuardar" type="button" hidden>Guardar cambios</button>
+      <button class="btn" id="btnPrecios" type="button" title="Pide a GitHub que actualice precios ahora">Actualizar precios</button>
       <button class="btn" id="btnExcel" type="button">Exportar a Excel</button>
     </div>
     <div id="estado" class="note"></div>
@@ -247,6 +248,7 @@ details.cfg ol { margin: 4px 0 0; padding-left: 20px; font-size: 13.5px; }
   </main>
 </div>
 
+<script src="assets/actualizar.js?v=1"></script>
 <script>
 (function () {
   "use strict";
@@ -796,6 +798,7 @@ details.cfg ol { margin: 4px 0 0; padding-left: 20px; font-size: 13.5px; }
     X.writeFile(wb, `Cartera_Consolidada_${hoyStr()}.xlsx`);
   }
 
+  if (window.ActualizarPrecios) ActualizarPrecios.init({ boton: $("btnPrecios"), desde: "Cartera", base: "", actual: () => D && D.actualizado, aviso: banner, listo: () => { if (dirty) { banner("Ya llegaron los precios nuevos. Guardá tus cambios y recargá la página para verlos."); } else location.reload(); } });
   iniciar();
 })();
 </script>
