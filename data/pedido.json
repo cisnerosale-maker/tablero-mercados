@@ -1,1 +1,5 @@
-{"_nota":"Lo escribe el botón Actualizar precios; dispara .github/workflows/pedido.yml","pedido":null}
+{
+ "_nota": "Lo escribe el botón Actualizar precios; dispara .github/workflows/pedido.yml",
+ "pedido": "2026-11-30T18:52:31.077Z",
+ "desde": "Gestión"
+}
