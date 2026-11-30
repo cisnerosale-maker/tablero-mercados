@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-30T18:19-03:00",
+ "actualizado": "2026-11-30T18:34-03:00",
  "fund_actualizado": "2026-11-30T15:43-03:00",
  "dolar": {
   "mep": 1668.4,
@@ -1328,7 +1328,7 @@
   "SPY": {
    "fuente": "Yahoo (LTM) y FactSet (NTM)",
    "beta": 1.0,
-   "pe_ltm": 23.28,
+   "pe_ltm": 23.32,
    "pe_ntm": 17.1,
    "fecha_ntm": "2026-11-20"
   }
