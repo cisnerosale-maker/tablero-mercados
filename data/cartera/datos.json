@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-01T18:50-03:00",
+ "actualizado": "2026-12-01T18:51-03:00",
  "fund_actualizado": "2026-12-01T07:56-03:00",
  "dolar": {
   "mep": 1659.7,
@@ -622,33 +622,21 @@
   },
   "FC:DEL.AHO.PLUS.A": {
    "moneda": "ARS",
-   "precio": 414.595822,
-   "fecha": "2026-11-30",
-   "fondo_fuente": "Delta Ahorro Plus - Clase A",
-   "ant": 413.636973,
-   "p30": null,
-   "f30": null,
-   "panio": 327.197125,
-   "fanio": "2026-01-05",
-   "fuente": "argentinadatos.com (CAFCI)"
+   "panio": 411.233193,
+   "fanio": "2026-11-26",
+   "base_propia": true
   },
   "FC:FIMA.CPL.A": {
    "moneda": "ARS",
-   "precio": 100.856182,
-   "fecha": "2026-11-30",
-   "fondo_fuente": "Fima Capital Plus - Clase A",
-   "ant": 100.545586,
-   "p30": null,
-   "f30": null,
-   "panio": 89.024796,
-   "fanio": "2026-01-05",
-   "fuente": "argentinadatos.com (CAFCI)"
+   "panio": 100.125403,
+   "fanio": "2026-11-26",
+   "base_propia": true
   },
   "FC:TT.RT.A": {
    "moneda": "ARS",
-   "precio": 57.323361,
-   "fecha": "2026-11-30",
-   "fondo_fuente": "Toronto Trust Retorno Total - Clase A",
+   "precio": 1.445549,
+   "fecha": "2020-06-22",
+   "fondo_fuente": "Toronto Trust Retorno Total RP - Clase A",
    "ant": 57.091704,
    "p30": null,
    "f30": null,
@@ -658,29 +646,15 @@
   },
   "FC:IOLDOLD": {
    "moneda": "USD",
-   "precio": 1.0963,
-   "fecha": "2026-11-30",
-   "fondo_fuente": "IOL Dólar Ahorro Plus - Clase C",
-   "ant": 1.091232,
-   "p30": null,
-   "f30": null,
-   "panio": 1.060457,
-   "fanio": "2025-12-31",
-   "fuente": "argentinadatos.com (CAFCI)",
-   "anio_por_ytd": 3.38
+   "panio": 1.087904,
+   "fanio": "2026-11-26",
+   "base_propia": true
   },
   "FC:PRPEDOB": {
    "moneda": "USD",
-   "precio": 1.587542,
-   "fecha": "2026-11-30",
-   "fondo_fuente": "Premier Performance Dólares - Clase B",
-   "ant": 1.598509,
-   "p30": null,
-   "f30": null,
-   "panio": 1.704469,
-   "fanio": "2025-12-31",
-   "fuente": "argentinadatos.com (CAFCI)",
-   "anio_por_ytd": -6.86
+   "panio": 1.563757,
+   "fanio": "2026-11-26",
+   "base_propia": true
   }
  },
  "fundamentos": {
@@ -1666,7 +1640,16 @@
   }
  },
  "manual": {},
- "avisos": [],
+ "avisos": [
+  "DEL.AHO.PLUS.A: no se encontró el fondo en argentinadatos",
+  "DEL.AHO.PLUS.A: sin cotización",
+  "FIMA.CPL.A: no se encontró el fondo en argentinadatos",
+  "FIMA.CPL.A: sin cotización",
+  "IOLDOLD: no se encontró el fondo en argentinadatos",
+  "IOLDOLD: sin cotización",
+  "PRPEDOB: no se encontró el fondo en argentinadatos",
+  "PRPEDOB: sin cotización"
+ ],
  "diagnostico": {
   "fci_iol_n": 23,
   "fci_cafci": "Expecting value: line 1 column 1 (char 0)"
