@@ -1,4 +1,4 @@
-/* Botón «Actualizar precios» (Cartera y Gestión).
+/* Botón «Actualizar precios» (Mercados, Cartera y Gestión).
    Escribe data/pedido.json con la clave de GitHub guardada en este aparato; eso dispara el workflow
    «Actualizar a pedido», que lanza las actualizaciones de Datos, Cartera y Gestión.
    Después revisa cada 45 segundos si llegaron precios nuevos y avisa. */
@@ -21,7 +21,8 @@
   }
 
   /* opciones: { boton, desde, base ("" o "../"), actual: () => fecha "actualizado" de los precios en pantalla,
-                 aviso: (html, ok) => void, listo: () => void } */
+                 aviso: (html, ok) => void, listo: () => void,
+                 archivo: JSON a vigilar (por defecto data/cartera/datos.json), demora: texto de la espera, intentos: vueltas de 45 s antes de rendirse (16) } */
   function init(o) {
     const btn = o.boton; if (!btn) return;
     btn.addEventListener("click", async () => {
@@ -31,16 +32,16 @@
       try { await pedir(o.desde); }
       catch (e) { o.aviso("No se pudo pedir la actualización: " + e.message, false); btn.disabled = false; btn.textContent = txt; return; }
       btn.textContent = "Actualizando…";
-      o.aviso("Pedido enviado. GitHub está actualizando los precios: en 3 a 5 minutos la página se refresca sola (podés seguir usándola).", true);
+      o.aviso("Pedido enviado. GitHub está actualizando los precios: en " + (o.demora || "3 a 5 minutos") + " la página se refresca sola (podés seguir usándola).", true);
       let n = 0;
       const t = setInterval(async () => {
         n++;
         try {
-          const r = await fetch(o.base + "data/cartera/datos.json?t=" + Date.now(), { cache: "no-store" });
+          const r = await fetch(o.base + (o.archivo || "data/cartera/datos.json") + "?t=" + Date.now(), { cache: "no-store" });
           const d = await r.json();
           if (d.actualizado && d.actualizado !== antes) { clearInterval(t); btn.disabled = false; btn.textContent = txt; o.listo(d); return; }
         } catch (e) { /* se reintenta */ }
-        if (n >= 16) { clearInterval(t); btn.disabled = false; btn.textContent = txt; o.aviso("Los precios nuevos todavía no llegaron. GitHub a veces demora: recargá la página en unos minutos.", false); }
+        if (n >= (o.intentos || 16)) { clearInterval(t); btn.disabled = false; btn.textContent = txt; o.aviso("Los precios nuevos todavía no llegaron. GitHub a veces demora: recargá la página en unos minutos.", false); }
       }, 45000);
     });
   }

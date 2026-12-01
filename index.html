@@ -84,6 +84,10 @@ details.avisos { font-size: 13px; color: var(--muted); }
 details.avisos ul { margin: 6px 0 0; padding-left: 18px; }
 .note { font-size: 12.5px; color: var(--muted); max-width: 90ch; }
 .banner { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--warn); padding: 12px 14px; border-radius: 6px; }
+.banner.ok { border-left-color: var(--up); }
+button.btn { font: inherit; font-size: 13.5px; font-weight: 600; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 6px 12px; border-radius: 6px; cursor: pointer; margin-top: 4px; }
+button.btn:hover:not(:disabled) { border-color: var(--brand); color: var(--brand); }
+button.btn:disabled { opacity: .55; cursor: default; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -105,6 +109,7 @@ details.avisos ul { margin: 6px 0 0; padding-left: 18px; }
     <div class="status">
       <span><i class="dot" id="dotData"></i><span id="txtData">Cargando datos…</span></span>
       <span><i class="dot" id="dotLive"></i><span id="txtLive">Dólares en vivo: conectando…</span></span>
+      <button class="btn" id="btnPrecios" type="button" title="Pide a GitHub que actualice ahora todas las cotizaciones del tablero">Actualizar mercados</button>
     </div>
   </header>
 
@@ -115,6 +120,7 @@ details.avisos ul { margin: 6px 0 0; padding-left: 18px; }
   <p class="note">MM50 y MM200: promedio de las últimas 50 y 200 ruedas. Prom. año: promedio desde el 1 de enero. Granos de Chicago convertidos de centavos por bushel a dólares por tonelada. Pizarra Rosario en pesos por tonelada, y en dólares al tipo de cambio mayorista. Datos de fuentes públicas con hasta 30 minutos de demora; no es asesoramiento financiero.</p>
 </div>
 
+<script src="assets/actualizar.js?v=2"></script>
 <script>
 (function () {
   "use strict";
@@ -269,7 +275,7 @@ details.avisos ul { margin: 6px 0 0; padding-left: 18px; }
       const ageMin = (Date.now() - when.getTime()) / 60000;
       $("dotData").className = "dot " + (ageMin < 90 ? "ok" : "warn");
       $("txtData").textContent = "Actualizado " + when.toLocaleString("es-AR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", timeZone: "America/Buenos_Aires" });
-      $("banner").hidden = true;
+      if (!$("banner").classList.contains("fijo")) $("banner").hidden = true;
       render();
     } catch (e) {
       $("dotData").className = "dot warn";
@@ -314,6 +320,21 @@ details.avisos ul { margin: 6px 0 0; padding-left: 18px; }
       $("txtLive").textContent = e && e.message === "cerrado" ? "Mercado cambiario cerrado: se muestra el último cierre" : "Dólares en vivo no disponibles (se muestran los del último corte)";
     }
   }
+
+  // Botón «Actualizar mercados»: pide a GitHub una actualización ahora (assets/actualizar.js)
+  function aviso(txt, ok) {
+    const b = $("banner"); b.hidden = false; b.textContent = txt;
+    b.classList.toggle("ok", !!ok); b.classList.add("fijo");
+  }
+  if (window.ActualizarPrecios) ActualizarPrecios.init({
+    boton: $("btnPrecios"), desde: "Mercados", base: "", archivo: "data/data.json", demora: "1 a 3 minutos", intentos: 22,
+    actual: () => data && data.actualizado, aviso,
+    listo: async () => {
+      await loadData(); await liveDolares();
+      aviso("Listo: cotizaciones actualizadas.", true);
+      setTimeout(() => { const b = $("banner"); b.hidden = true; b.classList.remove("fijo", "ok"); }, 8000);
+    }
+  });
 
   loadData().then(liveDolares);
   setInterval(loadData, 10 * 60 * 1000);

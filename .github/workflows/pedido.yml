@@ -1,7 +1,8 @@
 name: Actualizar a pedido
 
-# Lo dispara el botón «Actualizar precios» de la Cartera y de Gestión: la página guarda
-# data/pedido.json con la clave de GitHub del usuario y este workflow lanza las actualizaciones.
+# Lo dispara el botón «Actualizar precios» de la Cartera y de Gestión, o «Actualizar mercados» de la portada:
+# la página guarda data/pedido.json con la clave de GitHub del usuario y este workflow lanza las actualizaciones.
+# Si el pedido viene de Mercados, solo se lanza la actualización de datos de mercado.
 on:
   push:
     paths:
@@ -26,6 +27,8 @@ jobs:
     steps:
       - name: Lanzar Datos, Cartera y Gestión
         run: |
+          DESDE=$(gh api "repos/$REPO/contents/data/pedido.json?ref=${{ github.sha }}" --jq '.content' | base64 -d | jq -r '.desde // ""' || echo "")
+          echo "Pedido desde: ${DESDE:-(sin dato)}"
           # En horario de rueda (lunes a viernes, 10 a 18 h de Argentina) quedan actualizando cada 15 minutos hasta el cierre.
           H=$(TZ=America/Argentina/Buenos_Aires date +%H); D=$(TZ=America/Argentina/Buenos_Aires date +%u)
           if [ "$D" -le 5 ] && [ "$H" -ge 10 ] && [ "$H" -lt 18 ]; then CICLO=true; else CICLO=false; fi
@@ -38,5 +41,6 @@ jobs:
             gh api -X POST "repos/$REPO/actions/workflows/$wf/dispatches" -f ref=main "$@" && echo "$wf lanzado."
           }
           lanzar actualizar.yml -f "inputs[ciclo]=$CICLO"
+          if [ "$DESDE" = "Mercados" ]; then echo "Pedido de Mercados: Cartera y Gestión no se lanzan."; exit 0; fi
           lanzar cartera.yml -f "inputs[ciclo]=$CICLO"
           lanzar gestion.yml
