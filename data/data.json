@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-01T18:50-03:00",
+ "actualizado": "2026-12-01T18:52-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
@@ -7,7 +7,7 @@
    "fuente": "Yahoo Finance (demora ~15 min)",
    "valor": 5.595,
    "anterior": 5.462,
-   "var_pct": 2.43,
+   "var_pct": 2.44,
    "mm50": 6.305,
    "mm200": 6.212,
    "prom_anio": 6.169,
@@ -141,10 +141,10 @@
    "nombre": "Oro",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 3630.4,
+   "valor": 3631.8,
    "anterior": 3665.8,
-   "var_pct": -0.97,
-   "mm50": 4018.9,
+   "var_pct": -0.93,
+   "mm50": 4019.0,
    "mm200": 4402.2,
    "prom_anio": 4455.9,
    "max52": 5318.4,
@@ -270,7 +270,7 @@
     3535.8,
     3639.6,
     3665.8,
-    3630.4
+    3631.8
    ]
   },
   "plata": {
@@ -279,7 +279,7 @@
    "fuente": "Yahoo Finance (demora ~15 min)",
    "valor": 43.37,
    "anterior": 42.92,
-   "var_pct": 1.04,
+   "var_pct": 1.05,
    "mm50": 53.67,
    "mm200": 66.4,
    "prom_anio": 69.06,
@@ -413,9 +413,9 @@
    "nombre": "Petróleo Brent",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 92.06,
+   "valor": 92.07,
    "anterior": 95.66,
-   "var_pct": -3.76,
+   "var_pct": -3.75,
    "mm50": 101.94,
    "mm200": 95.34,
    "prom_anio": 91.5,
@@ -542,14 +542,14 @@
     94.61,
     95.44,
     95.66,
-    92.06
+    92.07
    ]
   },
   "wti": {
    "nombre": "Petróleo WTI",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 86.3,
+   "valor": 86.32,
    "anterior": 82.4,
    "var_pct": null,
    "mm50": 91.95,
@@ -678,7 +678,7 @@
     83.68,
     83.08,
     82.4,
-    86.3
+    86.32
    ],
    "nota": "Hoy cambió el contrato de futuros de referencia: la variación del día no es comparable."
   },
