@@ -1,22 +1,10 @@
 {
- "actualizado": "2026-12-01T08:16-03:00",
- "errores": [
-  "Yahoo XLC: HTTP Error 401: ",
-  "Yahoo XLY: HTTP Error 401: ",
-  "Yahoo XLP: HTTP Error 401: ",
-  "Yahoo XLE: HTTP Error 401: ",
-  "Yahoo XLF: HTTP Error 401: ",
-  "Yahoo XLV: HTTP Error 401: ",
-  "Yahoo XLI: HTTP Error 401: ",
-  "Yahoo XLK: HTTP Error 401: ",
-  "Yahoo XLB: HTTP Error 401: ",
-  "Yahoo XLRE: HTTP Error 401: ",
-  "Yahoo XLU: HTTP Error 401: "
- ],
+ "actualizado": "2026-12-02T14:55-03:00",
+ "errores": [],
  "fuentes": {
   "worldperatio": "en vivo",
   "siblis": "en vivo",
-  "yahoo": null
+  "yahoo": "en vivo"
  },
  "damodaran": {
   "años": [
@@ -52,25 +40,30 @@
      "nombre": "P/E",
      "principal": true,
      "no_repr": null,
-     "actual": 16.55,
+     "actual": 16.71,
      "fuente": "worldperatio (ETF XLC)",
-     "fecha": "2026-11-30",
-     "p3": 19.58,
-     "p5": 19.36,
-     "p10": 18.3,
+     "fecha": "2026-12-02",
+     "p3": 19.45,
+     "p5": 19.26,
+     "p10": 18.34,
      "prom_fuente": "worldperatio (diario)",
-     "sd10": 3.02,
+     "sd10": 2.97,
      "otros": [
       [
        "Siblis",
        15.18,
        "percentil 20"
+      ],
+      [
+       "Yahoo",
+       15.87,
+       ""
       ]
      ],
-     "comparado": 16.55,
-     "d3": -15.5,
-     "d5": -14.5,
-     "d10": -9.6,
+     "comparado": 16.71,
+     "d3": -14.1,
+     "d5": -13.2,
+     "d10": -8.9,
      "zona": "Barato",
      "nivel": 0
     },
@@ -112,7 +105,7 @@
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 5.73,
      "dam_año": 2026,
-     "dam_hoy": 5.32,
+     "dam_hoy": 5.39,
      "dam_serie": {
       "2017": 3.32,
       "2018": 3.76,
@@ -125,11 +118,17 @@
       "2025": 4.78,
       "2026": 5.73
      },
-     "otros": [],
-     "comparado": 5.32,
-     "d3": 12.5,
-     "d5": 24.9,
-     "d10": 37.1,
+     "otros": [
+      [
+       "Yahoo",
+       3.1,
+       ""
+      ]
+     ],
+     "comparado": 5.39,
+     "d3": 14.0,
+     "d5": 26.5,
+     "d10": 38.9,
      "zona": "Muy caro",
      "nivel": 3
     },
@@ -147,7 +146,7 @@
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 17.52,
      "dam_año": 2026,
-     "dam_hoy": 16.45,
+     "dam_hoy": 16.63,
      "dam_serie": {
       "2017": 11.69,
       "2018": 12.31,
@@ -161,28 +160,28 @@
       "2026": 17.52
      },
      "otros": [],
-     "comparado": 16.45,
-     "d3": 6.3,
-     "d5": 13.4,
-     "d10": 18.9,
-     "zona": "Caro",
-     "nivel": 2
+     "comparado": 16.63,
+     "d3": 7.5,
+     "d5": 14.7,
+     "d10": 20.2,
+     "zona": "Muy caro",
+     "nivel": 3
     },
     {
      "id": "ps",
      "nombre": "P/Ventas",
      "principal": false,
      "no_repr": null,
-     "actual": null,
-     "fuente": null,
-     "fecha": null,
+     "actual": 2.22,
+     "fuente": "Yahoo (ETF XLC)",
+     "fecha": "2026-12-02",
      "p3": 3.91,
      "p5": 3.6,
      "p10": 3.28,
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 4.77,
      "dam_año": 2026,
-     "dam_hoy": 4.43,
+     "dam_hoy": 4.49,
      "dam_serie": {
       "2017": 2.59,
       "2018": 2.7,
@@ -196,16 +195,16 @@
       "2026": 4.77
      },
      "otros": [],
-     "comparado": 4.43,
-     "d3": 13.3,
-     "d5": 23.1,
-     "d10": 35.1,
+     "comparado": 4.49,
+     "d3": 14.8,
+     "d5": 24.7,
+     "d10": 36.9,
      "zona": "Muy caro",
      "nivel": 3
     }
    ],
    "principal_fila": "pe",
-   "dif_prom": 14.4,
+   "dif_prom": 15.6,
    "zona": "Caro",
    "nivel": 2,
    "siblis": {
@@ -214,7 +213,7 @@
     "pe_pct": 20.0,
     "div": 0.8
    },
-   "var_desde_enero": -7.2
+   "var_desde_enero": -5.9
   },
   {
    "sector": "Consumer Discretionary",
@@ -227,25 +226,30 @@
      "nombre": "P/E",
      "principal": true,
      "no_repr": null,
-     "actual": 24.71,
+     "actual": 25.0,
      "fuente": "worldperatio (ETF XLY)",
-     "fecha": "2026-11-30",
-     "p3": 27.41,
-     "p5": 26.81,
-     "p10": 25.22,
+     "fecha": "2026-12-02",
+     "p3": 27.4,
+     "p5": 26.7,
+     "p10": 25.27,
      "prom_fuente": "worldperatio (diario)",
-     "sd10": 3.74,
+     "sd10": 3.69,
      "otros": [
       [
        "Siblis",
        24.24,
        "percentil 70"
+      ],
+      [
+       "Yahoo",
+       24.15,
+       ""
       ]
      ],
-     "comparado": 24.71,
-     "d3": -9.9,
-     "d5": -7.8,
-     "d10": -2.0,
+     "comparado": 25.0,
+     "d3": -8.8,
+     "d5": -6.4,
+     "d10": -1.1,
      "zona": "En línea",
      "nivel": 1
     },
@@ -287,7 +291,7 @@
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 7.8,
      "dam_año": 2026,
-     "dam_hoy": 7.86,
+     "dam_hoy": 7.94,
      "dam_serie": {
       "2017": 5.0,
       "2018": 5.86,
@@ -300,11 +304,17 @@
       "2025": 5.58,
       "2026": 7.8
      },
-     "otros": [],
-     "comparado": 7.86,
-     "d3": 31.4,
-     "d5": 28.4,
-     "d10": 31.2,
+     "otros": [
+      [
+       "Yahoo",
+       5.62,
+       ""
+      ]
+     ],
+     "comparado": 7.94,
+     "d3": 32.8,
+     "d5": 29.7,
+     "d10": 32.6,
      "zona": "Muy caro",
      "nivel": 3
     },
@@ -322,7 +332,7 @@
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 17.79,
      "dam_año": 2026,
-     "dam_hoy": 17.9,
+     "dam_hoy": 18.06,
      "dam_serie": {
       "2017": 13.24,
       "2018": 14.79,
@@ -336,10 +346,10 @@
       "2026": 17.79
      },
      "otros": [],
-     "comparado": 17.9,
-     "d3": 11.7,
-     "d5": 12.7,
-     "d10": 13.3,
+     "comparado": 18.06,
+     "d3": 12.7,
+     "d5": 13.7,
+     "d10": 14.3,
      "zona": "Caro",
      "nivel": 2
     },
@@ -348,16 +358,16 @@
      "nombre": "P/Ventas",
      "principal": false,
      "no_repr": null,
-     "actual": null,
-     "fuente": null,
-     "fecha": null,
+     "actual": 2.3,
+     "fuente": "Yahoo (ETF XLY)",
+     "fecha": "2026-12-02",
      "p3": 1.86,
      "p5": 1.9,
      "p10": 1.77,
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 2.1,
      "dam_año": 2026,
-     "dam_hoy": 2.12,
+     "dam_hoy": 2.14,
      "dam_serie": {
       "2017": 1.38,
       "2018": 1.51,
@@ -371,16 +381,16 @@
       "2026": 2.1
      },
      "otros": [],
-     "comparado": 2.12,
-     "d3": 14.0,
-     "d5": 11.6,
-     "d10": 19.8,
-     "zona": "Caro",
-     "nivel": 2
+     "comparado": 2.14,
+     "d3": 15.1,
+     "d5": 12.6,
+     "d10": 20.9,
+     "zona": "Muy caro",
+     "nivel": 3
     }
    ],
    "principal_fila": "pe",
-   "dif_prom": 12.1,
+   "dif_prom": 13.1,
    "zona": "Caro",
    "nivel": 2,
    "siblis": {
@@ -389,7 +399,7 @@
     "pe_pct": 70.0,
     "div": 0.65
    },
-   "var_desde_enero": 0.7
+   "var_desde_enero": 1.8
   },
   {
    "sector": "Consumer Staples",
@@ -402,24 +412,29 @@
      "nombre": "P/E",
      "principal": true,
      "no_repr": null,
-     "actual": 24.36,
+     "actual": 24.41,
      "fuente": "worldperatio (ETF XLP)",
-     "fecha": "2026-11-30",
-     "p3": 23.7,
-     "p5": 23.38,
-     "p10": 21.18,
+     "fecha": "2026-12-02",
+     "p3": 23.77,
+     "p5": 23.45,
+     "p10": 21.23,
      "prom_fuente": "worldperatio (diario)",
-     "sd10": 1.9,
+     "sd10": 1.92,
      "otros": [
       [
        "Siblis",
        25.54,
        "percentil 95"
+      ],
+      [
+       "Yahoo",
+       24.06,
+       ""
       ]
      ],
-     "comparado": 24.36,
-     "d3": 2.8,
-     "d5": 4.2,
+     "comparado": 24.41,
+     "d3": 2.7,
+     "d5": 4.1,
      "d10": 15.0,
      "zona": "Caro",
      "nivel": 2
@@ -462,7 +477,7 @@
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 5.57,
      "dam_año": 2026,
-     "dam_hoy": 6.54,
+     "dam_hoy": 6.58,
      "dam_serie": {
       "2017": 4.36,
       "2018": 4.75,
@@ -475,11 +490,17 @@
       "2025": 6.19,
       "2026": 5.57
      },
-     "otros": [],
-     "comparado": 6.54,
-     "d3": 13.7,
-     "d5": 18.9,
-     "d10": 29.2,
+     "otros": [
+      [
+       "Yahoo",
+       4.52,
+       ""
+      ]
+     ],
+     "comparado": 6.58,
+     "d3": 14.4,
+     "d5": 19.6,
+     "d10": 30.0,
      "zona": "Muy caro",
      "nivel": 3
     },
@@ -497,7 +518,7 @@
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 15.58,
      "dam_año": 2026,
-     "dam_hoy": 17.89,
+     "dam_hoy": 17.98,
      "dam_serie": {
       "2017": 12.06,
       "2018": 12.95,
@@ -511,10 +532,10 @@
       "2026": 15.58
      },
      "otros": [],
-     "comparado": 17.89,
-     "d3": 15.8,
-     "d5": 20.3,
-     "d10": 27.6,
+     "comparado": 17.98,
+     "d3": 16.4,
+     "d5": 20.9,
+     "d10": 28.2,
      "zona": "Muy caro",
      "nivel": 3
     },
@@ -523,16 +544,16 @@
      "nombre": "P/Ventas",
      "principal": false,
      "no_repr": null,
-     "actual": null,
-     "fuente": null,
-     "fecha": null,
+     "actual": 1.32,
+     "fuente": "Yahoo (ETF XLP)",
+     "fecha": "2026-12-02",
      "p3": 1.69,
      "p5": 1.56,
      "p10": 1.39,
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 1.8,
      "dam_año": 2026,
-     "dam_hoy": 2.11,
+     "dam_hoy": 2.13,
      "dam_serie": {
       "2017": 1.09,
       "2018": 1.21,
@@ -546,16 +567,16 @@
       "2026": 1.8
      },
      "otros": [],
-     "comparado": 2.11,
-     "d3": 24.9,
-     "d5": 35.3,
-     "d10": 51.8,
+     "comparado": 2.13,
+     "d3": 26.0,
+     "d5": 36.5,
+     "d10": 53.2,
      "zona": "Muy caro",
      "nivel": 3
     }
    ],
    "principal_fila": "pe",
-   "dif_prom": 27.7,
+   "dif_prom": 28.3,
    "zona": "Muy caro",
    "nivel": 3,
    "siblis": {
@@ -564,7 +585,7 @@
     "pe_pct": 95.0,
     "div": 2.25
    },
-   "var_desde_enero": 17.4
+   "var_desde_enero": 18.1
   },
   {
    "sector": "Energy",
@@ -577,27 +598,32 @@
      "nombre": "P/E",
      "principal": false,
      "no_repr": null,
-     "actual": 17.65,
+     "actual": 18.16,
      "fuente": "worldperatio (ETF XLE)",
-     "fecha": "2026-11-30",
-     "p3": 15.47,
-     "p5": 12.92,
-     "p10": 16.85,
+     "fecha": "2026-12-02",
+     "p3": 15.72,
+     "p5": 13.07,
+     "p10": 16.72,
      "prom_fuente": "worldperatio (diario)",
-     "sd10": 5.21,
+     "sd10": 5.05,
      "otros": [
       [
        "Siblis",
        20.49,
        "percentil 76"
+      ],
+      [
+       "Yahoo",
+       17.48,
+       ""
       ]
      ],
-     "comparado": 17.65,
-     "d3": 14.1,
-     "d5": 36.6,
-     "d10": 4.7,
-     "zona": "En línea",
-     "nivel": 1
+     "comparado": 18.16,
+     "d3": 15.5,
+     "d5": 38.9,
+     "d10": 8.6,
+     "zona": "Caro",
+     "nivel": 2
     },
     {
      "id": "pe_fwd",
@@ -637,7 +663,7 @@
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 1.74,
      "dam_año": 2026,
-     "dam_hoy": 2.42,
+     "dam_hoy": 2.49,
      "dam_serie": {
       "2017": 1.91,
       "2018": 1.78,
@@ -650,11 +676,17 @@
       "2025": 1.84,
       "2026": 1.74
      },
-     "otros": [],
-     "comparado": 2.42,
-     "d3": 31.5,
-     "d5": 26.0,
-     "d10": 40.7,
+     "otros": [
+      [
+       "Yahoo",
+       2.46,
+       ""
+      ]
+     ],
+     "comparado": 2.49,
+     "d3": 35.3,
+     "d5": 29.7,
+     "d10": 44.8,
      "zona": "Muy caro",
      "nivel": 3
     },
@@ -672,7 +704,7 @@
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 7.53,
      "dam_año": 2026,
-     "dam_hoy": 10.04,
+     "dam_hoy": 10.28,
      "dam_serie": {
       "2017": 15.88,
       "2018": 12.13,
@@ -686,10 +718,10 @@
       "2026": 7.53
      },
      "otros": [],
-     "comparado": 10.04,
-     "d3": 50.8,
-     "d5": 44.7,
-     "d10": 16.1,
+     "comparado": 10.28,
+     "d3": 54.4,
+     "d5": 48.1,
+     "d10": 18.8,
      "zona": "Caro",
      "nivel": 2
     },
@@ -698,16 +730,16 @@
      "nombre": "P/Ventas",
      "principal": false,
      "no_repr": null,
-     "actual": null,
-     "fuente": null,
-     "fecha": null,
+     "actual": 1.71,
+     "fuente": "Yahoo (ETF XLE)",
+     "fecha": "2026-12-02",
      "p3": 1.23,
      "p5": 1.19,
      "p10": 1.23,
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 1.31,
      "dam_año": 2026,
-     "dam_hoy": 1.82,
+     "dam_hoy": 1.87,
      "dam_serie": {
       "2017": 1.83,
       "2018": 1.59,
@@ -721,16 +753,16 @@
       "2026": 1.31
      },
      "otros": [],
-     "comparado": 1.82,
-     "d3": 48.0,
-     "d5": 52.9,
-     "d10": 48.0,
+     "comparado": 1.87,
+     "d3": 52.0,
+     "d5": 57.1,
+     "d10": 52.0,
      "zona": "Muy caro",
      "nivel": 3
     }
    ],
    "principal_fila": "ev_ebitda",
-   "dif_prom": 25.1,
+   "dif_prom": 28.6,
    "zona": "Muy caro",
    "nivel": 3,
    "siblis": {
@@ -739,7 +771,7 @@
     "pe_pct": 76.0,
     "div": 2.19
    },
-   "var_desde_enero": 39.2
+   "var_desde_enero": 43.0
   },
   {
    "sector": "Financials",
@@ -752,25 +784,30 @@
      "nombre": "P/E",
      "principal": false,
      "no_repr": null,
-     "actual": 15.18,
+     "actual": 15.35,
      "fuente": "worldperatio (ETF XLF)",
-     "fecha": "2026-11-30",
+     "fecha": "2026-12-02",
      "p3": 17.25,
-     "p5": 15.96,
-     "p10": 14.34,
+     "p5": 15.97,
+     "p10": 14.38,
      "prom_fuente": "worldperatio (diario)",
-     "sd10": 1.76,
+     "sd10": 1.74,
      "otros": [
       [
        "Siblis",
        16.55,
        "percentil 76"
+      ],
+      [
+       "Yahoo",
+       15.26,
+       ""
       ]
      ],
-     "comparado": 15.18,
-     "d3": -12.0,
-     "d5": -4.9,
-     "d10": 5.9,
+     "comparado": 15.35,
+     "d3": -11.0,
+     "d5": -3.9,
+     "d10": 6.7,
      "zona": "En línea",
      "nivel": 1
     },
@@ -812,7 +849,7 @@
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 2.22,
      "dam_año": 2026,
-     "dam_hoy": 2.31,
+     "dam_hoy": 2.33,
      "dam_serie": {
       "2017": 1.3,
       "2018": 1.49,
@@ -825,11 +862,17 @@
       "2025": 2.09,
       "2026": 2.22
      },
-     "otros": [],
-     "comparado": 2.31,
-     "d3": 13.8,
-     "d5": 26.2,
-     "d10": 46.2,
+     "otros": [
+      [
+       "Yahoo",
+       2.28,
+       ""
+      ]
+     ],
+     "comparado": 2.33,
+     "d3": 14.8,
+     "d5": 27.3,
+     "d10": 47.5,
      "zona": "Muy caro",
      "nivel": 3
     },
@@ -847,7 +890,7 @@
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 27.78,
      "dam_año": 2026,
-     "dam_hoy": 28.69,
+     "dam_hoy": 28.9,
      "dam_serie": {
       "2017": 13.18,
       "2018": 13.84,
@@ -861,10 +904,10 @@
       "2026": 27.78
      },
      "otros": [],
-     "comparado": 28.69,
-     "d3": -3.1,
-     "d5": 13.3,
-     "d10": 49.1,
+     "comparado": 28.9,
+     "d3": -2.4,
+     "d5": 14.1,
+     "d10": 50.2,
      "zona": "Muy caro",
      "nivel": 3
     },
@@ -873,16 +916,16 @@
      "nombre": "P/Ventas",
      "principal": false,
      "no_repr": "Los ingresos de un banco no son comparables con los de una empresa industrial.",
-     "actual": null,
-     "fuente": null,
-     "fecha": null,
+     "actual": 3.26,
+     "fuente": "Yahoo (ETF XLF)",
+     "fecha": "2026-12-02",
      "p3": 3.11,
      "p5": 2.82,
      "p10": 2.61,
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 3.39,
      "dam_año": 2026,
-     "dam_hoy": 3.52,
+     "dam_hoy": 3.55,
      "dam_serie": {
       "2017": 2.44,
       "2018": 2.65,
@@ -896,16 +939,16 @@
       "2026": 3.39
      },
      "otros": [],
-     "comparado": 3.52,
-     "d3": 13.2,
-     "d5": 24.8,
-     "d10": 34.9,
+     "comparado": 3.55,
+     "d3": 14.1,
+     "d5": 25.9,
+     "d10": 36.0,
      "zona": "Muy caro",
      "nivel": 3
     }
    ],
    "principal_fila": "pb",
-   "dif_prom": 32.8,
+   "dif_prom": 33.9,
    "zona": "Muy caro",
    "nivel": 3,
    "siblis": {
@@ -914,7 +957,7 @@
     "pe_pct": 76.0,
     "div": 1.6
    },
-   "var_desde_enero": 3.8
+   "var_desde_enero": 4.8
   },
   {
    "sector": "Health Care",
@@ -927,25 +970,30 @@
      "nombre": "P/E",
      "principal": true,
      "no_repr": null,
-     "actual": 29.9,
+     "actual": 30.08,
      "fuente": "worldperatio (ETF XLV)",
-     "fecha": "2026-11-30",
-     "p3": 28.77,
-     "p5": 25.68,
-     "p10": 21.48,
+     "fecha": "2026-12-02",
+     "p3": 28.95,
+     "p5": 25.89,
+     "p10": 21.6,
      "prom_fuente": "worldperatio (diario)",
-     "sd10": 3.72,
+     "sd10": 3.8,
      "otros": [
       [
        "Siblis",
        26.79,
        "percentil 88"
+      ],
+      [
+       "Yahoo",
+       30.14,
+       ""
       ]
      ],
-     "comparado": 29.9,
+     "comparado": 30.08,
      "d3": 3.9,
-     "d5": 16.4,
-     "d10": 39.2,
+     "d5": 16.2,
+     "d10": 39.3,
      "zona": "Muy caro",
      "nivel": 3
     },
@@ -987,7 +1035,7 @@
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 5.05,
      "dam_año": 2026,
-     "dam_hoy": 5.98,
+     "dam_hoy": 5.99,
      "dam_serie": {
       "2017": 3.9,
       "2018": 4.34,
@@ -1000,11 +1048,17 @@
       "2025": 4.54,
       "2026": 5.05
      },
-     "otros": [],
-     "comparado": 5.98,
-     "d3": 26.7,
-     "d5": 24.1,
-     "d10": 27.5,
+     "otros": [
+      [
+       "Yahoo",
+       4.82,
+       ""
+      ]
+     ],
+     "comparado": 5.99,
+     "d3": 26.9,
+     "d5": 24.3,
+     "d10": 27.7,
      "zona": "Muy caro",
      "nivel": 3
     },
@@ -1022,7 +1076,7 @@
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 15.36,
      "dam_año": 2026,
-     "dam_hoy": 17.76,
+     "dam_hoy": 17.79,
      "dam_serie": {
       "2017": 12.42,
       "2018": 14.19,
@@ -1036,10 +1090,10 @@
       "2026": 15.36
      },
      "otros": [],
-     "comparado": 17.76,
-     "d3": 15.8,
-     "d5": 19.2,
-     "d10": 21.6,
+     "comparado": 17.79,
+     "d3": 16.0,
+     "d5": 19.4,
+     "d10": 21.8,
      "zona": "Muy caro",
      "nivel": 3
     },
@@ -1048,9 +1102,9 @@
      "nombre": "P/Ventas",
      "principal": false,
      "no_repr": null,
-     "actual": null,
-     "fuente": null,
-     "fecha": null,
+     "actual": 1.66,
+     "fuente": "Yahoo (ETF XLV)",
+     "fecha": "2026-12-02",
      "p3": 1.75,
      "p5": 1.9,
      "p10": 1.9,
@@ -1080,7 +1134,7 @@
     }
    ],
    "principal_fila": "pe",
-   "dif_prom": 27.6,
+   "dif_prom": 27.7,
    "zona": "Muy caro",
    "nivel": 3,
    "siblis": {
@@ -1089,7 +1143,7 @@
     "pe_pct": 88.0,
     "div": 1.44
    },
-   "var_desde_enero": 18.4
+   "var_desde_enero": 18.6
   },
   {
    "sector": "Industrials",
@@ -1102,25 +1156,30 @@
      "nombre": "P/E",
      "principal": false,
      "no_repr": null,
-     "actual": 27.56,
+     "actual": 28.36,
      "fuente": "worldperatio (ETF XLI)",
-     "fecha": "2026-11-30",
-     "p3": 26.38,
-     "p5": 23.58,
-     "p10": 20.88,
+     "fecha": "2026-12-02",
+     "p3": 26.52,
+     "p5": 23.73,
+     "p10": 20.99,
      "prom_fuente": "worldperatio (diario)",
-     "sd10": 3.55,
+     "sd10": 3.58,
      "otros": [
       [
        "Siblis",
        28.78,
        "percentil 92"
+      ],
+      [
+       "Yahoo",
+       26.85,
+       ""
       ]
      ],
-     "comparado": 27.56,
-     "d3": 4.5,
-     "d5": 16.9,
-     "d10": 32.0,
+     "comparado": 28.36,
+     "d3": 6.9,
+     "d5": 19.5,
+     "d10": 35.1,
      "zona": "Muy caro",
      "nivel": 3
     },
@@ -1162,7 +1221,7 @@
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 3.86,
      "dam_año": 2026,
-     "dam_hoy": 4.15,
+     "dam_hoy": 4.27,
      "dam_serie": {
       "2017": 3.63,
       "2018": 4.04,
@@ -1175,11 +1234,17 @@
       "2025": 3.66,
       "2026": 3.86
      },
-     "otros": [],
-     "comparado": 4.15,
-     "d3": 13.4,
-     "d5": 11.3,
-     "d10": 10.7,
+     "otros": [
+      [
+       "Yahoo",
+       6.33,
+       ""
+      ]
+     ],
+     "comparado": 4.27,
+     "d3": 16.7,
+     "d5": 14.5,
+     "d10": 13.9,
      "zona": "Caro",
      "nivel": 2
     },
@@ -1197,7 +1262,7 @@
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 14.81,
      "dam_año": 2026,
-     "dam_hoy": 15.77,
+     "dam_hoy": 16.13,
      "dam_serie": {
       "2017": 12.08,
       "2018": 14.02,
@@ -1211,10 +1276,10 @@
       "2026": 14.81
      },
      "otros": [],
-     "comparado": 15.77,
-     "d3": 19.3,
-     "d5": 16.2,
-     "d10": 15.2,
+     "comparado": 16.13,
+     "d3": 22.0,
+     "d5": 18.9,
+     "d10": 17.8,
      "zona": "Caro",
      "nivel": 2
     },
@@ -1223,16 +1288,16 @@
      "nombre": "P/Ventas",
      "principal": false,
      "no_repr": null,
-     "actual": null,
-     "fuente": null,
-     "fecha": null,
+     "actual": 2.84,
+     "fuente": "Yahoo (ETF XLI)",
+     "fecha": "2026-12-02",
      "p3": 2.08,
      "p5": 2.17,
      "p10": 2.1,
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 2.31,
      "dam_año": 2026,
-     "dam_hoy": 2.49,
+     "dam_hoy": 2.55,
      "dam_serie": {
       "2017": 1.78,
       "2018": 2.07,
@@ -1246,25 +1311,25 @@
       "2026": 2.31
      },
      "otros": [],
-     "comparado": 2.49,
-     "d3": 19.7,
-     "d5": 14.7,
-     "d10": 18.6,
-     "zona": "Caro",
-     "nivel": 2
+     "comparado": 2.55,
+     "d3": 22.6,
+     "d5": 17.5,
+     "d10": 21.4,
+     "zona": "Muy caro",
+     "nivel": 3
     }
    ],
    "principal_fila": "ev_ebitda",
-   "dif_prom": 18.3,
-   "zona": "Caro",
-   "nivel": 2,
+   "dif_prom": 21.2,
+   "zona": "Muy caro",
+   "nivel": 3,
    "siblis": {
     "cape": 33.48,
     "cape_pct": 88.0,
     "pe_pct": 92.0,
     "div": 1.27
    },
-   "var_desde_enero": 7.6
+   "var_desde_enero": 10.5
   },
   {
    "sector": "Information Technology",
@@ -1277,25 +1342,30 @@
      "nombre": "P/E",
      "principal": true,
      "no_repr": null,
-     "actual": 31.1,
+     "actual": 31.48,
      "fuente": "worldperatio (ETF XLK)",
-     "fecha": "2026-11-30",
+     "fecha": "2026-12-02",
      "p3": 35.65,
      "p5": 33.08,
-     "p10": 26.56,
+     "p10": 26.7,
      "prom_fuente": "worldperatio (diario)",
-     "sd10": 6.17,
+     "sd10": 6.12,
      "otros": [
       [
        "Siblis",
        35.28,
        "percentil 82"
+      ],
+      [
+       "Yahoo",
+       31.66,
+       ""
       ]
      ],
-     "comparado": 31.1,
-     "d3": -12.8,
-     "d5": -6.0,
-     "d10": 17.1,
+     "comparado": 31.48,
+     "d3": -11.7,
+     "d5": -4.8,
+     "d10": 17.9,
      "zona": "Caro",
      "nivel": 2
     },
@@ -1337,7 +1407,7 @@
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 11.75,
      "dam_año": 2026,
-     "dam_hoy": 13.21,
+     "dam_hoy": 13.44,
      "dam_serie": {
       "2017": 4.16,
       "2018": 5.03,
@@ -1350,11 +1420,17 @@
       "2025": 11.68,
       "2026": 11.75
      },
-     "otros": [],
-     "comparado": 13.21,
-     "d3": 18.3,
-     "d5": 26.3,
-     "d10": 56.3,
+     "otros": [
+      [
+       "Yahoo",
+       11.55,
+       ""
+      ]
+     ],
+     "comparado": 13.44,
+     "d3": 20.3,
+     "d5": 28.5,
+     "d10": 59.1,
      "zona": "Muy caro",
      "nivel": 3
     },
@@ -1372,7 +1448,7 @@
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 27.06,
      "dam_año": 2026,
-     "dam_hoy": 29.92,
+     "dam_hoy": 30.37,
      "dam_serie": {
       "2017": 12.96,
       "2018": 14.97,
@@ -1386,10 +1462,10 @@
       "2026": 27.06
      },
      "otros": [],
-     "comparado": 29.92,
-     "d3": 13.4,
-     "d5": 25.7,
-     "d10": 50.5,
+     "comparado": 30.37,
+     "d3": 15.1,
+     "d5": 27.6,
+     "d10": 52.8,
      "zona": "Muy caro",
      "nivel": 3
     },
@@ -1398,16 +1474,16 @@
      "nombre": "P/Ventas",
      "principal": false,
      "no_repr": null,
-     "actual": null,
-     "fuente": null,
-     "fecha": null,
+     "actual": 8.87,
+     "fuente": "Yahoo (ETF XLK)",
+     "fecha": "2026-12-02",
      "p3": 7.54,
      "p5": 6.63,
      "p10": 5.16,
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 8.48,
      "dam_año": 2026,
-     "dam_hoy": 9.53,
+     "dam_hoy": 9.7,
      "dam_serie": {
       "2017": 2.77,
       "2018": 3.53,
@@ -1421,16 +1497,16 @@
       "2026": 8.48
      },
      "otros": [],
-     "comparado": 9.53,
-     "d3": 26.4,
-     "d5": 43.7,
-     "d10": 84.7,
+     "comparado": 9.7,
+     "d3": 28.6,
+     "d5": 46.3,
+     "d10": 88.0,
      "zona": "Muy caro",
      "nivel": 3
     }
    ],
    "principal_fila": "pe",
-   "dif_prom": 45.1,
+   "dif_prom": 47.1,
    "zona": "Muy caro",
    "nivel": 3,
    "siblis": {
@@ -1439,7 +1515,7 @@
     "pe_pct": 82.0,
     "div": 0.56
    },
-   "var_desde_enero": 12.4
+   "var_desde_enero": 14.4
   },
   {
    "sector": "Materials",
@@ -1452,12 +1528,12 @@
      "nombre": "P/E",
      "principal": false,
      "no_repr": null,
-     "actual": 21.89,
+     "actual": 21.95,
      "fuente": "worldperatio (ETF XLB)",
-     "fecha": "2026-11-30",
+     "fecha": "2026-12-02",
      "p3": 24.68,
-     "p5": 21.24,
-     "p10": 19.08,
+     "p5": 21.37,
+     "p10": 19.14,
      "prom_fuente": "worldperatio (diario)",
      "sd10": 3.21,
      "otros": [
@@ -1465,11 +1541,16 @@
        "Siblis",
        24.2,
        "percentil 70"
+      ],
+      [
+       "Yahoo",
+       21.94,
+       ""
       ]
      ],
-     "comparado": 21.89,
-     "d3": -11.3,
-     "d5": 3.1,
+     "comparado": 21.95,
+     "d3": -11.1,
+     "d5": 2.7,
      "d10": 14.7,
      "zona": "Caro",
      "nivel": 2
@@ -1512,7 +1593,7 @@
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 3.1,
      "dam_año": 2026,
-     "dam_hoy": 3.54,
+     "dam_hoy": 3.53,
      "dam_serie": {
       "2017": 3.07,
       "2018": 3.41,
@@ -1525,11 +1606,17 @@
       "2025": 2.64,
       "2026": 3.1
      },
-     "otros": [],
-     "comparado": 3.54,
-     "d3": 26.0,
-     "d5": 25.1,
-     "d10": 24.2,
+     "otros": [
+      [
+       "Yahoo",
+       2.74,
+       ""
+      ]
+     ],
+     "comparado": 3.53,
+     "d3": 25.6,
+     "d5": 24.7,
+     "d10": 23.9,
      "zona": "Muy caro",
      "nivel": 3
     },
@@ -1547,7 +1634,7 @@
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 12.81,
      "dam_año": 2026,
-     "dam_hoy": 14.37,
+     "dam_hoy": 14.32,
      "dam_serie": {
       "2017": 11.06,
       "2018": 11.9,
@@ -1561,10 +1648,10 @@
       "2026": 12.81
      },
      "otros": [],
-     "comparado": 14.37,
-     "d3": 27.7,
-     "d5": 38.8,
-     "d10": 35.8,
+     "comparado": 14.32,
+     "d3": 27.3,
+     "d5": 38.4,
+     "d10": 35.3,
      "zona": "Muy caro",
      "nivel": 3
     },
@@ -1573,16 +1660,16 @@
      "nombre": "P/Ventas",
      "principal": false,
      "no_repr": null,
-     "actual": null,
-     "fuente": null,
-     "fecha": null,
+     "actual": 1.71,
+     "fuente": "Yahoo (ETF XLB)",
+     "fecha": "2026-12-02",
      "p3": 1.72,
      "p5": 1.64,
      "p10": 1.54,
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 2.02,
      "dam_año": 2026,
-     "dam_hoy": 2.31,
+     "dam_hoy": 2.3,
      "dam_serie": {
       "2017": 1.42,
       "2018": 1.67,
@@ -1596,16 +1683,16 @@
       "2026": 2.02
      },
      "otros": [],
-     "comparado": 2.31,
-     "d3": 34.3,
-     "d5": 40.9,
-     "d10": 50.0,
+     "comparado": 2.3,
+     "d3": 33.7,
+     "d5": 40.2,
+     "d10": 49.4,
      "zona": "Muy caro",
      "nivel": 3
     }
    ],
    "principal_fila": "ev_ebitda",
-   "dif_prom": 32.1,
+   "dif_prom": 31.7,
    "zona": "Muy caro",
    "nivel": 3,
    "siblis": {
@@ -1614,7 +1701,7 @@
     "pe_pct": 70.0,
     "div": 1.52
    },
-   "var_desde_enero": 14.3
+   "var_desde_enero": 13.9
   },
   {
    "sector": "Real Estate",
@@ -1627,25 +1714,30 @@
      "nombre": "P/E",
      "principal": false,
      "no_repr": "Las amortizaciones contables deprimen la ganancia de los REIT: el P/E no sirve. Se usa EV/EBITDA, que se acerca al P/FFO (Nareit publica el P/FFO solo en gráficos).",
-     "actual": 28.61,
+     "actual": 28.72,
      "fuente": "worldperatio (ETF XLRE)",
-     "fecha": "2026-11-30",
+     "fecha": "2026-12-02",
      "p3": 34.38,
-     "p5": 34.46,
-     "p10": 37.71,
+     "p5": 34.24,
+     "p10": 37.66,
      "prom_fuente": "worldperatio (diario)",
-     "sd10": 4.02,
+     "sd10": 4.07,
      "otros": [
       [
        "Siblis",
        42.25,
        "percentil 77"
+      ],
+      [
+       "Yahoo",
+       28.81,
+       ""
       ]
      ],
-     "comparado": 28.61,
-     "d3": -16.8,
-     "d5": -17.0,
-     "d10": -24.1,
+     "comparado": 28.72,
+     "d3": -16.5,
+     "d5": -16.1,
+     "d10": -23.7,
      "zona": "Muy barato",
      "nivel": 0
     },
@@ -1687,7 +1779,7 @@
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 2.05,
      "dam_año": 2026,
-     "dam_hoy": 2.22,
+     "dam_hoy": 2.23,
      "dam_serie": {
       "2017": 2.03,
       "2018": 2.07,
@@ -1700,11 +1792,17 @@
       "2025": 2.04,
       "2026": 2.05
      },
-     "otros": [],
-     "comparado": 2.22,
-     "d3": 8.8,
-     "d5": 2.3,
-     "d10": 4.7,
+     "otros": [
+      [
+       "Yahoo",
+       2.69,
+       ""
+      ]
+     ],
+     "comparado": 2.23,
+     "d3": 9.3,
+     "d5": 2.8,
+     "d10": 5.2,
      "zona": "En línea",
      "nivel": 1
     },
@@ -1722,7 +1820,7 @@
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 19.47,
      "dam_año": 2026,
-     "dam_hoy": 20.84,
+     "dam_hoy": 20.9,
      "dam_serie": {
       "2017": 19.99,
       "2018": 20.44,
@@ -1736,10 +1834,10 @@
       "2026": 19.47
      },
      "otros": [],
-     "comparado": 20.84,
-     "d3": 5.5,
-     "d5": -0.2,
-     "d10": 0.4,
+     "comparado": 20.9,
+     "d3": 5.8,
+     "d5": 0.1,
+     "d10": 0.7,
      "zona": "En línea",
      "nivel": 1
     },
@@ -1748,16 +1846,16 @@
      "nombre": "P/Ventas",
      "principal": false,
      "no_repr": null,
-     "actual": null,
-     "fuente": null,
-     "fecha": null,
+     "actual": 5.45,
+     "fuente": "Yahoo (ETF XLRE)",
+     "fecha": "2026-12-02",
      "p3": 4.74,
      "p5": 5.12,
      "p10": 5.33,
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 4.52,
      "dam_año": 2026,
-     "dam_hoy": 4.89,
+     "dam_hoy": 4.91,
      "dam_serie": {
       "2017": 5.35,
       "2018": 5.82,
@@ -1771,16 +1869,16 @@
       "2026": 4.52
      },
      "otros": [],
-     "comparado": 4.89,
-     "d3": 3.2,
-     "d5": -4.5,
-     "d10": -8.3,
+     "comparado": 4.91,
+     "d3": 3.6,
+     "d5": -4.1,
+     "d10": -7.9,
      "zona": "Barato",
      "nivel": 0
     }
    ],
    "principal_fila": "ev_ebitda",
-   "dif_prom": -0.7,
+   "dif_prom": -0.3,
    "zona": "En línea",
    "nivel": 1,
    "siblis": {
@@ -1789,7 +1887,7 @@
     "pe_pct": 77.0,
     "div": 3.52
    },
-   "var_desde_enero": 8.3
+   "var_desde_enero": 8.6
   },
   {
    "sector": "Utilities",
@@ -1802,25 +1900,30 @@
      "nombre": "P/E",
      "principal": false,
      "no_repr": null,
-     "actual": 18.05,
+     "actual": 18.34,
      "fuente": "worldperatio (ETF XLU)",
-     "fecha": "2026-11-30",
-     "p3": 20.62,
-     "p5": 20.51,
-     "p10": 19.14,
+     "fecha": "2026-12-02",
+     "p3": 20.61,
+     "p5": 20.48,
+     "p10": 19.15,
      "prom_fuente": "worldperatio (diario)",
-     "sd10": 1.4,
+     "sd10": 1.39,
      "otros": [
       [
        "Siblis",
        19.31,
        "percentil 80"
+      ],
+      [
+       "Yahoo",
+       17.87,
+       ""
       ]
      ],
-     "comparado": 18.05,
-     "d3": -12.5,
-     "d5": -12.0,
-     "d10": -5.7,
+     "comparado": 18.34,
+     "d3": -11.0,
+     "d5": -10.4,
+     "d10": -4.2,
      "zona": "En línea",
      "nivel": 1
     },
@@ -1862,7 +1965,7 @@
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 2.11,
      "dam_año": 2026,
-     "dam_hoy": 2.15,
+     "dam_hoy": 2.21,
      "dam_serie": {
       "2017": 1.97,
       "2018": 1.97,
@@ -1875,11 +1978,17 @@
       "2025": 1.96,
       "2026": 2.11
      },
-     "otros": [],
-     "comparado": 2.15,
-     "d3": 12.0,
-     "d5": 9.1,
-     "d10": 9.7,
+     "otros": [
+      [
+       "Yahoo",
+       2.03,
+       ""
+      ]
+     ],
+     "comparado": 2.21,
+     "d3": 15.1,
+     "d5": 12.2,
+     "d10": 12.8,
      "zona": "Caro",
      "nivel": 2
     },
@@ -1897,7 +2006,7 @@
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 12.74,
      "dam_año": 2026,
-     "dam_hoy": 12.96,
+     "dam_hoy": 13.23,
      "dam_serie": {
       "2017": 10.73,
       "2018": 11.07,
@@ -1911,28 +2020,28 @@
       "2026": 12.74
      },
      "otros": [],
-     "comparado": 12.96,
-     "d3": 5.3,
-     "d5": 2.0,
-     "d10": 6.6,
-     "zona": "En línea",
-     "nivel": 1
+     "comparado": 13.23,
+     "d3": 7.5,
+     "d5": 4.2,
+     "d10": 8.8,
+     "zona": "Caro",
+     "nivel": 2
     },
     {
      "id": "ps",
      "nombre": "P/Ventas",
      "principal": false,
      "no_repr": null,
-     "actual": null,
-     "fuente": null,
-     "fecha": null,
+     "actual": 2.51,
+     "fuente": "Yahoo (ETF XLU)",
+     "fecha": "2026-12-02",
      "p3": 2.5,
      "p5": 2.52,
      "p10": 2.4,
      "prom_fuente": "Damodaran (eneros 2017–2026)",
      "dam_ultimo": 2.82,
      "dam_año": 2026,
-     "dam_hoy": 2.88,
+     "dam_hoy": 2.95,
      "dam_serie": {
       "2017": 2.03,
       "2018": 2.15,
@@ -1946,16 +2055,16 @@
       "2026": 2.82
      },
      "otros": [],
-     "comparado": 2.88,
-     "d3": 15.2,
-     "d5": 14.3,
-     "d10": 20.0,
+     "comparado": 2.95,
+     "d3": 18.0,
+     "d5": 17.1,
+     "d10": 22.9,
      "zona": "Muy caro",
      "nivel": 3
     }
    ],
    "principal_fila": "ev_ebitda",
-   "dif_prom": 7.4,
+   "dif_prom": 9.8,
    "zona": "Caro",
    "nivel": 2,
    "siblis": {
@@ -1964,7 +2073,7 @@
     "pe_pct": 80.0,
     "div": 2.89
    },
-   "var_desde_enero": 2.0
+   "var_desde_enero": 4.5
   }
  ]
 }
