@@ -1,13 +1,13 @@
 {
- "actualizado": "2026-12-02T06:02-03:00",
+ "actualizado": "2026-12-02T08:23-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
    "unidad": "US$/lb",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 5.633,
+   "valor": 5.656,
    "anterior": 5.504,
-   "var_pct": 2.33,
+   "var_pct": 2.77,
    "mm50": 6.281,
    "mm200": 6.212,
    "prom_anio": 6.166,
@@ -134,19 +134,19 @@
     5.517,
     5.462,
     5.504,
-    5.633
+    5.656
    ]
   },
   "oro": {
    "nombre": "Oro",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 3646.6,
+   "valor": 3653.2,
    "anterior": 3627.7,
-   "var_pct": 0.52,
-   "mm50": 4004.3,
+   "var_pct": 0.7,
+   "mm50": 4004.4,
    "mm200": 4395.9,
-   "prom_anio": 4452.3,
+   "prom_anio": 4452.4,
    "max52": 5318.4,
    "min52": 3515.4,
    "fecha": "2026-12-02",
@@ -270,16 +270,16 @@
     3639.6,
     3665.8,
     3627.7,
-    3646.6
+    3653.2
    ]
   },
   "plata": {
    "nombre": "Plata",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 43.87,
+   "valor": 43.93,
    "anterior": 42.8,
-   "var_pct": 2.49,
+   "var_pct": 2.64,
    "mm50": 53.22,
    "mm200": 66.25,
    "prom_anio": 68.95,
@@ -406,18 +406,18 @@
     43.17,
     42.92,
     42.8,
-    43.87
+    43.93
    ]
   },
   "brent": {
    "nombre": "Petróleo Brent",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 95.99,
+   "valor": 96.22,
    "anterior": 94.79,
-   "var_pct": 1.27,
-   "mm50": 101.92,
-   "mm200": 95.49,
+   "var_pct": 1.51,
+   "mm50": 101.93,
+   "mm200": 95.5,
    "prom_anio": 91.53,
    "max52": 118.35,
    "min52": 58.92,
@@ -542,16 +542,16 @@
     95.44,
     95.66,
     94.79,
-    95.99
+    96.22
    ]
   },
   "wti": {
    "nombre": "Petróleo WTI",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 87.5,
+   "valor": 87.64,
    "anterior": 86.41,
-   "var_pct": 1.26,
+   "var_pct": 1.42,
    "mm50": 91.81,
    "mm200": 89.0,
    "prom_anio": 85.29,
@@ -678,16 +678,16 @@
     83.08,
     82.4,
     86.41,
-    87.5
+    87.64
    ]
   },
   "soja": {
    "nombre": "Soja (Chicago)",
    "unidad": "US$/tn",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 471.2,
+   "valor": 469.0,
    "anterior": 467.0,
-   "var_pct": 0.9,
+   "var_pct": 0.43,
    "mm50": 459.9,
    "mm200": 442.1,
    "prom_anio": 435.7,
@@ -814,9 +814,9 @@
     465.3,
     463.3,
     467.0,
-    471.2
+    469.0
    ],
-   "chicago_cents_bu": 1282.5,
+   "chicago_cents_bu": 1276.5,
    "rosario": {
     "ars_tn": 570000.0,
     "var_pct": -0.87,
@@ -829,9 +829,9 @@
    "nombre": "Maíz (Chicago)",
    "unidad": "US$/tn",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 182.8,
+   "valor": 183.0,
    "anterior": 175.6,
-   "var_pct": 4.09,
+   "var_pct": 4.2,
    "mm50": 183.7,
    "mm200": 180.5,
    "prom_anio": 179.0,
@@ -958,9 +958,9 @@
     175.9,
     173.4,
     175.6,
-    182.8
+    183.0
    ],
-   "chicago_cents_bu": 464.25,
+   "chicago_cents_bu": 464.75,
    "rosario": {
     "ars_tn": 272200.0,
     "var_pct": 0.32,
@@ -973,9 +973,9 @@
    "nombre": "Trigo (Chicago)",
    "unidad": "US$/tn",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 221.7,
+   "valor": 222.2,
    "anterior": 207.4,
-   "var_pct": 6.91,
+   "var_pct": 7.13,
    "mm50": 230.7,
    "mm200": 231.7,
    "prom_anio": 226.4,
@@ -1102,9 +1102,9 @@
     208.2,
     205.9,
     207.4,
-    221.7
+    222.2
    ],
-   "chicago_cents_bu": 603.5,
+   "chicago_cents_bu": 604.75,
    "rosario": {
     "ars_tn": 291390.0,
     "var_pct": -1.22,
@@ -1843,9 +1843,9 @@
    "nombre": "VIX",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 19.87,
+   "valor": 19.68,
    "anterior": 19.26,
-   "var_pct": 3.17,
+   "var_pct": 2.18,
    "mm50": 19.76,
    "mm200": 18.84,
    "prom_anio": 18.62,
@@ -1972,20 +1972,20 @@
     23.81,
     21.96,
     19.26,
-    19.87
+    19.68
    ]
   },
   "dxy": {
    "nombre": "Índice dólar (DXY)",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 104.7,
+   "valor": 104.77,
    "anterior": 104.72,
-   "var_pct": -0.02,
+   "var_pct": 0.05,
    "mm50": 102.46,
    "mm200": 100.26,
    "prom_anio": 99.94,
-   "max52": 104.72,
+   "max52": 104.77,
    "min52": 96.22,
    "fecha": "2026-12-02",
    "serie": [
@@ -2108,7 +2108,7 @@
     104.01,
     104.39,
     104.72,
-    104.7
+    104.77
    ]
   },
   "ust10": {
