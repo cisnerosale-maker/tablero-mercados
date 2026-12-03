@@ -1,33 +1,34 @@
-import json, re, requests
-H = {"User-Agent": "Mozilla/5.0 (Tablero de Mercados; actualizacion automatica)", "Accept": "*/*"}
-CSV = {"Accept": "application/vnd.sdmx.data+csv;version=1.0.0"}
+import json, re, requests, csv, io
+H = {"User-Agent": "Mozilla/5.0 (Tablero de Mercados; actualizacion automatica)", "Accept": "application/vnd.sdmx.data+csv;version=1.0.0"}
+B = "https://api.imf.org/external/sdmx/2.1/data/"
 R = {}
 
 
-def g(url, **kw):
-    return requests.get(url, headers={**H, **kw.pop("headers", {})}, timeout=90, **kw)
-
-
-def t(name, url, n=3000, **kw):
-    try:
-        r = g(url, **kw)
-        R[name] = {"status": r.status_code, "len": len(r.content), "body": r.text[:n]}
-    except Exception as e:
-        R[name] = {"error": repr(e)[:300]}
+def rows(url):
+    r = requests.get(url, headers=H, timeout=120)
+    return r.status_code, list(csv.DictReader(io.StringIO(r.text))) if r.ok else r.text[:300]
 
 
 try:
-    r = g("https://api.imf.org/external/sdmx/2.1/dataflow")
-    R["imf_urns"] = sorted(set(re.findall(r'Dataflow=([^:"]+):([^(\"]+)\(', r.text)))
+    r = requests.get("https://api.imf.org/external/sdmx/2.1/dataflow/all/IIP/latest?references=datastructure", headers={"User-Agent": H["User-Agent"]}, timeout=90)
+    R["iip_dims"] = re.findall(r'<str:Dimension [^>]*id="([^"]+)"', r.text)
 except Exception as e:
-    R["imf_urns"] = repr(e)
-
-B = "https://api.imf.org/external/sdmx/2.1/data/"
-P = "ARG+BRA+CHL+URY+COL+ESP+ITA+THA+JPN+USA+DEU+MEX+PER"
-t("weo", B + f"IMF.RES,WEO/{P}.NGDPD+GGXWDG_NGDP+GGXCNL_NGDP+LUR+PCPIPCH.A?startPeriod=2025&endPeriod=2026", n=4000, headers=CSV)
-t("weo_all", B + "IMF.RES,WEO/ARG..A?startPeriod=2026&endPeriod=2026", n=30000, headers=CSV)
-t("cpi", B + f"IMF.STA,CPI/{P}....M?lastNObservations=1", n=30000, headers=CSV)
-t("ls", B + "IMF.STA,LS/ARG+CHL+JPN...?lastNObservations=1", n=20000, headers=CSV)
-t("mfsir", B + "IMF.STA,MFS_IR/ARG+URY+THA..M?lastNObservations=1", n=15000, headers=CSV)
-t("ilo", f"https://sdmx.ilo.org/rest/data/ILO,DF_UNE_DEAP_SEX_AGE_RT/{P}..UNE_DEAP_RT.SEX_T.AGE_YTHADULT_YGE15?lastNObservations=1&format=csv", n=8000)
+    R["iip_dims"] = repr(e)
+for name, url, cols in [
+    ("weo", B + "IMF.RES,WEO/ARG+JPN..A?startPeriod=2026&endPeriod=2026", ["COUNTRY", "INDICATOR", "TIME_PERIOD", "OBS_VALUE", "SCALE", "UNIT", "SERIES_NAME"]),
+    ("cpi", B + "IMF.STA,CPI/ARG+ESP+THA.....?startPeriod=2026-09", ["COUNTRY", "INDEX_TYPE", "COICOP_1999", "TYPE_OF_TRANSFORMATION", "FREQUENCY", "TIME_PERIOD", "OBS_VALUE"]),
+    ("iip", B + "IMF.STA,IIP/BRA?lastNObservations=1", None),
+    ("ls", B + "IMF.STA,LS/ARG+THA+URY...?startPeriod=2026", ["COUNTRY", "INDICATOR", "TYPE_OF_TRANSFORMATION", "FREQUENCY", "TIME_PERIOD", "OBS_VALUE", "SERIES_NAME"]),
+]:
+    try:
+        st, rs = rows(url)
+        if isinstance(rs, str):
+            R[name] = [st, rs]
+            continue
+        if cols is None:
+            cols = [c for c in rs[0].keys() if len(c) < 30][:14] if rs else []
+            R[name + "_cols"] = list(rs[0].keys()) if rs else []
+        R[name] = [st, len(rs), [{c: (x.get(c) or "")[:90] for c in cols} for x in rs[:400]]]
+    except Exception as e:
+        R[name] = repr(e)
 json.dump(R, open("probe/out.json", "w"), ensure_ascii=False, indent=1)
