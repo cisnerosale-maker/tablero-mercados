@@ -47,26 +47,26 @@ IMF = "https://api.imf.org/external/sdmx/2.1/data/"
 # moneda_reserva: emite (o comparte) una moneda de reserva; para ellos las reservas no miden liquidez externa.
 PAISES = [
     {"id": "AR", "iso3": "ARG", "nombre": "Argentina", "grupo": "LatAm", "principal": True, "moneda": "ARS", "fx": "ARS=X",
-     "bis": "AR", "embi": "PD04710XD",
+     "bis": "AR", "embi": "Argentina",
      "indice": {"tipo": "merval", "nombre": "Merval (MSCI)", "moneda": "local"}},
     {"id": "BR", "iso3": "BRA", "nombre": "Brasil", "grupo": "LatAm", "principal": True, "moneda": "BRL", "fx": "BRL=X",
-     "bis": "BR", "embi": "PD04711XD", "bono": "BR10Y-BR",
+     "bis": "BR", "embi": "Brasil", "bono": "BR10Y-BR",
      "indice": {"ticker": "^BVSP", "nombre": "Ibovespa", "moneda": "local"}},
     {"id": "CL", "iso3": "CHL", "nombre": "Chile", "grupo": "LatAm", "principal": True, "moneda": "CLP", "fx": "CLP=X",
-     "bis": "CL", "embi": "PD38581XD", "bono": "CL10Y-CL",
+     "bis": "CL", "embi": "Chile", "bono": "CL10Y-CL",
      "indice": {"ticker": "ECH", "nombre": "MSCI Chile (ETF ECH)", "moneda": "usd",
                 "nota": "Yahoo no publica el IPSA nuevo (MSCI desde oct-2026): se usa el ETF de Chile en dólares; en pesos es aproximado."}},
     {"id": "UY", "iso3": "URY", "nombre": "Uruguay", "grupo": "LatAm", "principal": True, "moneda": "UYU", "fx": "UYU=X",
-     "bis": "UY", "indice": None},
+     "bis": "UY", "embi": "Uruguay", "indice": None},
     {"id": "CO", "iso3": "COL", "nombre": "Colombia", "grupo": "LatAm", "principal": True, "moneda": "COP", "fx": "COP=X",
-     "bis": "CO", "embi": "PD04715XD",
+     "bis": "CO", "embi": "Colombia",
      "indice": {"ticker": "ICOLCAP.CL", "nombre": "MSCI COLCAP (ETF iShares)", "moneda": "local",
                 "nota": "ETF que replica el MSCI COLCAP en la Bolsa de Colombia (el índice no está en Yahoo)."}},
     {"id": "MX", "iso3": "MEX", "nombre": "México", "grupo": "LatAm", "principal": False, "moneda": "MXN", "fx": "MXN=X",
-     "bis": "MX", "embi": "PD04713XD", "bono": "MX10Y-MX",
+     "bis": "MX", "embi": "México", "bono": "MX10Y-MX",
      "indice": {"ticker": "^MXX", "nombre": "S&P/BMV IPC", "moneda": "local"}},
     {"id": "PE", "iso3": "PER", "nombre": "Perú", "grupo": "LatAm", "principal": False, "moneda": "PEN", "fx": "PEN=X",
-     "bis": "PE", "embi": "PD04709XD",
+     "bis": "PE", "embi": "Perú",
      "indice": {"ticker": "EPU", "nombre": "MSCI Perú (ETF EPU)", "moneda": "usd",
                 "nota": "Yahoo no publica el S&P/BVL: se usa el ETF de Perú en dólares; en soles es aproximado."}},
     {"id": "ES", "iso3": "ESP", "nombre": "España", "grupo": "Desarrollados", "principal": True, "moneda": "EUR", "fx": "EURUSD=X",
@@ -107,7 +107,10 @@ REFERENCIAS = {
 SOJA_FACTOR = 36.7437 / 100  # centavos por bushel -> US$ por tonelada
 MERVAL_EMPALME = ("2026-10-16", 100000.0)
 MERVAL_SP_ULTIMO = 2848945.25  # último cierre del S&P Merval (16/10/2026)
-EMBI_EXTRA = {"latam": ("PD04708XD", "EMBI América Latina"), "em": ("PD38580XD", "EMBI Emergentes")}
+EMBI_EXTRA = {"latam": ("LATINO", "EMBI América Latina"), "em": ("Global", "EMBI Global (emergentes)")}
+# EMBI Global Diversified de JP Morgan por país: archivo diario del Banco Central de la República Dominicana
+BCRD_EMBI = "https://cdn.bancentral.gov.do/documents/entorno-internacional/documents/Serie_Historica_Spread_del_EMBI.xlsx"
+BCRD_PAGINA = "https://www.bancentral.gov.do/a/d/2585-entorno-internacional"
 CNBC_BONOS = ["US10Y", "DE10Y-DE", "JP10Y-JP", "IT10Y-IT", "ES10Y-ES", "BR10Y-BR", "MX10Y-MX", "CL10Y-CL", "TH10Y-TH"]
 
 # Escala de calificaciones (S&P/Fitch y Moody's) -> número (AAA = 21 ... D = 0)
@@ -555,38 +558,30 @@ def cnbc_bonos(avisos):
 MESES_BCRP = {"Ene": 1, "Feb": 2, "Mar": 3, "Abr": 4, "May": 5, "Jun": 6, "Jul": 7, "Ago": 8, "Set": 9, "Sep": 9, "Oct": 10, "Nov": 11, "Dic": 12}
 
 
-def bcrp_embi(avisos):
-    codigos = [p["embi"] for p in PAISES if p.get("embi")] + [c for c, _ in EMBI_EXTRA.values()]
-    hasta = ahora().date()
-    desde = hasta - dt.timedelta(days=400)
-    url = f"https://estadisticas.bcrp.gob.pe/estadisticas/series/api/{'-'.join(codigos)}/json/{desde}/{hasta}"
-    out = {c: [] for c in codigos}
-    try:
-        j = get(url, timeout=60).json()
-        nombres = [s["name"] for s in j["config"]["series"]]
-        # El BCRP devuelve las series en su propio orden: se identifican por el nombre del país
-        orden = []
-        for n in nombres:
-            cod = None
-            for p in PAISES:
-                if p.get("embi") and re.search(r"EMBIG " + ({"México": "M.{1,2}xico", "Perú": "Per.{1,2}"}.get(p["nombre"]) or re.escape(p["nombre"])), n):
-                    cod = p["embi"]
-            if "America Latina" in n:
-                cod = EMBI_EXTRA["latam"][0]
-            if "emergentes" in n.lower():
-                cod = EMBI_EXTRA["em"][0]
-            orden.append(cod)
-        for per in j.get("periods", []):
-            m = re.match(r"(\d{2})\.(\w{3})\.(\d{2})", per["name"])
-            if not m:
-                continue
-            f = dt.date(2000 + int(m.group(3)), MESES_BCRP[m.group(2)[:3].capitalize()], int(m.group(1))).isoformat()
-            for cod, v in zip(orden, per["values"]):
-                x = num(v)
-                if cod and x is not None:
-                    out[cod].append((f, x))
-    except Exception as e:
-        avisos.append(f"EMBI (BCRP): {e}")
+def bcrd_embi(desde: str | None = None):
+    """EMBI Global Diversified por país (puntos básicos), del archivo diario del BCRD. Devuelve {columna: [(fecha, pb)]}."""
+    import pandas as pd
+
+    # El CDN del BCRD a veces entrega una copia vieja: se pide con un parámetro distinto cada vez
+    r = get(f"{BCRD_EMBI}?v={int(time.time())}", timeout=120, intentos=3)
+    df = pd.read_excel(io.BytesIO(r.content), sheet_name=0, header=None)
+    fila = next(i for i in range(10) if str(df.iat[i, 0]).strip().lower() == "fecha")
+    cols = {j: str(df.iat[fila, j]).strip() for j in range(1, df.shape[1]) if str(df.iat[fila, j]).strip() not in ("nan", "")}
+    out = {c: [] for c in cols.values()}
+    for i in range(fila + 1, df.shape[0]):
+        f = df.iat[i, 0]
+        try:
+            f = pd.Timestamp(f).date().isoformat()
+        except Exception:
+            continue
+        if desde and f < desde:
+            continue
+        for j, c in cols.items():
+            v = num(df.iat[i, j])
+            if v is not None:
+                out[c].append((f, round(v * 100, 1)))  # el archivo viene en puntos porcentuales
+    if not out.get("Brasil"):
+        raise ValueError("el archivo del BCRD no trae las columnas esperadas")
     return out
 
 
@@ -816,7 +811,7 @@ def armar(macro: dict, yh: dict, bonos: dict, embi: dict, avisos: list) -> dict:
                 fuente = "EMBI JP Morgan (Rava y argentinadatos.com)"
             elif pts:
                 v = variaciones(pts, 0)
-                fuente = "EMBI JP Morgan vía Banco Central de Reserva del Perú"
+                fuente = "EMBI Global Diversified de JP Morgan, vía Banco Central de la República Dominicana"
             else:
                 v = None
             if v:
@@ -829,7 +824,7 @@ def armar(macro: dict, yh: dict, bonos: dict, embi: dict, avisos: list) -> dict:
                 if (hoy - dt.date.fromisoformat(v["fecha"])).days > 10:
                     r["viejo"] = True
                     r["d_pb"] = None
-                    avis_p.append(f"Riesgo país: último dato publicado del {v['fecha']} (el BCRP no publica el EMBI diario desde entonces)")
+                    avis_p.append(f"Riesgo país: último dato publicado del {v['fecha']}")
         elif p["id"] == "UY":
             m = manual.get("riesgo_uy") or {}
             if m.get("valor") is not None:
@@ -942,7 +937,7 @@ def armar(macro: dict, yh: dict, bonos: dict, embi: dict, avisos: list) -> dict:
         if p["id"] == "AR":
             u_r = "https://www.rava.com/cotizaciones/historico/riesgo-pais/hoy/"
         elif r_.get("tipo") == "EMBI":
-            u_r = f"https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/{p['embi']}/html"
+            u_r = BCRD_PAGINA
         elif p.get("bono"):
             u_r = f"https://www.cnbc.com/quotes/{p['bono']}"
         else:
@@ -1037,7 +1032,7 @@ def armar(macro: dict, yh: dict, bonos: dict, embi: dict, avisos: list) -> dict:
     for k, (cod, nombre) in EMBI_EXTRA.items():
         if embi.get(cod):
             refs["embi_" + k] = {"nombre": nombre, "unidad": "pb", **variaciones(embi[cod], 0),
-                                 "url": f"https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/{cod}/html"}
+                                 "url": BCRD_PAGINA}
             if (hoy - dt.date.fromisoformat(refs["embi_" + k]["fecha"])).days > 10:
                 refs["embi_" + k]["viejo"] = True
 
@@ -1217,27 +1212,9 @@ def historia_larga(macro: dict, avisos: list):
 
     embi = {}
     try:
-        cods = [p["embi"] for p in PAISES if p.get("embi") and p["id"] != "AR"]
-        j = get(f"https://estadisticas.bcrp.gob.pe/estadisticas/series/api/{'-'.join(cods)}/json/{hoy.year - 11}-01-01/{hoy}", timeout=120).json()
-        nombres = [x["name"] for x in j["config"]["series"]]
-        orden = []
-        for n in nombres:
-            cod = None
-            for p in PAISES:
-                if p.get("embi") and re.search(r"EMBIG " + ({"México": "M.{1,2}xico", "Perú": "Per.{1,2}"}.get(p["nombre"]) or re.escape(p["nombre"])), n):
-                    cod = p["embi"]
-            orden.append(cod)
-        for per in j.get("periods", []):
-            mm = re.match(r"(\d{2})\.(\w{3})\.(\d{2})", per["name"])
-            if not mm:
-                continue
-            f = dt.date(2000 + int(mm.group(3)), MESES_BCRP[mm.group(2)[:3].capitalize()], int(mm.group(1))).isoformat()
-            for cod, v in zip(orden, per["values"]):
-                x = num(v)
-                if cod and x is not None:
-                    embi.setdefault(cod, []).append((f, x))
+        embi = bcrd_embi((hoy - dt.timedelta(days=3700)).isoformat())
     except Exception as e:
-        avisos.append(f"Historia EMBI (BCRP): {e}")
+        avisos.append(f"Historia EMBI (BCRD): {e}")
 
     out = {}
     of = macro.get("fx", {})
@@ -1328,7 +1305,20 @@ def main():
     avisos += [f"(macro) {a}" for a in macro.get("avisos", [])]
     yh = yahoo(avisos)
     bonos = cnbc_bonos(avisos)
-    embi = bcrp_embi(avisos)
+    # EMBI por país: el BCRD publica una vez por día; se baja cada 3 horas y se guarda el último año en macro.json
+    try:
+        f_e = dt.datetime.fromisoformat(macro.get("_fechas", {}).get("embi", "2000-01-01T00:00-03:00"))
+    except Exception:
+        f_e = dt.datetime(2000, 1, 1, tzinfo=TZ_AR)
+    if forzar or (ahora() - f_e).total_seconds() > 3 * 3600 or not macro.get("embi"):
+        try:
+            desde = (ahora().date() - dt.timedelta(days=420)).isoformat()
+            macro["embi"] = {k: [list(x) for x in v] for k, v in bcrd_embi(desde).items()}
+            macro.setdefault("_fechas", {})["embi"] = ahora().isoformat(timespec="minutes")
+            guardar(MACRO, macro)
+        except Exception as e:
+            avisos.append(f"EMBI (BCRD): {e} (se usa el último dato guardado)")
+    embi = {k: [tuple(x) for x in v] for k, v in macro.get("embi", {}).items()}
     out = armar(macro, yh, bonos, embi, avisos)
     guardar(OUT, out)
     print(f"Países: {len(out['paises'])} · avisos: {len(avisos)}")
