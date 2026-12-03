@@ -517,18 +517,12 @@ def yahoo(avisos):
 def merval_serie(yh: dict):
     """Misma empalme que el tablero: ^MERV de Yahoo reescalado + cierres del MSCI Merval guardados de Rava."""
     fecha_emp, base = MERVAL_EMPALME
-    viejos = dict(yh.get("^MERV", []))
-    serie = {}
-    if viejos.get(fecha_emp):
-        k = base / viejos[fecha_emp]
-        serie = {d: v * k for d, v in viejos.items() if d <= fecha_emp}
-    if not serie:
-        # Yahoo ya no devuelve la historia del S&P Merval: se usa la copia guardada (cierres hasta el 16/10/2026)
-        viejos = dict(cargar(DIR / "merval_sp.json", {}).get("cierres", {}))
-        viejos.setdefault(fecha_emp, MERVAL_SP_ULTIMO)
-        if viejos.get(fecha_emp):
-            k = base / viejos[fecha_emp]
-            serie = {d: v * k for d, v in viejos.items() if d <= fecha_emp}
+    # Yahoo ya no devuelve la historia del S&P Merval: se usa la copia guardada de Rava (cierres hasta el 16/10/2026)
+    viejos = dict(cargar(DIR / "merval_sp.json", {}).get("cierres", {}))
+    viejos.update(dict(yh.get("^MERV", [])))
+    viejos.setdefault(fecha_emp, MERVAL_SP_ULTIMO)
+    k = base / viejos[fecha_emp]
+    serie = {d: v * k for d, v in viejos.items() if d <= fecha_emp}
     serie.update(cargar(HIST_TABLERO, {}).get("merval_msci", {}))
     return sorted(serie.items())
 
