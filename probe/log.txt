@@ -1,1 +1,2 @@
-Países: 13 · avisos: 0
+Países: 13 · avisos: 1
+  - Peso chileno (mindicador): HTTPSConnectionPool(host='mindicador.cl', port=443): Read timed out. (read timeout=60)
