@@ -1,6 +1,23 @@
-PEN=X [('2026-11-18', 3.413), ('2026-11-19', 3.3078), ('2026-11-20', 3.446), ('2026-11-23', 3.3199), ('2026-11-24', 3.454), ('2026-11-25', 3.3487), ('2026-11-26', 3.3634), ('2026-11-27', 3.3589), ('2026-11-30', 3.3713), ('2026-12-01', 3.474), ('2026-12-02', 3.3778), ('2026-12-03', 3.484)]
-UYU=X [('2026-11-18', 39.3538), ('2026-11-19', 39.3636), ('2026-11-20', 39.3354), ('2026-11-23', 39.3204), ('2026-11-24', 39.2377), ('2026-11-25', 39.2393), ('2026-11-26', 39.2157), ('2026-11-27', 39.2387), ('2026-11-30', 39.5519), ('2026-12-01', 39.4248), ('2026-12-02', 39.3596), ('2026-12-03', 40.784)]
-COP=X [('2026-11-18', 3307.27), ('2026-11-19', 3356.9199), ('2026-11-20', 3428.8301), ('2026-11-23', 3309.5249), ('2026-11-24', 3524.03), ('2026-11-25', 3620.6101), ('2026-11-26', 3557.6499), ('2026-11-27', 3547.95), ('2026-11-30', 3377.3206), ('2026-12-01', 3505.77), ('2026-12-02', 3440.51), ('2026-12-03', 3475.3701)]
-CLP=X [('2026-11-18', 993.82), ('2026-11-19', 1005.8), ('2026-11-20', 1014.91), ('2026-11-23', 990.2245), ('2026-11-24', 1016.33), ('2026-11-25', 1032.55), ('2026-11-26', 1037.0601), ('2026-11-27', 1040.67), ('2026-11-30', 1007.2154), ('2026-12-01', 1034.8), ('2026-12-02', 1027.24), ('2026-12-03', 1023.73)]
-BRL=X [('2026-11-18', 5.7768), ('2026-11-19', 5.8817), ('2026-11-20', 5.9335), ('2026-11-23', 5.948), ('2026-11-24', 5.9283), ('2026-11-25', 5.904), ('2026-11-26', 5.8219), ('2026-11-27', 5.6503), ('2026-11-30', 5.5576), ('2026-12-01', 5.5674), ('2026-12-02', 5.5907), ('2026-12-03', 5.5863)]
-THB=X [('2026-11-18', 33.793), ('2026-11-19', 33.943), ('2026-11-20', 33.942), ('2026-11-23', 34.02), ('2026-11-24', 33.965), ('2026-11-25', 33.903), ('2026-11-26', 34.036), ('2026-11-27', 34.02), ('2026-11-30', 33.923), ('2026-12-01', 33.894), ('2026-12-02', 33.93), ('2026-12-03', 33.82)]
+/home/runner/work/tablero-mercados/tablero-mercados/probe/backfill.py:26: Pandas4Warning: The xlrd engine is deprecated and will be removed in a future version. Use the calamine engine instead, by setting engine='calamine'.
+  hojas = pd.read_excel(io.BytesIO(r.content), sheet_name=None, header=None)
+/home/runner/work/tablero-mercados/tablero-mercados/probe/backfill.py:26: Pandas4Warning: The xlrd engine is deprecated and will be removed in a future version. Use the calamine engine instead, by setting engine='calamine'.
+  hojas = pd.read_excel(io.BytesIO(r.content), sheet_name=None, header=None)
+API total 1000
+ARCHIVO infomondia.xls 200 5015552
+  hojas ['GRAFICOS | GRAPHS', 'DATOS | DATA', 'CUADRO 1 | TABLE 1', 'CUADRO 2 | TABLE 2', 'Observaciones', 'GRAFICOS AUX | GRAPHS AUX']
+ARCHIVO infomondia.xls error sequence item 0: expected str instance, float found
+ARCHIVO seriese.xls 200 11132928
+  hojas ['BASE MONETARIA', 'RESERVAS', 'DEPOSITOS', 'PRESTAMOS', 'TASAS DE MERCADO', 'INSTRUMENTOS DEL BCRA', 'NOTAS']
+ARCHIVO seriese.xls error sequence item 1: expected str instance, float found
+DATULIS https://datulis.com/monetario-y-financiero/riesgo-pais/brasil 200 225618
+   apis: ['https://api.datulis.com/v1', 'https://api.datulis.com/v1/riesgo-pais/region?pais=brasil&from=2007-10-29', 'https://apidocs.ripiotrade.co/', 'https://datulis.com/dev/api']
+   texto: lisis.","sameAs":["https://x.com/datulisar"]},{"@type":"WebSite","@id":"https://datulis.com/#website","name":"Datulis","url":"https://datulis.com","inLanguage":"es-AR","publisher":{"@id":"https://datulis.com/#organization"}}]} <meta property="og:description" content="El Riesgo País de Brasil desde 2007, según J.P. Morgan: el sobrecosto de financiarse en dólares frente a los bonos del Tesor
+DATULIS https://datulis.com/robots.txt 200 183
+   apis: []
+# START nuxt-robots (indexable)
+User-agent: *
+Disallow: /l39m/
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+
+Sitemap: https://datulis.com/sitemap_index.xml
+# END nuxt-robots
