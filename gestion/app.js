@@ -112,6 +112,17 @@
     ["evaluaciones", "movimientos", "excepciones", "cumplimiento", "ideas"].forEach(k => { x[k] = x[k] || []; });
     return x;
   }
+  function planDesdeTesis(k) {
+    const t = G.tesis[k]; if (!t || !t.original || !t.vigente) return false;
+    const A_ = G.activos[k] || (G.activos[k] = {});
+    if (A_.salida) return false;
+    const esc_ = (o, nombre) => { const e = { id: uid(), nombre, estado: "pendiente", pct: null }; MULT.forEach(([m]) => { e[m] = o && o[m] > 0 ? o[m] : null; }); return e; };
+    const escs = [esc_(t.vigente.base, "Objetivo base"), esc_(t.vigente.opt, "Optimista")].filter(e => MULT.some(([m]) => e[m] > 0));
+    if (!escs.length) return false;
+    A_.salida = { escalones: escs, caida: { activa: false, p: null }, historial: [{ fecha: hoy(), texto: "Plan creado con los objetivos vigentes de la tesis (falta definir el % a vender de cada escalón)" }] };
+    return true;
+  }
+  function migrarSalidas() { let c = false; Object.keys(G.tesis || {}).forEach(k => { if (planDesdeTesis(k)) c = true; }); return c; }
   function cambio(rerender = true) {
     dirty = true; G.actualizado = new Date().toISOString();
     ls.set(LK.gborr, JSON.stringify({ G, guardado: false }));
@@ -157,8 +168,8 @@
       } else if (gb) ls.del(LK.gborr);
     } catch (e) {}
     $("lock").hidden = true; $("main").hidden = false; $("nav").hidden = false;
-    const c1 = saldoInicio(), c2 = generarTrimestrales();
-    if (c1 || c2 || dirty) cambio(false);
+    const c1 = saldoInicio(), c2 = generarTrimestrales(), c3 = migrarSalidas();
+    if (c1 || c2 || c3 || dirty) cambio(false);
     if (c1) banner("Se cargaron tus posiciones actuales como <b>Saldo inicio</b> (" + G.movimientos.length + " movimientos). Tocá «Guardar cambios» para dejarlas registradas.", true);
     window.addEventListener("hashchange", () => { banner(""); render(); window.scrollTo(0, 0); });
     render();
@@ -266,14 +277,41 @@
     if (A.valuador && A.valuador.compra > 0 && d.precio > 0 && d.precio <= A.valuador.compra) out.push("valor compra");
     return out;
   }
-  function enVenta(k, d) {
-    const t = tesisDe(k); if (!t || !t.vigente) return null;
-    for (const [esc_, nom] of [["opt", 2], ["base", 1]]) {
-      const ob = t.vigente[esc_] || {}, por = [];
-      MULT.forEach(([m, lab]) => { const v = d[m], o = ob[m]; if (o > 0 && v > 0 && v >= o) por.push(m === "p" ? "precio" : lab); });
-      if (por.length) return { escalon: nom, por };
-    }
-    return null;
+  // ---- Plan de salida: escalones con disparadores (precio o múltiplos, el primero que llegue) y % a vender
+  const ESTADOS_SAL = { pendiente: "Pendiente", alcanzado: "Alcanzado", ejecutado: "Ejecutado", descartado: "Descartado" };
+  const medLab = m => m === "p" ? "precio" : (MULT.find(x => x[0] === m) || [])[1];
+  const salidaDe = k => { const s_ = (G.activos[k] || {}).salida; return s_ && ((s_.escalones || []).length || (s_.caida && s_.caida.activa)) ? s_ : null; };
+  function distEsc(e, d) {
+    // distancia de la medida más cercana a su objetivo (0 o positiva = alcanzado)
+    let best = null;
+    MULT.forEach(([m]) => { const o = e[m], v = d[m]; if (o > 0 && v > 0) { const x = v / o - 1; if (!best || x > best.x) best = { x, m }; } });
+    return best;
+  }
+  function revisarSalidas() {
+    // Marca (y deja fijos) los escalones que se alcanzaron; vuelve true si hubo cambios
+    let camb = false;
+    Object.keys(G.activos).forEach(k => {
+      const sp = salidaDe(k); if (!sp) return;
+      const d = datos(k);
+      (sp.escalones || []).forEach(e => {
+        if ((e.estado || "pendiente") !== "pendiente") return;
+        const por = MULT.filter(([m]) => e[m] > 0 && d[m] > 0 && d[m] >= e[m]).map(([m]) => medLab(m));
+        if (por.length) { e.estado = "alcanzado"; e.alcanzado = { fecha: hoy(), por, precio: d.precio }; camb = true; }
+      });
+    });
+    return camb;
+  }
+  function aVender(k, pct) {
+    const P = C().pos[k]; if (!P || !P.held || !(pct > 0)) return null;
+    const inst = P.rows.filter(r => r.q > 0).map(r => ({ tk: r.a.ticker, tipo: r.tipo, q: Math.round(r.q * pct / 100 * 100) / 100 }));
+    return { usd: P.vU * pct / 100, inst, txt: inst.map(x => `${qf(Math.round(x.q))} ${x.tk}${x.tipo === "CEDEAR" ? " (CEDEAR)" : x.tipo === "Acción EEUU" ? " (acción EE.UU.)" : ""}`).join(" + ") };
+  }
+  function proximaSalida(k, d) {
+    const sp = salidaDe(k); if (!sp) return null;
+    const pend = (sp.escalones || []).map((e, i) => ({ e, i })).filter(x => (x.e.estado || "pendiente") === "pendiente");
+    if (!pend.length) return null;
+    const x = pend[0], ds = distEsc(x.e, d);
+    return { i: x.i, e: x.e, dist: ds ? ds.x : null, med: ds ? medLab(ds.m) : null };
   }
   function avisos(k) {
     const P = C().pos[k], d = datos(k), out = [], t = G.tesis[k], tz = tesisDe(k), gl = G.params.globales;
@@ -287,8 +325,15 @@
     }
     if (tz && tz.color === "roja") out.push({ n: "r", t: "Tesis roja: vender 100%", o: 0 });
     if (tz && tz.color === "amarilla") out.push({ n: "a", t: "Tesis amarilla: no ampliar", o: 3 });
-    const ve = enVenta(k, d);
-    if (ve) out.push({ n: "r", t: `Venta ${ve.escalon === 2 ? "2.º escalón (objetivo optimista)" : "1.er escalón (objetivo base)"}: ${ve.por.join(", ")}`, o: 2 });
+    const sp = salidaDe(k);
+    if (sp) {
+      (sp.escalones || []).forEach((e, i) => {
+        if (e.estado !== "alcanzado") return;
+        const av = P && P.held ? aVender(k, e.pct) : null;
+        out.push({ n: "r", t: `Salida ${i + 1}.º escalón${e.nombre ? " (" + e.nombre + ")" : ""} alcanzada por ${(e.alcanzado && e.alcanzado.por || []).join(", ")}: vender ${e.pct > 0 ? fmt(e.pct, 0) + "%" : "(falta el %)"}${av ? " ≈ " + av.txt + " · US$ " + fmt(av.usd, 0) : ""}`, o: 2 });
+      });
+      if (sp.caida && sp.caida.activa && sp.caida.p > 0 && d.precio > 0 && d.precio <= sp.caida.p) out.push({ n: "r", t: `Precio ${fmt(d.precio, 2)} debajo del piso de salida (${fmt(sp.caida.p, 2)}): revisar la tesis`, o: 2 });
+    } else if (P && P.held) out.push({ n: "a", t: "Sin plan de salida", o: 7 });
     const niv = enNivel(k, d);
     if (niv.length) {
       const tp = P ? topesDe(k, P.cat) : null;
@@ -473,6 +518,9 @@
     h.push({ nombre: "Controles", filas: [["Fecha", "Tipo", "Control", "Hecho el", "Nota"]].concat(tareas().filter(t => t.fecha <= addD(hoy(), 60) || t.hecho).map(t => [t.fecha, t.tipo, t.titulo, t.hecho || "", t.nota || ""])) });
     h.push({ nombre: "Cumplimiento", filas: [["Fecha", "Reglas cumplidas", "Exceso en posiciones", "Nota"]].concat(G.cumplimiento.map(x => [x.fecha, xn(x.reglas, "0.0%"), xn(x.exceso, "0.00%"), x.nota || ""])) });
     h.push({ nombre: "Excepciones", filas: [["Límite", "Activo", "Justificación", "Plan", "Revisar el", "Estado"]].concat(G.excepciones.map(x => [x.limite, x.key || "", x.justificacion, x.plan, x.revisar, x.cerrada ? "Cerrada" : "Abierta"])) });
+    h.push({ nombre: "Salidas", filas: [["Activo", "Peso", "Precio US$", "Escalón", "Nombre", ...MULT.map(([, lab]) => lab + " ≥"), "Vender %", "Estado", "Fecha estado", "Distancia", "Medida más cercana", "≈ US$ a vender", "Piso", "Piso activo"]].concat(
+      filasSalidas().filter(x => x.sp).flatMap(x => (x.sp.escalones || []).map((e, i) => { const ds = (e.estado || "pendiente") === "pendiente" ? distEsc(e, x.d) : null, av = x.P && x.P.held ? aVender(x.k, e.pct) : null; return [x.k, x.P && x.P.held ? xn(x.P.w, "0.00%") : null, xn(x.d.precio), i + 1, e.nombre || "", ...MULT.map(([m]) => xn(e[m])), xn(e.pct), ESTADOS_SAL[e.estado || "pendiente"], (e.alcanzado || e.ejecutado || e.descartado || {}).fecha || "", ds ? xn(ds.x, "0.0%") : null, ds ? medLab(ds.m) : "", av ? xn(av.usd) : null, xn(x.sp.caida && x.sp.caida.p), x.sp.caida && x.sp.caida.activa ? "Sí" : "No"]; })))
+      .concat(filasSalidas().filter(x => !x.sp).map(x => [x.k, xn(x.P.w, "0.00%"), xn(x.d.precio), "", "Sin plan de salida"])) });
     h.push({ nombre: "Ideas", filas: [["Lista", "Fecha", "Ticker", "Tipo", "Idea", "Qué analizo / análisis", "Qué seguir", "Causa", "Por qué no entro", "Precio de entrada", "Aviso", "Estado", "Notas"]].concat((G.ideas || []).slice().sort((a, b) => b.fecha.localeCompare(a.fecha)).map(x => [LISTAS[x.lista].nombre, x.fecha, x.ticker || "", x.tipo || "", x.titulo || "", x.detalle || "", x.seguir || "", x.causa || "", x.condicion || "", xn(x.precio_entrada), x.aviso || "", x.estado, (x.notas || []).map(n => n.fecha + ": " + n.texto).join(" | ")])) });
     return h;
   }
@@ -480,9 +528,10 @@
   // ------------------------------------------------------------------ vistas
   function render() {
     _C = null;
+    if (G && revisarSalidas()) cambio(false);
     const h = (location.hash || "#inicio").slice(1), [v, arg] = h.split("/");
     document.querySelectorAll("#nav a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + v || (v === "ficha" && a.getAttribute("href") === "#inicio") || (v === "tesis" && a.getAttribute("href") === "#inicio") ? "page" : "false"));
-    const fn = { inicio: vInicio, ideas: vIdeas, ficha: vFicha, evaluar: vEvaluar, tesis: vTesis, movimientos: vMovs, asignacion: vAsig, controles: vControles, parametros: vParams, ajustes: vAjustes }[v] || vInicio;
+    const fn = { inicio: vInicio, ideas: vIdeas, salidas: vSalidas, ficha: vFicha, evaluar: vEvaluar, tesis: vTesis, movimientos: vMovs, asignacion: vAsig, controles: vControles, parametros: vParams, ajustes: vAjustes }[v] || vInicio;
     try { fn(arg ? decodeURIComponent(arg) : null); } catch (e) { $("main").innerHTML = `<div class="banner">Error al mostrar esta pantalla: ${esc(e.message)}</div>`; console.error(e); }
   }
   const on = (sel, ev, f) => document.querySelectorAll(sel).forEach(el => el.addEventListener(ev, f));
@@ -490,6 +539,13 @@
   const barra = (w, tp) => { if (!tp) return ""; const mxv = Math.max(tp[1] * 1.25, w); const cl = w > tp[1] ? "r" : w > tp[0] ? "a" : ""; return `<div class="pbar" title="Tope de compra ${fmt(tp[0], 1)}% · recorte ${fmt(tp[1], 1)}%"><div class="fi ${cl}" style="width:${Math.min(100, w / mxv * 100)}%"></div><div class="mk" style="left:${tp[0] / mxv * 100}%"></div><div class="mk" style="left:${tp[1] / mxv * 100}%"></div></div>`; };
   const tesisCel = k => { const t = tesisDe(k); return t ? `<span class="dot ${t.color}"></span>${COLORES[t.color]}` : (G.tesis[k] && G.tesis[k].borrador ? '<span class="muted">borrador</span>' : '<span class="muted">sin tesis</span>'); };
   const dist = (v, ref) => v > 0 && ref > 0 ? v / ref - 1 : null;
+  const dsal = x => !ok(x) ? '<span class="muted">—</span>' : `<span class="${x >= 0 ? "down" : x >= -0.10 ? "warn" : ""}">${pcs(x, 1)}</span>`;
+  const salCel = (k, d) => {
+    const sp = salidaDe(k); if (!sp) return '<span class="muted">sin plan</span>';
+    if ((sp.escalones || []).some(e => e.estado === "alcanzado")) return '<span class="tag r">alcanzada</span>';
+    const pr = proximaSalida(k, d); if (!pr) return '<span class="muted">—</span>';
+    return pr.dist == null ? `<span class="muted">${pr.i + 1}.º · sin dato</span>` : `${dsal(pr.dist)}<small class="muted" style="display:block">${pr.i + 1}.º · ${esc(pr.med)}</small>`;
+  };
 
   // ---- Inicio
   function vInicio() {
@@ -498,8 +554,8 @@
     const tar = tareas(), venc = tar.filter(t => !t.hecho && t.fecha < hoy()), prox = tar.filter(t => !t.hecho && t.fecha >= hoy() && t.fecha <= addD(hoy(), 7));
     const att = [];
     const chicas = [];
-    held.forEach(P => avisos(P.key).filter(a => a.n === "r" || a.n === "v" || (a.n === "a" && !/Sin tesis|borrador/.test(a.t))).forEach(a => { if (/^Posición chica/.test(a.t)) chicas.push(P.key); else att.push({ n: a.n, k: P.key, t: a.t }); }));
-    const sinT = held.filter(P => !tesisDe(P.key)).length;
+    held.forEach(P => avisos(P.key).filter(a => a.n === "r" || a.n === "v" || (a.n === "a" && !/Sin tesis|borrador|Sin plan de salida/.test(a.t))).forEach(a => { if (/^Posición chica/.test(a.t)) chicas.push(P.key); else att.push({ n: a.n, k: P.key, t: a.t }); }));
+    const sinT = held.filter(P => !tesisDe(P.key)).length, sinS = held.filter(P => !salidaDe(P.key)).map(P => P.key);
     Object.keys(G.activos).filter(k => !(c.pos[k] && c.pos[k].held)).forEach(k => { const n = enNivel(k, datos(k)); if (n.length >= 2 || n.includes("valor compra")) att.push({ n: "v", k, t: "Seguimiento en nivel de compra: " + n.join(", ") }); });
     const ideasAv = (G.ideas || []).filter(x => x.estado === "Abierta").map(x => {
       const r = [];
@@ -517,12 +573,12 @@
       ${kpi("Tesis cargadas", (held.length - sinT) + " / " + held.length, sinT ? "faltan " + sinT : "completas")}
       ${kpi("Controles", venc.length ? `<span class="down">${venc.length} vencidos</span>` : "al día", prox.length + " en los próximos 7 días")}
     </div>`;
-    const nR = att.filter(a => a.n === "r").length, nA = att.filter(a => a.n === "a").length + (chicas.length ? 1 : 0) + (sinT ? 1 : 0), nV = att.filter(a => a.n === "v").length;
+    const nR = att.filter(a => a.n === "r").length, nA = att.filter(a => a.n === "a").length + (chicas.length ? 1 : 0) + (sinT ? 1 : 0) + (sinS.length ? 1 : 0), nV = att.filter(a => a.n === "v").length;
     const abiertoAt = ls.get("gestion.atencion") === "1";
     html += `<details class="box" id="atencion" ${abiertoAt ? "open" : ""}><summary><span style="font-family:var(--f-display);font-size:19px;font-weight:700">Requiere atención</span> <span class="note">— ${[venc.length ? `<span class="down">${venc.length} ${venc.length === 1 ? "control vencido" : "controles vencidos"}</span>` : "", nR ? `<span class="down">${nR} ${nR === 1 ? "roja" : "rojas"}</span>` : "", nA ? `<span class="warn">${nA} ${nA === 1 ? "amarilla" : "amarillas"}</span>` : "", nV ? `<span class="up">${nV} en nivel de compra</span>` : "", ideasAv.length ? `<span class="warn">${ideasAv.length} de ideas</span>` : ""].filter(Boolean).join(" · ") || "nada pendiente"}</span></summary>
       <p class="note" style="margin:8px 0">Señales, no órdenes: la decisión es tuya y se registra con su motivo.</p>`;
-    if (venc.length || att.length || chicas.length || sinT || ideasAv.length) {
-      html += `<ul class="al">${ideasAv.map(a => `<li class="${a.n}"><a href="#ideas/${a.x.lista}"><b>${esc(a.x.ticker || LISTAS[a.x.lista].corto)}</b> — ${esc(LISTAS[a.x.lista].corto)}: ${esc((a.x.titulo || "").slice(0, 80))} · ${esc(a.t)}</a></li>`).join("")}${venc.slice(0, 6).map(t => `<li class="a"><a href="#controles">Control vencido (${dmy(t.fecha)}): ${esc(t.titulo)}</a></li>`).join("")}${chicas.length ? `<li class="a">Posiciones chicas (menos de ${G.params.globales.chica}%): subirlas o venderlas — ${chicas.map(k => `<a href="#ficha/${encodeURIComponent(k)}"><b>${esc(k)}</b></a>`).join(", ")}</li>` : ""}${sinT ? `<li class="a">Tesis de Saldo inicio pendientes: ${sinT} posiciones (plazo: próxima revisión trimestral)</li>` : ""}${att.slice(0, 30).map(a => `<li class="${a.n === "i" ? "" : a.n}"><a href="#ficha/${encodeURIComponent(a.k)}"><b>${esc(a.k)}</b> — ${esc(a.t)}</a></li>`).join("")}</ul>`;
+    if (venc.length || att.length || chicas.length || sinT || sinS.length || ideasAv.length) {
+      html += `<ul class="al">${ideasAv.map(a => `<li class="${a.n}"><a href="#ideas/${a.x.lista}"><b>${esc(a.x.ticker || LISTAS[a.x.lista].corto)}</b> — ${esc(LISTAS[a.x.lista].corto)}: ${esc((a.x.titulo || "").slice(0, 80))} · ${esc(a.t)}</a></li>`).join("")}${venc.slice(0, 6).map(t => `<li class="a"><a href="#controles">Control vencido (${dmy(t.fecha)}): ${esc(t.titulo)}</a></li>`).join("")}${chicas.length ? `<li class="a">Posiciones chicas (menos de ${G.params.globales.chica}%): subirlas o venderlas — ${chicas.map(k => `<a href="#ficha/${encodeURIComponent(k)}"><b>${esc(k)}</b></a>`).join(", ")}</li>` : ""}${sinT ? `<li class="a">Tesis de Saldo inicio pendientes: ${sinT} posiciones (plazo: próxima revisión trimestral)</li>` : ""}${sinS.length ? `<li class="a"><a href="#salidas">Posiciones sin plan de salida (${sinS.length}): ${sinS.slice(0, 12).map(esc).join(", ")}${sinS.length > 12 ? "…" : ""}</a></li>` : ""}${att.slice(0, 30).map(a => `<li class="${a.n === "i" ? "" : a.n}"><a href="#ficha/${encodeURIComponent(a.k)}"><b>${esc(a.k)}</b> — ${esc(a.t)}</a></li>`).join("")}</ul>`;
       if (att.length > 30) html += `<p class="note">y ${att.length - 30} más en las tablas.</p>`;
     } else html += `<p class="muted">Nada pendiente. Si todo está en orden, no se opera.</p>`;
     html += `</details>`;
@@ -531,12 +587,12 @@
       <button type="button" data-v="seg" aria-pressed="${vista === "seg"}">Seguimiento (${Object.keys(G.activos).filter(k => !(c.pos[k] && c.pos[k].held)).length})</button></div>
       <div class="row noprint"><input class="in" id="buscar" placeholder="Buscar ticker" aria-label="Buscar ticker" style="width:140px"><button class="btn" id="xInicio">Excel</button><button class="btn" id="pInicio">PDF</button></div></div><div class="scroll sticky">`;
     if (vista === "cartera") {
-      html += `<table class="t" id="tbl"><thead><tr><th>Activo</th><th class="l">Categoría</th><th>Peso</th><th>Precio US$</th><th>Día</th><th>P/E NTM</th><th>vs nivel precio</th><th>vs valor compra</th><th>vs obj. base</th><th>Tesis</th><th class="l">Situación</th></tr></thead><tbody>`;
+      html += `<table class="t" id="tbl"><thead><tr><th>Activo</th><th class="l">Categoría</th><th>Peso</th><th>Precio US$</th><th>Día</th><th>P/E NTM</th><th>vs nivel precio</th><th>vs valor compra</th><th>Próxima salida</th><th>Tesis</th><th class="l">Situación</th></tr></thead><tbody>`;
       html += held.map(P => {
         const d = datos(P.key), nv = (G.activos[P.key] || {}).niveles || {}, va = (G.activos[P.key] || {}).valuador || {}, t = tesisDe(P.key), tp = topesDe(P.key, P.cat);
         return `<tr class="clic" data-k="${esc(P.key)}"><td class="tk">${esc(P.key)}<small>${esc(P.nombre)}${P.local ? " · " + esc(P.local) + " en BYMA" : ""}</small></td><td class="txt">${esc(P.cat)}</td>
         <td>${fmt(P.w * 100, 2)}%${barra(P.w * 100, tp)}</td><td>${d.moneda === "USD" ? fmt(d.precio, 2) : '<span class="muted">' + fmt(d.precio, 1) + " " + esc(d.moneda) + "</span>"}</td><td>${pcc(d.var_dia)}</td><td>${mx(d.n)}</td>
-        <td>${pcc(dist(d.precio, nv.p))}</td><td>${pcc(dist(d.precio, va.compra))}</td><td>${t && t.vigente ? pcc(dist(d.precio, t.vigente.base.p)) : '<span class="muted">—</span>'}</td><td class="txt">${tesisCel(P.key)}</td><td class="tags">${tagsHTML(avisos(P.key))}</td></tr>`;
+        <td>${pcc(dist(d.precio, nv.p))}</td><td>${pcc(dist(d.precio, va.compra))}</td><td>${salCel(P.key, d)}</td><td class="txt">${tesisCel(P.key)}</td><td class="tags">${tagsHTML(avisos(P.key))}</td></tr>`;
       }).join("");
       html += `</tbody></table>`;
     } else {
@@ -626,8 +682,51 @@
     $("iP").onclick = () => { document.querySelectorAll("#main details").forEach(d => { d.open = true; }); pdf("Ideas " + L.nombre); };
   }
 
+  // ---- Salidas (resumen de todos los planes)
+  function filasSalidas() {
+    const c = C();
+    const keys = Array.from(new Set(Object.values(c.pos).filter(P => P.held).map(P => P.key).concat(Object.keys(G.activos).filter(k => salidaDe(k)))));
+    return keys.map(k => {
+      const P = c.pos[k], d = datos(k), sp = salidaDe(k), pr = sp ? proximaSalida(k, d) : null;
+      const alc = sp ? (sp.escalones || []).map((e, i) => ({ e, i })).filter(x => x.e.estado === "alcanzado") : [];
+      const foco = alc.length ? alc[0] : pr ? { e: pr.e, i: pr.i } : null;
+      const av = foco && P && P.held ? aVender(k, foco.e.pct) : null;
+      const ult = sp && (sp.historial || []).length ? sp.historial[sp.historial.length - 1] : null;
+      return { k, P, d, sp, pr, alc, foco, av, ult, orden: !sp ? -9 : alc.length ? 9 : pr && pr.dist != null ? pr.dist : -5 };
+    }).sort((a, b) => b.orden - a.orden || ((b.P && b.P.vU) || 0) - ((a.P && a.P.vU) || 0));
+  }
+  function vSalidas() {
+    const fs = filasSalidas(), con = fs.filter(x => x.sp), sin = fs.filter(x => !x.sp);
+    const chips = sp => (sp.escalones || []).map((e, i) => `<span class="tag ${e.estado === "alcanzado" ? "r" : e.estado === "ejecutado" ? "v" : e.estado === "descartado" ? "" : "i"}" title="${esc(e.nombre || "")}">${i + 1}.º ${fmt(e.pct || 0, 0)}% · ${esc(ESTADOS_SAL[e.estado || "pendiente"].toLowerCase())}</span>`).join(" ");
+    const obj = e => MULT.filter(([m]) => e[m] > 0).map(([m, lab]) => `${m === "p" ? "US$ " + fmt(e[m], 2) : lab + " " + fmt(e[m], 1)}`).join(" · ") || "—";
+    let html = `<section class="card"><div class="row between"><div><h2>Salidas</h2><p class="note">Plan de salida de cada posición: el próximo escalón, cuánto falta para alcanzarlo y cuánto habría que vender. Arriba, los alcanzados; después, los más cercanos.</p></div>
+      <div class="row noprint"><button class="btn" id="sX">Excel</button><button class="btn" id="sP">PDF</button></div></div>
+      <div class="kpis">${kpi("Con plan", con.length, sin.length ? sin.length + " posiciones sin plan" : "todas con plan")}${kpi("Escalones alcanzados", con.reduce((n, x) => n + x.alc.length, 0), "esperan la venta o el descarte")}${kpi("A menos de 10%", con.filter(x => !x.alc.length && x.pr && x.pr.dist != null && x.pr.dist >= -0.10).length, "del próximo escalón")}</div>
+      <div class="scroll sticky"><table class="t" id="tblSal"><thead><tr><th>Activo</th><th>Peso</th><th>Precio US$</th><th class="l">Escalón</th><th class="l">Objetivo (lo primero que llegue)</th><th>Distancia</th><th>Vender</th><th>≈ US$</th><th class="l">Escalones</th><th>Piso</th><th class="l">Último cambio</th></tr></thead><tbody>
+      ${con.map(x => { const f = x.foco, e = f ? f.e : null; return `<tr class="clic" data-k="${esc(x.k)}"><td class="tk">${esc(x.k)}<small>${esc((x.P && x.P.nombre) || (G.activos[x.k] || {}).nombre || "")}</small></td><td>${x.P && x.P.held ? fmt(x.P.w * 100, 2) + "%" : '<span class="muted">seguimiento</span>'}</td><td>${fmt(x.d.precio, 2)}</td>
+        <td class="txt" style="white-space:nowrap">${e ? `${f.i + 1}.º${e.nombre ? " · " + esc(e.nombre) : ""}` : '<span class="muted">sin escalones pendientes</span>'}</td><td class="txt">${e ? esc(obj(e)) : ""}</td>
+        <td>${x.alc.length ? '<span class="tag r">alcanzado</span>' : x.pr && x.pr.dist != null ? dsal(x.pr.dist) + `<small class="muted" style="display:block">${esc(x.pr.med)}</small>` : '<span class="muted">—</span>'}</td>
+        <td>${e && e.pct ? fmt(e.pct, 0) + "%" : '<span class="muted">falta %</span>'}</td><td>${x.av ? usd(x.av.usd, 0) : '<span class="muted">—</span>'}</td>
+        <td class="tags" style="white-space:normal;min-width:230px;line-height:1.9">${chips(x.sp)}</td><td>${x.sp.caida && x.sp.caida.activa && x.sp.caida.p ? fmt(x.sp.caida.p, 2) + (x.d.precio > 0 && x.d.precio <= x.sp.caida.p ? ' <span class="tag r">perforado</span>' : "") : '<span class="muted">—</span>'}</td>
+        <td class="txt">${x.ult ? `<span class="muted">${dmy(x.ult.fecha)}</span> ${esc(x.ult.texto.slice(0, 70))}${x.ult.texto.length > 70 ? "…" : ""}` : ""}</td></tr>`; }).join("") || `<tr><td colspan="11" class="txt muted">Todavía no hay planes de salida.</td></tr>`}
+      </tbody></table></div></section>`;
+    if (sin.length) html += `<section class="card"><h3>Posiciones sin plan de salida (${sin.length})</h3><p class="note">Abrí la ficha y cargá los escalones en «Plan de salida» (podés arrancar con la plantilla 33 / 33 / 100 %).</p>
+      <div class="tags">${sin.map(x => `<a class="tag a" href="#ficha/${encodeURIComponent(x.k)}">${esc(x.k)} · ${fmt(x.P.w * 100, 1)}%</a>`).join(" ")}</div></section>`;
+    $("main").innerHTML = html;
+    on("#tblSal tr.clic", "click", e => { location.hash = "#ficha/" + encodeURIComponent(e.currentTarget.dataset.k); });
+    $("sX").onclick = () => xls("Salidas", [hojasTodo().find(h => h.nombre === "Salidas")]);
+    $("sP").onclick = () => pdf("Salidas");
+  }
+
   // ---- Ficha
+  let SAL_TMP = null;   // plan de salida en edición (sin aplicar)
+  const planEd = k => {
+    if (SAL_TMP && SAL_TMP.k === k) return SAL_TMP.plan;
+    const sp = (G.activos[k] || {}).salida;
+    return JSON.parse(JSON.stringify(sp || { escalones: [], caida: { activa: false, p: null }, historial: [] }));
+  };
   function vFicha(k) {
+    if (SAL_TMP && SAL_TMP.k !== k) SAL_TMP = null;
     if (!k) { location.hash = "#inicio"; return; }
     const c = C(), P = c.pos[k], A_ = G.activos[k] || (G.activos[k] = { nombre: P ? P.nombre : "" });
     const d = datos(k), t = G.tesis[k] || {}, tz = tesisDe(k), nv = A_.niveles || {}, va = A_.valuador || {};
@@ -660,6 +759,35 @@
       <tr><td class="txt">Valor intrínseco (Valuador)</td><td>${fmt(d.precio, 2)}</td><td><input class="in n" id="fVI" value="${vin(va.vi)}" aria-label="Valor intrínseco"></td><td>${pcc(dist(d.precio, va.vi))}</td></tr>
       <tr><td class="txt">Valor compra (Valuador)</td><td>${fmt(d.precio, 2)}</td><td><input class="in n" id="fVC" value="${vin(va.compra)}" aria-label="Valor compra"></td><td>${pcc(dist(d.precio, va.compra))}</td></tr>
       </tbody></table></div><p class="note">Niveles: ${nv.fecha ? "fijados al " + dmy(nv.fecha) + (nv.origen ? " (" + esc(nv.origen) + ")" : "") : "sin fijar"}. Valuador: ${va.fecha ? dmy(va.fecha) : "sin fecha"}. Se puede usar coma decimal.</p></section>`;
+    // plan de salida
+    {
+      const plan = planEd(k), refP = tz && tz.original.entrada && tz.original.entrada.p > 0 ? tz.original.entrada.p : nv.p;
+      const filaEsc = (e, i) => {
+        const est = e.estado || "pendiente", ds = distEsc(e, d), av = P && P.held ? aVender(k, e.pct) : null;
+        const fEst = est === "alcanzado" && e.alcanzado ? dmy(e.alcanzado.fecha) + " · " + (e.alcanzado.por || []).join(", ") : est === "ejecutado" && e.ejecutado ? dmy(e.ejecutado.fecha) : est === "descartado" && e.descartado ? dmy(e.descartado.fecha) + " · " + (e.descartado.motivo || "") : "";
+        let barraS = "";
+        if (refP > 0 && e.p > 0 && d.precio > 0 && e.p > refP) { const av_ = Math.max(0, Math.min(1, (d.precio - refP) / (e.p - refP))); barraS = `<div class="pbar" title="Avance del precio desde ${fmt(refP, 2)} hasta ${fmt(e.p, 2)}"><div class="fi${av_ >= 1 ? " r" : ""}" style="width:${av_ * 100}%"></div></div>`; }
+        return `<tr><td><input class="in" data-sn="${i}" value="${esc(e.nombre || "")}" placeholder="${i + 1}.º escalón" style="min-width:120px"></td>
+          ${MULT.map(([m]) => `<td><input class="in n" data-sv="${i}" data-m="${m}" value="${vin(e[m])}" style="width:72px"></td>`).join("")}
+          <td><input class="in n" data-sp="${i}" value="${vin(e.pct)}" style="width:58px"></td>
+          <td>${av ? usd(av.usd, 0) + `<small class="muted" style="display:block;white-space:normal;max-width:190px">${esc(av.txt)}</small>` : '<span class="muted">—</span>'}</td>
+          <td>${est === "pendiente" ? (ds ? dsal(ds.x) + `<small class="muted" style="display:block">${esc(medLab(ds.m))}</small>` : '<span class="muted">—</span>') + barraS : '<span class="muted">—</span>'}</td>
+          <td class="txt"><select class="in" data-se="${i}">${Object.entries(ESTADOS_SAL).map(([v, l]) => `<option value="${v}" ${v === est ? "selected" : ""}>${l}</option>`).join("")}</select>${fEst ? `<small class="muted" style="display:block">${esc(fEst)}</small>` : ""}</td>
+          <td class="noprint"><button class="btn sm" data-sdel="${i}" title="Quitar escalón">✕</button></td></tr>`;
+      };
+      const hist = (plan.historial || []).slice().reverse();
+      html += `<section class="card" id="secSalida"><div class="row between"><h3>Plan de salida</h3><div class="row noprint"><button class="btn sm" id="sAdd">Agregar escalón</button><button class="btn sm" id="sPlant">Plantilla 33 / 33 / 100 %</button><button class="btn sm primary" id="sGuardar">Aplicar cambios</button></div></div>
+        <p class="note">Cada escalón se dispara con <b>la primera medida que llegue</b> a su objetivo (dejá vacías las que no uses). El % se aplica sobre la posición que tengas en ese momento. Una vez alcanzado, el aviso queda fijo hasta que registres la venta o lo descartes, aunque el precio vuelva a bajar.</p>
+        <div class="scroll"><table class="t"><thead><tr><th class="l">Escalón</th>${MULT.map(([, lab]) => `<th>${lab} ≥</th>`).join("")}<th>Vender %</th><th>≈ A vender</th><th>Distancia</th><th class="l">Estado</th><th class="noprint"></th></tr></thead><tbody>
+          <tr><td class="txt muted">Hoy</td>${MULT.map(([m]) => `<td class="muted">${m === "p" ? fmt(d.p, 2) : mx(d[m])}</td>`).join("")}<td></td><td class="muted">${P && P.held ? usd(P.vU, 0) : ""}</td><td></td><td></td><td class="noprint"></td></tr>
+          ${(plan.escalones || []).map(filaEsc).join("") || `<tr><td colspan="${MULT.length + 6}" class="txt muted">Todavía sin escalones. Tocá «Agregar escalón» o «Plantilla».</td></tr>`}
+        </tbody></table></div>
+        <div class="form"><label class="f">Salida por caída (piso)<select class="in" id="sCA"><option value="0">Desactivada</option><option value="1" ${plan.caida && plan.caida.activa ? "selected" : ""}>Activada</option></select></label>
+          <label class="f">Precio piso (US$)<input class="in n" id="sCP" value="${vin(plan.caida && plan.caida.p)}"></label>
+          <p class="note full">El piso no vende solo: si el precio lo perfora, avisa para revisar la tesis (el reglamento no usa el análisis técnico como disparador).${refP > 0 ? ` La barra de avance va desde ${tz && tz.original.entrada && tz.original.entrada.p > 0 ? "el precio de entrada de la tesis" : "el nivel de compra"} (${fmt(refP, 2)}) hasta el precio objetivo.` : ""}</p></div>
+        ${hist.length ? `<details class="box"><summary>Historial de cambios (${hist.length})</summary><ul style="margin:8px 0 0;padding-left:18px">${hist.map(x => `<li><b>${dmy(x.fecha)}</b> — ${esc(x.texto)}</li>`).join("")}</ul></details>` : ""}
+        ${SAL_TMP && SAL_TMP.k === k ? '<p class="note warn">Hay cambios en el plan sin aplicar.</p>' : ""}</section>`;
+    }
     // tesis
     if (tz) {
       const o = tz.original;
@@ -678,8 +806,7 @@
           <label class="f">Color de la tesis<select class="in" id="rC">${Object.entries(COLORES).map(([v, l]) => `<option value="${v}" ${v === tz.color ? "selected" : ""}>${l}</option>`).join("")}</select></label>
           <label class="f">¿Segundo tramo pendiente?<select class="in" id="rT"><option value="0">No</option><option value="1" ${tz.primer_tramo ? "selected" : ""}>Sí</option></select></label>
           <label class="f full">Qué pasó, cómo vienen las condiciones de la tesis, guidance<textarea class="in" id="rX"></textarea></label>
-          ${MULT.map(([m, lab]) => `<label class="f">Base vigente · ${lab}<input class="in n" data-rb="${m}" value="${vin(tz.vigente.base[m])}"></label>`).join("")}
-          ${MULT.map(([m, lab]) => `<label class="f">Opt. vigente · ${lab}<input class="in n" data-ro="${m}" value="${vin(tz.vigente.opt[m])}"></label>`).join("")}
+          <p class="note full">Los objetivos de venta se cambian en el <a href="#ficha/${encodeURIComponent(k)}" onclick="setTimeout(()=>document.getElementById('secSalida').scrollIntoView(),50)">Plan de salida</a>; la revisión guarda los que estén vigentes.</p>
           <div class="full row"><button class="btn primary" id="rG">Agregar revisión</button><span class="note">Si había un control trimestral pendiente de este activo, queda marcado como hecho con esta fecha.</span></div></div></details></section>`;
     } else if (t.borrador) html += `<section class="card"><h3>Tesis en borrador</h3><p>Hay una tesis empezada sin confirmar. <a href="#tesis/${encodeURIComponent(k)}">Seguirla</a>.</p></section>`;
     const idsK = (G.ideas || []).filter(x => x.ticker === k);
@@ -700,11 +827,63 @@
       if (vi !== (va.vi == null ? null : va.vi) || vc !== (va.compra == null ? null : va.compra)) { A_.valuador = { vi, compra: vc, fecha: hoy() }; camb = true; }
       if (camb) cambio(); else banner("No hubo cambios en niveles ni en el Valuador.", true);
     };
+    // plan de salida: edición
+    const leerPlan = () => {
+      const plan = planEd(k);
+      document.querySelectorAll("[data-sn]").forEach(i => { const e = plan.escalones[+i.dataset.sn]; if (e) e.nombre = i.value.trim(); });
+      document.querySelectorAll("[data-sv]").forEach(i => { const e = plan.escalones[+i.dataset.sv]; if (e) e[i.dataset.m] = num(i.value); });
+      document.querySelectorAll("[data-sp]").forEach(i => { const e = plan.escalones[+i.dataset.sp]; if (e) e.pct = num(i.value); });
+      document.querySelectorAll("[data-se]").forEach(i => { const e = plan.escalones[+i.dataset.se]; if (e) e._estado = i.value; });
+      plan.caida = { activa: $("sCA").value === "1", p: num($("sCP").value) };
+      SAL_TMP = { k, plan };
+      return plan;
+    };
+    const verPlan = () => { render(); const el = $("secSalida"); if (el) el.scrollIntoView({ block: "start" }); };
+    $("sAdd").onclick = () => { const pl = leerPlan(); pl.escalones.push({ id: uid(), nombre: "", estado: "pendiente" }); verPlan(); };
+    $("sPlant").onclick = () => {
+      const pl = leerPlan(), noms = ["Objetivo base", "Optimista", "Salida total"], pcts = [33, 33, 100];
+      for (let i = 0; i < 3; i++) { if (!pl.escalones[i]) pl.escalones.push({ id: uid(), nombre: noms[i], estado: "pendiente" }); if (!pl.escalones[i].nombre) pl.escalones[i].nombre = noms[i]; pl.escalones[i].pct = pcts[i]; }
+      verPlan();
+    };
+    on("[data-sdel]", "click", e => { const pl = leerPlan(); pl.escalones.splice(+e.currentTarget.dataset.sdel, 1); verPlan(); });
+    $("sGuardar").onclick = () => {
+      const pl = leerPlan(), viejo = (A_.salida || { escalones: [], caida: {} }), cambios = [];
+      const fv = v => v == null ? "—" : fmt(v, 2);
+      for (const e of pl.escalones) if (e.pct != null && (e.pct <= 0 || e.pct > 100)) { banner("El % a vender tiene que estar entre 1 y 100."); return; }
+      pl.escalones.forEach((e, i) => {
+        const o = (viejo.escalones || []).find(x => x.id === e.id), nom = `${i + 1}.º escalón${e.nombre ? " (" + e.nombre + ")" : ""}`;
+        const dif = [];
+        if (!o) dif.push("nuevo: " + MULT.filter(([m]) => e[m] > 0).map(([m, lab]) => `${lab} ${fv(e[m])}`).concat(e.pct ? [`vender ${fv(e.pct)}%`] : []).join(", "));
+        else {
+          if ((o.nombre || "") !== (e.nombre || "")) dif.push(`nombre «${o.nombre || ""}» → «${e.nombre || ""}»`);
+          MULT.forEach(([m, lab]) => { if ((o[m] || null) !== (e[m] || null)) dif.push(`${lab} ${fv(o[m])} → ${fv(e[m])}`); });
+          if ((o.pct || null) !== (e.pct || null)) dif.push(`% ${fv(o.pct)} → ${fv(e.pct)}`);
+        }
+        const valoresCamb = o && MULT.some(([m]) => (o[m] || null) !== (e[m] || null));
+        const est0 = e.estado || "pendiente", est1 = e._estado || est0;
+        delete e._estado;
+        if (est1 !== est0) {
+          if (est1 === "descartado") { const mot = prompt(`Motivo para descartar el ${nom}:`, ""); if (mot === null) { e.estado = est0; } else { e.estado = "descartado"; e.descartado = { fecha: hoy(), motivo: mot.trim() }; dif.push("descartado: " + mot.trim()); } }
+          else if (est1 === "ejecutado") { e.estado = "ejecutado"; e.ejecutado = { fecha: hoy(), nota: "marcado a mano" }; dif.push("marcado como ejecutado"); }
+          else if (est1 === "pendiente") { e.estado = "pendiente"; delete e.alcanzado; delete e.ejecutado; delete e.descartado; dif.push("vuelto a pendiente"); }
+          else { e.estado = est1; if (est1 === "alcanzado" && !e.alcanzado) e.alcanzado = { fecha: hoy(), por: ["a mano"], precio: d.precio }; dif.push(ESTADOS_SAL[est1].toLowerCase()); }
+        } else if (valoresCamb && est0 === "alcanzado") { e.estado = "pendiente"; delete e.alcanzado; dif.push("objetivos cambiados: vuelve a pendiente"); }
+        if (!e.id) e.id = uid();
+        if (dif.length) cambios.push(`${nom}: ${dif.join("; ")}`);
+      });
+      (viejo.escalones || []).forEach(o => { if (!pl.escalones.some(e => e.id === o.id)) cambios.push(`Se quitó el escalón «${o.nombre || "sin nombre"}»`); });
+      const c0 = viejo.caida || {}, c1 = pl.caida || {};
+      if (!!c0.activa !== !!c1.activa || (c0.p || null) !== (c1.p || null)) cambios.push(`Piso: ${c1.activa ? "activado en " + fv(c1.p) : "desactivado"}`);
+      if (!cambios.length) { SAL_TMP = null; banner("No hubo cambios en el plan de salida.", true); render(); return; }
+      pl.historial = (viejo.historial || []).concat(cambios.map(t => ({ fecha: hoy(), texto: t })));
+      A_.salida = pl; SAL_TMP = null;
+      // Los objetivos vigentes de la tesis siguen al plan (1.º escalón = base, 2.º = optimista)
+      if (tz) { const ex = i => { const e = pl.escalones[i] || {}; const o = {}; MULT.forEach(([m]) => { o[m] = e[m] || null; }); return o; }; tz.vigente = { base: ex(0), opt: ex(1) }; }
+      banner("Plan de salida actualizado. Acordate de «Guardar cambios».", true); cambio();
+    };
     if (tz) $("rG").onclick = () => {
       const tx = $("rX").value.trim(); if (!tx) { banner("Escribí qué pasó en la revisión."); return; }
-      const base = {}, opt = {};
-      document.querySelectorAll("[data-rb]").forEach(i => { base[i.dataset.rb] = num(i.value); });
-      document.querySelectorAll("[data-ro]").forEach(i => { opt[i.dataset.ro] = num(i.value); });
+      const base = Object.assign({}, tz.vigente.base), opt = Object.assign({}, tz.vigente.opt);
       const f = $("rF").value || hoy();
       tz.revisiones = tz.revisiones || []; tz.revisiones.push({ fecha: f, color: $("rC").value, texto: tx, base, opt });
       tz.color = $("rC").value; tz.vigente = { base, opt }; tz.primer_tramo = $("rT").value === "1";
@@ -722,6 +901,12 @@
         hh.push({ nombre: "Tesis", filas: [["Campo", "Valor"], ["Tipo", o.tipo], ["Fecha", o.fecha], ["Color", COLORES[tz.color]], ["Por qué / qué espero", o.porque], ["Tamaño objetivo", xn(o.tamano / 100, "0.0%")], ["Tramos", o.tramos], ["Siguiente tramo", o.siguiente || ""]].concat((o.condiciones || []).map(x => ["Condición " + x.tipo, `${x.indicador}: ${x.esperado} (ruptura ${x.ruptura})`])) });
         hh.push({ nombre: "Objetivos", filas: [["Medida", "Entrada", "Base orig.", "Opt. orig.", "Base vigente", "Opt. vigente", "Actual"]].concat(MULT.map(([m, lab]) => [lab, xn(o.entrada[m]), xn(o.base[m]), xn(o.opt[m]), xn(tz.vigente.base[m]), xn(tz.vigente.opt[m]), xn(d[m])])) });
         hh.push({ nombre: "Revisiones", filas: [["Fecha", "Color", "Texto", "Obj. base", "Obj. opt."]].concat((tz.revisiones || []).map(r => [r.fecha, COLORES[r.color], r.texto, xn(r.base.p), xn(r.opt.p)])) });
+      }
+      const spx = A_.salida;
+      if (spx) {
+        hh.push({ nombre: "Plan de salida", filas: [["Escalón", "Nombre", ...MULT.map(([, lab]) => lab + " ≥"), "Vender %", "Estado", "Fecha estado", "Detalle"]].concat((spx.escalones || []).map((e, i) => [i + 1, e.nombre || "", ...MULT.map(([m]) => xn(e[m])), xn(e.pct), ESTADOS_SAL[e.estado || "pendiente"], (e.alcanzado || e.ejecutado || e.descartado || {}).fecha || "", e.estado === "alcanzado" && e.alcanzado ? (e.alcanzado.por || []).join(", ") : e.estado === "descartado" && e.descartado ? e.descartado.motivo || "" : ""]))
+          .concat([[], ["Piso (salida por caída)", spx.caida && spx.caida.activa ? "Activado" : "Desactivado", xn(spx.caida && spx.caida.p)]]) });
+        hh.push({ nombre: "Historial salida", filas: [["Fecha", "Cambio"]].concat((spx.historial || []).map(x => [x.fecha, x.texto])) });
       }
       hh.push({ nombre: "Evaluaciones", filas: [["Fecha", "Precio", "Margen base", "CAGR base", "Rel. base", "Rel. opt.", "Precio máx. TIR", "Precio cumple todo", "Dictamen"]].concat(evs.map(e => [e.fecha, xn(e.precio), xn(e.r.margen.base, "0.0%"), xn(e.r.cagr.base, "0.0%"), e.r.sinPerdida ? "sin pérdida" : xn(e.r.rel_base), e.r.sinPerdida ? "sin pérdida" : xn(e.r.rel_opt), xn(e.r.pmax_tir), xn(e.r.p_todo), e.r.dictamen])) });
       hh.push({ nombre: "Movimientos", filas: [["Fecha", "Instrumento", "Broker", "Tipo", "Cantidad", "Precio", "Moneda", "Motivo"]].concat(mv.map(m => [m.fecha, m.aid, m.broker, m.tipo, xn(m.cantidad), xn(m.precio), m.moneda, m.motivo])) });
@@ -868,6 +1053,7 @@
       if (!confirm("Al confirmar, la tesis queda congelada. ¿Seguimos?")) return;
       b.condiciones = b.condiciones.filter(x => x.indicador);
       G.tesis[k] = { original: b, vigente: { base: Object.assign({}, b.base), opt: Object.assign({}, b.opt) }, color: "verde", revisiones: [], primer_tramo: /2 tramos|3 tramos/.test(b.tramos) && b.tipo === "entrada" };
+      planDesdeTesis(k);
       cambio(false); location.hash = "#ficha/" + encodeURIComponent(k);
     };
   }
@@ -900,8 +1086,17 @@
     $("mG").onclick = () => {
       const a = CFG.activos.find(x => x.id === $("mA").value), q = num($("mQ").value);
       if (!(q > 0)) { banner("Falta la cantidad."); return; }
-      G.movimientos.push({ id: uid(), fecha: $("mF").value || hoy(), broker: $("mB").value, aid: a.id, key: ACC.has(a.tipo) ? posKey(a) : a.ticker, tipo: $("mT").value, cantidad: q, precio: num($("mP").value), moneda: a.moneda, motivo: $("mM").value, nota: $("mN").value.trim() });
-      banner("Movimiento registrado.", true); cambio();
+      const mov = { id: uid(), fecha: $("mF").value || hoy(), broker: $("mB").value, aid: a.id, key: ACC.has(a.tipo) ? posKey(a) : a.ticker, tipo: $("mT").value, cantidad: q, precio: num($("mP").value), moneda: a.moneda, motivo: $("mM").value, nota: $("mN").value.trim() };
+      G.movimientos.push(mov);
+      let extra = "";
+      const sp = mov.tipo === "Venta" && mov.motivo === "Toma de ganancia por valuación" ? salidaDe(mov.key) : null;
+      const esc_ = sp ? (sp.escalones || []).find(e => e.estado === "alcanzado") : null;
+      if (esc_) {
+        esc_.estado = "ejecutado"; esc_.ejecutado = { fecha: mov.fecha, mov: mov.id, nota: `${qf(q)} ${a.ticker} en ${mov.broker}` };
+        sp.historial = (sp.historial || []).concat([{ fecha: mov.fecha, texto: `Escalón «${esc_.nombre || "sin nombre"}» ejecutado con la venta de ${qf(q)} ${a.ticker} en ${mov.broker}` }]);
+        extra = ` El escalón «${esc(esc_.nombre || "sin nombre")}» del plan de salida quedó como ejecutado (si vendiste en varios brokers, el resto registralo igual: el escalón ya está marcado).`;
+      }
+      banner("Movimiento registrado." + extra, true); cambio();
     };
     on("[data-conc]", "click", e => { const x = conc[+e.currentTarget.dataset.conc]; $("mA").value = x.a.id; $("mB").value = x.b; $("mT").value = x.dif > 0 ? "Compra" : "Venta"; $("mQ").value = vin(Math.abs(x.dif)); $("mP").value = vin((D.precios[x.a.id] || {}).precio); $("mQ").focus(); });
     on("[data-mdel]", "click", e => { if (!confirm("¿Borrar este movimiento?")) return; G.movimientos = G.movimientos.filter(m => m.id !== e.currentTarget.dataset.mdel); cambio(); });
