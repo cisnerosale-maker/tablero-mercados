@@ -1,0 +1,26 @@
+{
+ "_nota": "Datos de carga manual de la página Países. Las calificaciones se revisan cuando una agencia cambia la nota (o en la revisión trimestral). Perspectiva: Est. = estable, Pos. = positiva, Neg. = negativa.",
+ "calificaciones_verificadas": "2026-12-03",
+ "calificaciones": {
+  "AR": {"sp": "B-", "sp_persp": "Est.", "moodys": "B3", "moodys_persp": "Pos.", "fitch": "B-", "fitch_persp": "Est.", "ultimo_cambio": "Moody's subió a B3 (21/07/2026)"},
+  "BR": {"sp": "BB", "sp_persp": "Est.", "moodys": "Ba1", "moodys_persp": "Est.", "fitch": "BB", "fitch_persp": "Est.", "ultimo_cambio": "Fitch confirmó BB (16/06/2026)"},
+  "CL": {"sp": "A", "sp_persp": "Est.", "moodys": "A2", "moodys_persp": "Est.", "fitch": "A-", "fitch_persp": "Est.", "ultimo_cambio": "Fitch confirmó A- (26/09/2025)"},
+  "UY": {"sp": "BBB+", "sp_persp": "Est.", "moodys": "Baa1", "moodys_persp": "Est.", "fitch": "BBB", "fitch_persp": "Est.", "ultimo_cambio": "Moody's subió a Baa1 (15/03/2024)"},
+  "CO": {"sp": "BB-", "sp_persp": "Est.", "moodys": "Baa3", "moodys_persp": "Est.", "fitch": "BB", "fitch_persp": "Est.", "ultimo_cambio": "S&P bajó a BB- (08/04/2026)"},
+  "MX": {"sp": "BBB", "sp_persp": "Neg.", "moodys": "Baa3", "moodys_persp": "Est.", "fitch": "BBB-", "fitch_persp": "Est.", "ultimo_cambio": "Moody's bajó a Baa3 (20/05/2026)"},
+  "PE": {"sp": "BBB-", "sp_persp": "Est.", "moodys": "Baa1", "moodys_persp": "Est.", "fitch": "BBB", "fitch_persp": "Est.", "ultimo_cambio": "Moody's confirmó Baa1 (23/09/2026)"},
+  "ES": {"sp": "A+", "sp_persp": "Est.", "moodys": "A3", "moodys_persp": "Pos.", "fitch": "A", "fitch_persp": "Est.", "ultimo_cambio": "S&P subió a A+ (12/09/2025)"},
+  "IT": {"sp": "BBB+", "sp_persp": "Pos.", "moodys": "Baa2", "moodys_persp": "Est.", "fitch": "BBB+", "fitch_persp": "Est.", "ultimo_cambio": "S&P pasó la perspectiva a positiva (30/01/2026)"},
+  "JP": {"sp": "A+", "sp_persp": "Est.", "moodys": "A1", "moodys_persp": "Est.", "fitch": "A", "fitch_persp": "Est.", "ultimo_cambio": "Fitch confirmó A (19/01/2026)"},
+  "TH": {"sp": "BBB+", "sp_persp": "Est.", "moodys": "Baa1", "moodys_persp": "Est.", "fitch": "BBB+", "fitch_persp": "Est.", "ultimo_cambio": "S&P confirmó BBB+ (04/11/2026)"},
+  "US": {"sp": "AA+", "sp_persp": "Est.", "moodys": "Aa1", "moodys_persp": "Est.", "fitch": "AA+", "fitch_persp": "Est.", "ultimo_cambio": "Moody's bajó a Aa1 (16/05/2025)"},
+  "DE": {"sp": "AAA", "sp_persp": "Est.", "moodys": "Aaa", "moodys_persp": "Est.", "fitch": "AAA", "fitch_persp": "Est.", "ultimo_cambio": "Sin cambios"}
+ },
+ "riesgo_uy": {
+  "valor": null,
+  "fecha": null,
+  "tipo": "UBI",
+  "fuente": "Carga manual: UBI de República AFAP / Irubevsa de BEVSA",
+  "_nota": "No hay una fuente pública con API para el riesgo país de Uruguay (el BCRP no publica el EMBI de Uruguay). Si se carga un valor acá, la página lo muestra con su fecha."
+ }
+}
