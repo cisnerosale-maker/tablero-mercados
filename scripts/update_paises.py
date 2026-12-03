@@ -304,6 +304,15 @@ def macro_cpi(avisos):
         if por_tipo.get("HICP") and por_tipo.get("CPI") and max(por_tipo["HICP"]) > max(por_tipo["CPI"]):
             s, tipo = por_tipo["HICP"], "HICP"
         meses = sorted(s)
+        # Meses sin dato entre dos meses con dato: se completan con el promedio geométrico (EE.UU. no publicó oct-2025)
+        for a, b in zip(meses, meses[1:]):
+            ya, ma = int(a[:4]), int(a[5:])
+            sig = f"{ya + (ma == 12)}-{ma % 12 + 1:02d}"
+            if sig != b and sig not in s:
+                yb, mb = int(b[:4]), int(b[5:])
+                if (yb * 12 + mb) - (ya * 12 + ma) == 2:
+                    s[sig] = math.sqrt(s[a] * s[b])
+        meses = sorted(s)
         u = meses[-1]
         yy, mm = int(u[:4]), int(u[5:])
         ant = f"{yy if mm > 1 else yy - 1}-{(mm - 2) % 12 + 1:02d}"
@@ -372,7 +381,7 @@ def macro_banco_mundial(avisos):
     out = {}
     for cod, clave in inds.items():
         try:
-            r = get(f"https://api.worldbank.org/v2/country/{paises}/indicator/{cod}?format=json&mrnev=1&per_page=200")
+            r = get(f"https://api.worldbank.org/v2/country/{paises}/indicator/{cod}?format=json&mrnev=1&per_page=200", timeout=150, intentos=3)
             data = r.json()
             for x in (data[1] if len(data) > 1 and data[1] else []):
                 v = num(x.get("value"))
@@ -504,6 +513,12 @@ def merval_serie(yh: dict):
     if viejos.get(fecha_emp):
         k = base / viejos[fecha_emp]
         serie = {d: v * k for d, v in viejos.items() if d <= fecha_emp}
+    if not serie:
+        # Yahoo ya no devuelve la historia del S&P Merval: se usa la copia guardada (cierres hasta el 16/10/2026)
+        viejos = cargar(DIR / "merval_sp.json", {}).get("cierres", {})
+        if viejos.get(fecha_emp):
+            k = base / viejos[fecha_emp]
+            serie = {d: v * k for d, v in viejos.items() if d <= fecha_emp}
     serie.update(cargar(HIST_TABLERO, {}).get("merval_msci", {}))
     return sorted(serie.items())
 
@@ -719,7 +734,9 @@ def armar(macro: dict, yh: dict, bonos: dict, embi: dict, avisos: list) -> dict:
                 r = {"tipo": f"Spread 10 años vs {'Bund alemán' if p['spread_vs'] == 'DE' else 'Tesoro EE.UU.'}",
                      "valor": rnd(sp, 0), "fecha": x["bono10"]["fecha"], "fuente": "CNBC (bonos a 10 años), cálculo propio",
                      "moneda_local": p["spread_vs"] == "US"}
-        if r and r.get("valor") is not None:
+        # Para el puntaje solo cuentan los spreads de crédito comparables: EMBI (en dólares), España e Italia contra
+        # el Bund (misma moneda) y el dato manual de Uruguay. Los spreads contra el Tesoro en moneda local son informativos.
+        if r and r.get("valor") is not None and (r["tipo"] in ("EMBI", "UBI") or "Bund" in r["tipo"]):
             r["valor_score"] = max(0.0, r["valor"])
         x["riesgo"] = r
 
@@ -929,7 +946,7 @@ def indicadores_def():
         # ---- mercado
         "riesgo": {"nombre": "Riesgo país / spread", "unidad": "pb", "bloque": "mercado", "mejor": "bajo", "umbrales": [200, 400, 700],
                    "get": g("riesgo", "valor_score"),
-                   "texto": "EMBI de JP Morgan para América Latina. España e Italia: diferencia de su bono a 10 años contra el alemán. Japón, Tailandia y Alemania: contra el Tesoro de EE.UU. (bonos en moneda local; un valor negativo cuenta como 0)."},
+                   "texto": "EMBI de JP Morgan para América Latina. España e Italia: diferencia de su bono a 10 años contra el alemán (misma moneda). Japón, Tailandia y Alemania: diferencia contra el Tesoro de EE.UU. solo informativa (bonos en distinta moneda, no mide riesgo de crédito): no entra al puntaje."},
         "vol_fx": {"nombre": "Volatilidad de la moneda (3 meses)", "unidad": "%", "bloque": "mercado", "mejor": "bajo", "umbrales": [8, 12, 20],
                    "get": g("fx", "vol3m"), "texto": "Desvío anualizado de las variaciones diarias contra el dólar de los últimos 3 meses."},
         "indice_usd": {"nombre": "Bolsa en US$, 12 meses", "unidad": "%", "bloque": "mercado", "mejor": "alto", "umbrales": [10, 0, -10],

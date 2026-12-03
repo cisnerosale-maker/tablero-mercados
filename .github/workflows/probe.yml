@@ -2,7 +2,7 @@ name: Probe paises
 on:
   push:
     branches: [prueba-paises]
-    paths: ["scripts/update_paises.py", ".github/workflows/probe.yml", "data/paises/manual.json"]
+    paths: ["scripts/update_paises.py", ".github/workflows/probe.yml", "data/paises/manual.json", "probe/backfill.py"]
 permissions:
   contents: write
 jobs:
@@ -13,7 +13,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -r requirements.txt
+      - run: python probe/backfill.py 2>&1 | tee probe/backfill.txt
       - run: python scripts/update_paises.py --macro 2>&1 | tee probe/log.txt
       - run: |
           git config user.name tablero-bot; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add probe/log.txt data/paises; git commit -m "prueba paises"; git push
+          git add probe/log.txt probe/backfill.txt data/paises; git commit -m "prueba paises"; git push
