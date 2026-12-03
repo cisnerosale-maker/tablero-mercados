@@ -122,6 +122,18 @@ table.t td .sub, .sub { display: block; font-size: 10.5px; color: var(--muted); 
 table.t td.na { color: var(--muted); }
 table.t .n { font-family: var(--f-body); font-weight: 600; }
 
+
+/* Comparativo compacto: entra en pantalla sin desplazamiento en notebooks; si igual no entra, barra arriba y abajo */
+#tablaPaises { font-size: 11.5px; }
+#tablaPaises th, #tablaPaises td { padding: 5px 4px; }
+#tablaPaises th { font-size: 9.5px; letter-spacing: .01em; min-width: 0; line-height: 1.25; }
+#tablaPaises td .sub { font-size: 9.5px; }
+#tablaPaises td.txt { white-space: normal; min-width: 92px; }
+#tablaPaises .dot { width: 7px; height: 7px; margin-right: 4px; }
+#tablaPaises td:first-child { padding-left: 8px; }
+.scroll-top { overflow-x: auto; overflow-y: hidden; height: 14px; margin-bottom: -8px; }
+.scroll-top > div { height: 1px; }
+
 /* Ficha */
 .ficha-top { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-end; justify-content: space-between; }
 .ficha-top .big { font-family: var(--f-data); font-size: 44px; font-weight: 500; line-height: 1; }
@@ -408,23 +420,23 @@ details.avisos ul { margin: 6px 0 0; padding-left: 18px; }
     return [
       { h: "Puntaje", f: x => x.puntaje == null ? `<td class="na">—</td>` : `<td><span class="cz z${zScore(x.puntaje)}"><i class="dot"></i><span>${nf(x.puntaje, 0)}</span></span><span class="sub">#${x.ranking}</span></td>` },
       { h: "Calif.", u: URLS.calif, f: x => { const c = x.calificacion || {}; return celdaZ(x, "calificacion", esc(c.sp || c.fitch || "—")) .replace("</td>", `<span class="sub">${esc(c.moodys || "")}</span></td>`); }, med: M => nf(M.calificacion, 1) },
-      { h: "Riesgo país / spread (pb)", u: URLS.embi, f: x => { const r = x.riesgo; if (!r) return `<td class="na">—</td>`; const sub = r.viejo ? `<span class="sub" style="color:var(--warn)" title="Último dato publicado">EMBI · ${esc(fd(r.fecha))}</span>` : `<span class="sub">${esc(r.tipo === "EMBI" ? "EMBI" : r.tipo.startsWith("Spread") ? (r.tipo.includes("Bund") ? "vs Bund" : "vs Tesoro") : r.tipo)}</span>`;
+      { h: "Riesgo país (pb)", u: URLS.embi, f: x => { const r = x.riesgo; if (!r) return `<td class="na">—</td>`; const sub = r.viejo ? `<span class="sub" style="color:var(--warn)" title="Último dato publicado">EMBI · ${esc(fd(r.fecha))}</span>` : `<span class="sub">${esc(r.tipo === "EMBI" ? "EMBI" : r.tipo.startsWith("Spread") ? (r.tipo.includes("Bund") ? "vs Bund" : "vs Tesoro") : r.tipo)}</span>`;
         const td = x.ind.riesgo.valor == null ? `<td>${nf(r.valor, 0)}</td>` : celdaZ(x, "riesgo", nf(r.valor, 0));
         return td.replace("</td>", sub + "</td>"); }, med: M => nf(M.riesgo, 0) },
       { h: "Reservas (US$ mm)", u: URLS.iip, f: x => x.reservas ? `<td>${usdmm(x.reservas.valor)}<span class="sub">${esc(x.reservas.periodo || fd(x.reservas.fecha))}</span></td>` : `<td class="na">—</td>` },
       { h: "Reservas / PBI", u: URLS.iip, f: x => x.moneda_reserva ? `<td class="na" title="Emite o comparte una moneda de reserva">n/a</td>` : celdaZ(x, "reservas_pbi", indVal("reservas_pbi", x.ind.reservas_pbi.valor)), med: M => indVal("reservas_pbi", M.reservas_pbi) },
       { h: "Deuda CP / reservas", u: URLS.bmcp, f: x => x.moneda_reserva ? `<td class="na">n/a</td>` : celdaZ(x, "deuda_cp_reservas", indVal("deuda_cp_reservas", x.ind.deuda_cp_reservas.valor)).replace("</td>", x.deuda_cp_reservas ? `<span class="sub">${esc(x.deuda_cp_reservas.anio)}</span></td>` : "</td>"), med: M => indVal("deuda_cp_reservas", M.deuda_cp_reservas) },
-      { h: "Cuenta corriente / PBI", u: URLS.weo, f: x => celdaZ(x, "cta_cte", indVal("cta_cte", x.cta_cte)), med: M => indVal("cta_cte", M.cta_cte) },
+      { h: "Cta. cte. / PBI", u: URLS.weo, f: x => celdaZ(x, "cta_cte", indVal("cta_cte", x.cta_cte)), med: M => indVal("cta_cte", M.cta_cte) },
       { h: "Deuda pública / PBI", u: URLS.weo, f: x => celdaZ(x, "deuda_pbi", indVal("deuda_pbi", x.deuda_pbi)), med: M => indVal("deuda_pbi", M.deuda_pbi) },
-      { h: "Resultado fiscal / PBI", u: URLS.weo, f: x => celdaZ(x, "res_fiscal", indVal("res_fiscal", x.res_fiscal)), med: M => indVal("res_fiscal", M.res_fiscal) },
-      { h: "Resultado primario / PBI", u: URLS.weo, f: x => celdaZ(x, "res_primario", indVal("res_primario", x.res_primario)), med: M => indVal("res_primario", M.res_primario) },
-      { h: "Inflación interanual", u: URLS.cpi, f: x => { const i = x.inflacion; return celdaZ(x, "inflacion", indVal("inflacion", i && i.interanual)).replace("</td>", i ? `<span class="sub">${esc(fmes(i.mes))}</span></td>` : "</td>"); }, med: M => indVal("inflacion", M.inflacion) },
+      { h: "Res. fiscal / PBI", u: URLS.weo, f: x => celdaZ(x, "res_fiscal", indVal("res_fiscal", x.res_fiscal)), med: M => indVal("res_fiscal", M.res_fiscal) },
+      { h: "Res. primario / PBI", u: URLS.weo, f: x => celdaZ(x, "res_primario", indVal("res_primario", x.res_primario)), med: M => indVal("res_primario", M.res_primario) },
+      { h: "Inflación anual", u: URLS.cpi, f: x => { const i = x.inflacion; return celdaZ(x, "inflacion", indVal("inflacion", i && i.interanual)).replace("</td>", i ? `<span class="sub">${esc(fmes(i.mes))}</span></td>` : "</td>"); }, med: M => indVal("inflacion", M.inflacion) },
       { h: "Inflación mensual", u: URLS.cpi, f: x => x.inflacion && x.inflacion.mensual != null ? `<td>${nf(x.inflacion.mensual, 1)}%</td>` : `<td class="na">—</td>` },
-      { h: "Tasa de referencia", u: URLS.bis, f: x => x.tasa ? `<td title="${esc(x.tasa.nombre)}">${nf(x.tasa.valor, 2)}%<span class="sub">${esc(x.id === "AR" ? "TAMAR" : fd(x.tasa.fecha))}</span></td>` : `<td class="na">—</td>` },
+      { h: "Tasa de ref.", u: URLS.bis, f: x => x.tasa ? `<td title="${esc(x.tasa.nombre)}">${nf(x.tasa.valor, 2)}%<span class="sub">${esc(x.id === "AR" ? "TAMAR" : fd(x.tasa.fecha))}</span></td>` : `<td class="na">—</td>` },
       { h: "Tasa real", f: x => celdaZ(x, "tasa_real", indVal("tasa_real", x.tasa_real)), med: M => indVal("tasa_real", M.tasa_real) },
       { h: "Desempleo", u: URLS.ilo, f: x => celdaZ(x, "desempleo", indVal("desempleo", x.desempleo && x.desempleo.valor)).replace("</td>", x.desempleo ? `<span class="sub">${esc(x.desempleo.periodo || "")}</span></td>` : "</td>"), med: M => indVal("desempleo", M.desempleo) },
-      { h: "Crecimiento PBI", u: URLS.weo, f: x => celdaZ(x, "crecimiento", indVal("crecimiento", x.crecimiento)), med: M => indVal("crecimiento", M.crecimiento) },
-      { h: "PBI (US$ miles de mill.)", u: URLS.weo, f: x => `<td>${usdbn(x.pbi_usd)}</td>` },
+      { h: "Crec. PBI", u: URLS.weo, f: x => celdaZ(x, "crecimiento", indVal("crecimiento", x.crecimiento)), med: M => indVal("crecimiento", M.crecimiento) },
+      { h: "PBI (US$ miles mill.)", u: URLS.weo, f: x => `<td>${usdbn(x.pbi_usd)}</td>` },
     ];
   }
 
@@ -439,14 +451,14 @@ details.avisos ul { margin: 6px 0 0; padding-left: 18px; }
       { h: "Mes", f: x => vf(x.fx, "m"), med: vm("m", "fx") },
       { h: "Desde enero", f: x => vf(x.fx, "ytd"), med: vm("ytd", "fx") },
       { h: "12 meses", f: x => vf(x.fx, "a12"), med: vm("a12", "fx") },
-      { h: "Volat. 3m", f: x => celdaZ(x, "vol_fx", indVal("vol_fx", x.fx && x.fx.vol3m)), med: M => indVal("vol_fx", M.vol_fx) },
+      { h: "Volat. 3 m", f: x => celdaZ(x, "vol_fx", indVal("vol_fx", x.fx && x.fx.vol3m)), med: M => indVal("vol_fx", M.vol_fx) },
       { h: "Índice", u: URLS.indices, f: x => x.indice ? `<td class="txt">${esc(x.indice.nombre)}</td>` : `<td class="na txt">Sin índice representativo</td>` },
       { h: "En US$ día", f: x => v(x.indice && x.indice.usd, "d"), med: vm("d", "indice_usd") },
       { h: "Semana", f: x => v(x.indice && x.indice.usd, "s"), med: vm("s", "indice_usd") },
       { h: "Mes", f: x => v(x.indice && x.indice.usd, "m"), med: vm("m", "indice_usd") },
       { h: "Desde enero", f: x => v(x.indice && x.indice.usd, "ytd"), med: vm("ytd", "indice_usd") },
       { h: "12 meses", f: x => celdaZ(x, "indice_usd", pct(x.indice && x.indice.usd && x.indice.usd.a12)), med: vm("a12", "indice_usd") },
-      { h: "En moneda local, desde enero", f: x => v(x.indice && x.indice.local, "ytd") },
+      { h: "Local, desde enero", f: x => v(x.indice && x.indice.local, "ytd") },
       { h: "Bono 10 años", u: URLS.bonos, f: x => x.bono10 ? `<td>${nf(x.bono10.valor, 2)}%<span class="sub">día ${pb(x.bono10.d_pb)} pb</span></td>` : `<td class="na">—</td>` },
       { h: "Riesgo país (pb)", u: URLS.embi, f: x => x.riesgo ? `<td>${nf(x.riesgo.valor, 0)}<span class="sub"${x.riesgo.viejo ? ' style="color:var(--warn)"' : ""}>${x.riesgo.viejo ? "dato del " + fd(x.riesgo.fecha) : x.riesgo.tipo === "EMBI" ? `día ${pb(x.riesgo.d_pb)} · año ${pb(x.riesgo.ytd_pb)}` : esc(x.riesgo.tipo.replace("Spread 10 años ", ""))}</span></td>` : `<td class="na">—</td>`, med: M => nf(M.riesgo, 0) },
     ];
@@ -468,7 +480,8 @@ details.avisos ul { margin: 6px 0 0; padding-left: 18px; }
   function general() {
     return refs() + ranking() + `<section class="sec"><div class="sec-head"><h2>Comparativo</h2>
       <div class="seg" role="group" aria-label="Vista"><button type="button" data-v="fund" aria-pressed="${vista === "fund"}">Fundamentos</button><button type="button" data-v="merc" aria-pressed="${vista === "merc"}">Mercado</button></div></div>
-      <div class="scroll">${tabla()}</div>
+      <div class="scroll-top" id="barraTop"><div></div></div>
+      <div class="scroll" id="scrollTabla">${tabla()}</div>
       <p class="note">Punto de color = semáforo del indicador (verde bien, amarillo atención, naranja débil, rojo mal; umbrales en «Cómo se arma»). Las filas en cursiva son medianas del grupo. Fiscal, deuda, cuenta corriente y crecimiento: estimación del FMI para ${new Date().getFullYear()} (WEO ${esc(fmes(D.weo_publicado) || "")}). Tocá una fila para ver la ficha del país.</p></section>`;
   }
 
@@ -598,12 +611,23 @@ details.avisos ul { margin: 6px 0 0; padding-left: 18px; }
       <p><b>Actualización.</b> Monedas, bolsas, riesgo país y bonos: cada 15 minutos en horario de mercado, junto con el resto del tablero, o a pedido con «Actualizar mercados». Datos macro: una vez por día (cambian una vez por mes, trimestre o semestre). Cada dato muestra su fecha. No constituye asesoramiento financiero.</p>`;
   }
 
+  // Barra de desplazamiento también arriba de la tabla (solo aparece si la tabla no entra en la pantalla)
+  function barraSuperior() {
+    const top = $("#barraTop"), sc = $("#scrollTabla"); if (!top || !sc) return;
+    const ajustar = () => { top.firstElementChild.style.width = sc.scrollWidth + "px"; top.hidden = sc.scrollWidth <= sc.clientWidth + 2; };
+    ajustar();
+    let sync = false;
+    top.addEventListener("scroll", () => { if (sync) { sync = false; return; } sync = true; sc.scrollLeft = top.scrollLeft; });
+    sc.addEventListener("scroll", () => { if (sync) { sync = false; return; } sync = true; top.scrollLeft = sc.scrollLeft; });
+    window.addEventListener("resize", ajustar);
+  }
+
   // ------------------------------------------------------------------ render y navegación
   function render() {
     const id = decodeURIComponent(location.hash.slice(1));
     const x = D.paises.find(p => p.id === id);
     $("#main").innerHTML = x ? ficha(x) : general();
-    if (x) pintarGrafs(x);
+    if (x) pintarGrafs(x); else barraSuperior();
     $("#titulo").textContent = x ? `${x.nombre} · confianza` : "Confianza de países";
     document.title = (x ? x.nombre : "Países") + " · Tablero de Mercados";
     if (x) window.scrollTo(0, 0);
