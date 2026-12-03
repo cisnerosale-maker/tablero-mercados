@@ -873,6 +873,11 @@ def armar(macro: dict, yh: dict, bonos: dict, embi: dict, avisos: list) -> dict:
             pts = [(d, v * SOJA_FACTOR) for d, v in pts]
         if pts:
             refs[k] = {"nombre": nombre, "unidad": unidad, **variaciones(pts, dec)}
+            if k == "ust10":  # en tasas importa la diferencia en puntos básicos, no el % de cambio
+                f0 = dt.date.fromisoformat(pts[-1][0])
+                ini = base_en(pts, f"{f0.year - 1}-12-31")
+                refs[k]["d_pb"] = rnd((pts[-1][1] - pts[-2][1]) * 100, 0) if len(pts) > 1 else None
+                refs[k]["ytd_pb"] = rnd((pts[-1][1] - ini) * 100, 0) if ini is not None else None
     for k, (cod, nombre) in EMBI_EXTRA.items():
         if embi.get(cod):
             refs["embi_" + k] = {"nombre": nombre, "unidad": "pb", **variaciones(embi[cod], 0)}

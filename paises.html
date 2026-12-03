@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Países · Tablero de Mercados</title>
+<link rel="icon" type="image/svg+xml" href="assets/icono.svg?v=1">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icono-32.png?v=1">
+<link rel="apple-touch-icon" href="assets/icono-180.png?v=1">
+<meta name="description" content="Confianza de países: reservas, deuda, fiscal, inflación, tasas, riesgo país, monedas y bolsas, con semáforos y ranking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Misma estética que el resto del tablero. Semáforo: verde / amarillo / naranja / rojo, siempre con su texto o valor. */
+:root {
+  --bg: #DDEBF7; --surface: #FFFFFF; --sunken: #EAF2FA; --ink: #14202C; --muted: #4F6378; --line: #C3D6E8;
+  --accent: #1F5E8C; --brand: #1F4E79; --up: #1E7A4C; --down: #B42318; --warn: #A15C07; --grid: #E3ECF5;
+  --z0: #1E7A4C; --z1: #8C6D00; --z2: #C2570C; --z3: #B42318;
+  --s1: #2a78d6; --s2: #eb6834;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --f-data: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0D1724; --surface: #142131; --sunken: #111C2A; --ink: #E3ECF5; --muted: #93A6BA; --line: #26374B;
+    --accent: #6FB2E6; --brand: #8DBDEB; --up: #5CC795; --down: #F27B6F; --warn: #F0A43A; --grid: #1E2D3F;
+    --z0: #5CC795; --z1: #E0C24A; --z2: #F59A4A; --z3: #F27B6F;
+    --s1: #3987e5; --s2: #d95926;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.45;
+  padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left));
+}
+.wrap { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+h1, h2, h3 { font-family: var(--f-display); margin: 0; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(26px, 4vw, 36px); font-weight: 700; letter-spacing: -0.01em; color: var(--brand); }
+h2 { font-size: 20px; font-weight: 700; }
+h3 { font-size: 15.5px; font-weight: 700; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+[hidden] { display: none !important; }
+a { color: var(--accent); }
+.num { font-family: var(--f-data); font-variant-numeric: tabular-nums; }
+
+header.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
+nav.tabs { display: flex; flex-wrap: wrap; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 4px; }
+nav.tabs a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14px; padding: 6px 12px; border-radius: 5px; }
+nav.tabs a[aria-current="page"] { background: var(--brand); color: #fff; }
+@media screen and (prefers-color-scheme: dark) { nav.tabs a[aria-current="page"] { color: #0D1724; } }
+
+.bar-top { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.bar-top .note { flex: 1 1 320px; }
+.btn { font: inherit; font-size: 14px; font-weight: 600; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 7px 12px; border-radius: 6px; cursor: pointer; }
+.btn:disabled { opacity: .55; cursor: default; }
+.btn.pri { background: var(--brand); color: #fff; border-color: var(--brand); }
+@media screen and (prefers-color-scheme: dark) { .btn.pri { color: #0D1724; } }
+.seg { display: inline-flex; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 4px; flex-wrap: wrap; }
+.seg button { font: inherit; font-size: 13.5px; font-weight: 600; border: 0; background: transparent; color: var(--muted); padding: 5px 12px; border-radius: 5px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--sunken); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+
+section.sec { display: flex; flex-direction: column; gap: 12px; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.sec-head small { color: var(--muted); font-size: 12.5px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.note { font-size: 12.5px; color: var(--muted); }
+.banner { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--warn); padding: 12px 14px; border-radius: 6px; font-size: 14px; }
+.banner.ok { border-left-color: var(--up); }
+
+/* Referencias globales */
+.refs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.ref { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; display: flex; flex-direction: column; gap: 2px; }
+.ref .k { font-size: 11.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.ref .v { font-family: var(--f-data); font-size: 19px; }
+.ref .vs { font-family: var(--f-data); font-size: 11.5px; display: flex; gap: 10px; color: var(--muted); }
+
+/* Semáforo */
+.z0 { color: var(--z0); } .z1 { color: var(--z1); } .z2 { color: var(--z2); } .z3 { color: var(--z3); } .zn { color: var(--muted); }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; margin-right: 6px; vertical-align: 1px; flex: none; }
+.cz { display: inline-flex; align-items: center; justify-content: flex-end; gap: 0; white-space: nowrap; }
+.cz span { color: var(--ink); }
+.up { color: var(--up); } .down { color: var(--down); }
+
+/* Ranking */
+.rank { display: flex; flex-direction: column; gap: 4px; }
+.rk { display: grid; grid-template-columns: 26px minmax(110px, 150px) minmax(120px, 1fr) 44px repeat(4, 64px) 150px; align-items: center; gap: 10px; padding: 5px 6px; border-radius: 5px; cursor: pointer; font-size: 13.5px; }
+.rk:hover, .rk:focus-visible { background: var(--sunken); outline: none; }
+.rk.h { cursor: default; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 600; }
+.rk.h:hover { background: none; }
+.rk .pos { font-family: var(--f-data); color: var(--muted); text-align: right; }
+.rk .nm { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rk .nm small { font-weight: 400; color: var(--muted); font-size: 11px; margin-left: 4px; }
+.rk .track { height: 12px; background: var(--sunken); border-radius: 3px; position: relative; overflow: hidden; }
+.rk .track i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; }
+.rk .sc { font-family: var(--f-data); text-align: right; font-weight: 600; }
+.rk .b { font-family: var(--f-data); font-size: 12px; text-align: right; }
+.rk .cal { font-family: var(--f-data); font-size: 12px; text-align: right; color: var(--muted); white-space: nowrap; }
+.rk.h .cal { font-family: var(--f-body); font-size: 11px; }
+@media (max-width: 860px) { .rk { grid-template-columns: 22px minmax(90px, 120px) minmax(60px, 1fr) 40px 80px; } .rk .b { display: none; } }
+
+/* Tablas */
+.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table.t { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+table.t th, table.t td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+table.t th:first-child, table.t td:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); z-index: 1; }
+table.t th { color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .03em; vertical-align: bottom; white-space: normal; min-width: 64px; }
+table.t td { font-family: var(--f-data); font-variant-numeric: tabular-nums; }
+table.t td.txt { font-family: var(--f-body); }
+table.t tr.clk { cursor: pointer; }
+table.t tr.clk:hover td { background: var(--sunken); }
+table.t tr.grp td { background: var(--sunken); font-family: var(--f-display); font-weight: 700; font-size: 13px; color: var(--brand); }
+table.t tr.med td { color: var(--muted); font-style: italic; }
+table.t tr.med td:first-child { font-family: var(--f-body); }
+table.t tr.esref td:first-child .n { color: var(--muted); }
+table.t td .sub, .sub { display: block; font-size: 10.5px; color: var(--muted); font-family: var(--f-body); font-weight: 400; font-style: normal; }
+table.t td.na { color: var(--muted); }
+table.t .n { font-family: var(--f-body); font-weight: 600; }
+
+/* Ficha */
+.ficha-top { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: flex-end; justify-content: space-between; }
+.ficha-top .big { font-family: var(--f-data); font-size: 44px; font-weight: 500; line-height: 1; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; }
+.kpi .k { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+.kpi .v { font-family: var(--f-data); font-size: 21px; display: flex; align-items: center; }
+.kpi .d { font-size: 11.5px; color: var(--muted); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 12px; }
+.blk .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.blk .hd .s { font-family: var(--f-data); font-size: 20px; }
+.rows { display: flex; flex-direction: column; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) 90px 84px 44px; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.row .v, .row .m, .row .p { font-family: var(--f-data); text-align: right; }
+.row .m, .row .p { color: var(--muted); font-size: 12px; }
+.row.h { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 600; border-top: 0; padding-top: 0; }
+.row.h > * { text-align: right; } .row.h > :first-child { text-align: left; }
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart svg text { font-family: var(--f-data); font-size: 10.5px; fill: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--muted); }
+.legend i { display: inline-block; width: 14px; border-top: 2px solid; vertical-align: middle; margin-right: 6px; }
+.cal3 { display: flex; gap: 8px; flex-wrap: wrap; }
+.cal3 div { background: var(--sunken); border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; font-size: 12px; }
+.cal3 b { font-family: var(--f-data); font-size: 15px; margin-left: 4px; }
+details.avisos { font-size: 13px; color: var(--muted); }
+details.avisos ul { margin: 6px 0 0; padding-left: 18px; }
+.metodo { font-size: 13px; gap: 8px; }
+.metodo table { border-collapse: collapse; font-size: 12.5px; }
+.metodo td, .metodo th { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
+.metodo th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+.print-only { display: none; }
+@media print {
+  @page { size: A4 landscape; margin: 8mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; padding: 0; font-size: 11px; }
+  .wrap { max-width: none; gap: 10px; }
+  nav.tabs, .bar-top .btn, details.avisos, .seg { display: none !important; }
+  .print-only { display: block; font-size: 11px; color: var(--muted); }
+  .scroll { overflow: visible !important; border: 0; }
+  table.t { font-size: 8.5px; }
+  table.t th:first-child, table.t td:first-child { position: static; }
+  .card, tr, .rk { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div style="font-size:12.5px;text-transform:uppercase;letter-spacing:.1em;font-weight:700"><span style="color:var(--brand)">Estudio Cisneros</span><span class="muted" style="font-weight:600"> · Marcos Juárez</span></div>
+      <h1 id="titulo">Confianza de países</h1>
+      <div class="muted" id="subtitulo" style="font-size:13.5px;margin-top:6px">Reservas, deuda, cuentas fiscales, inflación, tasas, riesgo país, monedas y bolsas de 13 países, con semáforo por indicador y un ranking general. Todo en dólares.</div>
+    </div>
+    <nav class="tabs" aria-label="Secciones">
+      <a href="index.html">Mercados</a>
+      <a href="eps.html">Precio vs EPS</a>
+      <a href="riesgo.html">Riesgo de mercado</a>
+      <a href="sectores.html">Sectores</a>
+      <a href="paises.html" aria-current="page">Países</a>
+      <a href="cartera.html">Cartera</a>
+    </nav>
+  </header>
+
+  <div class="bar-top">
+    <p class="note" id="txtFecha">Cargando…</p>
+    <button type="button" class="btn pri" id="btnPrecios" title="Pide a GitHub que actualice ahora las cotizaciones (monedas, bolsas, riesgo país, bonos)">Actualizar mercados</button>
+    <button type="button" class="btn" id="btnXls">Exportar a Excel</button>
+    <button type="button" class="btn" id="btnPdf" title="Abre la impresión: elegí «Guardar como PDF»">PDF</button>
+  </div>
+  <p class="print-only" id="emitido"></p>
+  <div class="banner" id="banner" hidden></div>
+  <main id="main" style="display:flex;flex-direction:column;gap:26px"></main>
+
+  <details class="avisos" id="avisos" hidden><summary>Avisos de la última actualización</summary><ul id="avisosList"></ul></details>
+  <section class="sec" id="metodo">
+    <div class="sec-head"><h2>Cómo se arma</h2></div>
+    <div class="card metodo" id="metodoBody"></div>
+  </section>
+</div>
+
+<script src="assets/exportar.js"></script>
+<script src="assets/actualizar.js"></script>
+<script>
+(function () {
+  "use strict";
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const nf = (v, d = 1) => v == null || !isFinite(v) ? "—" : Number(v).toLocaleString("es-AR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const pct = (v, d = 1) => v == null ? "—" : (v > 0 ? "+" : "") + nf(v, d) + "%";
+  const pb = v => v == null ? "—" : (v > 0 ? "+" : "") + nf(v, 0);
+  const cls = v => v == null ? "" : v > 0 ? "up" : v < 0 ? "down" : "";
+  const fd = s => { if (!s) return "—"; if (!/^\d{4}-\d{2}-\d{2}/.test(s)) return s; const [y, m, d] = s.slice(0, 10).split("-"); return `${d}/${m}/${y}`; };
+  const fmes = s => { if (!s) return "—"; const m = /^(\d{4})-(\d{2})/.exec(s); return m ? ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"][+m[2] - 1] + "-" + m[1].slice(2) : s; };
+  const usdmm = v => v == null ? "—" : nf(v / 1e6, 0);   // millones de US$
+  const usdbn = v => v == null ? "—" : nf(v / 1e9, v >= 1e11 ? 0 : 1);
+  const ZN = ["Bien", "Atención", "Débil", "Mal"];
+  const ZCOL = ["var(--z0)", "var(--z1)", "var(--z2)", "var(--z3)"];
+  const zScore = s => s == null ? null : s >= 70 ? 0 : s >= 50 ? 1 : s >= 30 ? 2 : 3;
+  const BLOQ = { liquidez: "Liquidez externa", solvencia: "Solvencia", fiscal: "Fiscal y monetario", mercado: "Mercado" };
+  const GRP = { LatAm: "América Latina", Desarrollados: "Desarrollados", Asia: "Asia emergente" };
+  let D = null, vista = "fund";
+
+  const celdaZ = (x, k, txt) => {
+    const i = x.ind && x.ind[k];
+    if (!i || i.valor == null) return `<td class="na">—</td>`;
+    return `<td title="${esc(D.indicadores[k].nombre)}: ${esc(ZN[i.sem] || "")}"><span class="cz z${i.sem}"><i class="dot"></i><span>${txt}</span></span></td>`;
+  };
+  const semTxt = (sem, txt) => sem == null ? txt : `<span class="cz z${sem}"><i class="dot"></i><span>${txt}</span></span>`;
+  const indVal = (k, v) => {
+    if (v == null) return "—";
+    const u = D.indicadores[k].unidad;
+    if (k === "calificacion") return nf(v, 1);
+    if (u === "pb") return nf(v, 0);
+    if (u === "%") return nf(v, 1) + "%";
+    if (u === "pp") return (v > 0 ? "+" : "") + nf(v, 1);
+    return nf(v, 1);
+  };
+
+  // ------------------------------------------------------------------ gráfico de líneas simple (SVG)
+  function linea(series, opt = {}) {
+    const W = opt.w || 520, H = opt.h || 170, L = 46, R = 8, T = 8, B = 20;
+    const all = series.flatMap(s => s.pts.map(p => p[1])).filter(v => v != null);
+    if (all.length < 2) return `<p class="note">Sin historia suficiente para el gráfico.</p>`;
+    let mn = Math.min(...all), mx = Math.max(...all);
+    if (mn === mx) { mn -= 1; mx += 1; }
+    const pad = (mx - mn) * 0.08; mn -= pad; mx += pad;
+    const fechas = [...new Set(series.flatMap(s => s.pts.map(p => p[0])))].sort();
+    const xi = d => L + (W - L - R) * (fechas.indexOf(d) / Math.max(1, fechas.length - 1));
+    const y = v => T + (H - T - B) * (1 - (v - mn) / (mx - mn));
+    let g = "";
+    for (let i = 0; i <= 3; i++) {
+      const v = mn + (mx - mn) * i / 3, yy = y(v);
+      g += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="var(--grid)"/><text x="${L - 6}" y="${yy + 3}" text-anchor="end">${nf(v, Math.abs(mx - mn) < 10 ? 1 : 0)}</text>`;
+    }
+    const ticks = [0, Math.floor(fechas.length / 2), fechas.length - 1];
+    ticks.forEach(i => { if (fechas[i]) g += `<text x="${xi(fechas[i])}" y="${H - 4}" text-anchor="${i === 0 ? "start" : i === fechas.length - 1 ? "end" : "middle"}">${fmes(fechas[i])}</text>`; });
+    if (opt.base100) g += `<line x1="${L}" x2="${W - R}" y1="${y(100)}" y2="${y(100)}" stroke="var(--muted)" stroke-dasharray="3 3" opacity=".6"/>`;
+    series.forEach(s => {
+      const d = s.pts.filter(p => p[1] != null).map((p, i) => `${i ? "L" : "M"}${xi(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join("");
+      g += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="1.8"/>`;
+    });
+    const leg = series.length > 1 || opt.leyenda ? `<div class="legend">${series.map(s => `<span><i style="border-color:${s.color}"></i>${esc(s.nombre)}</span>`).join("")}</div>` : "";
+    return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opt.titulo || "Gráfico")}">${g}</svg></div>${leg}`;
+  }
+  const base100 = pts => { const b = pts.find(p => p[1] != null); return b ? pts.map(p => [p[0], p[1] == null ? null : p[1] / b[1] * 100]) : pts; };
+
+  // ------------------------------------------------------------------ vista general
+  function refs() {
+    const R = D.referencias || {};
+    const orden = ["dxy", "vix", "ust10", "embi_latam", "embi_em", "oro", "brent", "soja"];
+    const card = k => {
+      const r = R[k]; if (!r) return "";
+      const inv = k.startsWith("embi") || k === "vix";   // en riesgo y volatilidad, bajar es bueno
+      const c = v => v == null ? "" : cls(inv ? -v : v);
+      const esTasa = k === "ust10" && r.d_pb !== undefined;
+      const dTxt = esTasa ? pb(r.d_pb) + " pb" : pct(r.d), yTxt = esTasa ? pb(r.ytd_pb) + " pb" : pct(r.ytd);
+      return `<div class="ref"><span class="k">${esc(r.nombre)}</span><span class="v">${nf(r.valor, k.startsWith("embi") ? 0 : k === "ust10" ? 2 : r.valor > 1000 ? 0 : 2)}${k === "ust10" ? "%" : ""}</span>
+        <span class="vs"><span>día <b class="${c(esTasa ? r.d_pb : r.d)}">${dTxt}</b></span><span>año <b class="${c(esTasa ? r.ytd_pb : r.ytd)}">${yTxt}</b></span></span></div>`;
+    };
+    return `<section class="sec"><div class="sec-head"><h2>Referencias globales</h2><small>Dólar, volatilidad, tasa de EE.UU., riesgo emergente y materias primas · variación del día y desde el 1 de enero</small></div>
+      <div class="refs">${orden.map(card).join("")}</div></section>`;
+  }
+
+  function ranking() {
+    const xs = D.paises.filter(x => x.puntaje != null).sort((a, b) => a.ranking - b.ranking);
+    const sin = D.paises.filter(x => x.puntaje == null);
+    const bloq = (x, b) => { const v = x.bloques[b] && x.bloques[b].puntaje; return v == null ? `<span class="b muted">—</span>` : `<span class="b z${zScore(v)}">${nf(v, 0)}</span>`; };
+    const filas = xs.map(x => {
+      const z = zScore(x.puntaje), c = x.calificacion || {};
+      return `<div class="rk" tabindex="0" role="link" data-p="${x.id}"><span class="pos">${x.ranking}</span>
+        <span class="nm">${esc(x.nombre)}${x.principal ? "" : "<small>ref.</small>"}</span>
+        <span class="track"><i style="width:${x.puntaje}%;background:${ZCOL[z]}"></i></span>
+        <span class="sc z${z}">${nf(x.puntaje, 0)}</span>
+        ${Object.keys(BLOQ).map(b => bloq(x, b)).join("")}
+        <span class="cal">${esc([c.sp, c.moodys, c.fitch].filter(Boolean).join(" · "))}</span></div>`;
+    }).join("");
+    return `<section class="sec"><div class="sec-head"><h2>Ranking de confianza</h2><small>Puntaje 0–100: dónde queda cada país contra los otros 12, ponderado por bloque (${Object.entries(D.pesos).map(([b, w]) => BLOQ[b].toLowerCase() + " " + w + "%").join(", ")}). Tocá un país para ver su ficha.</small></div>
+      <div class="card"><div class="rank">
+        <div class="rk h"><span>#</span><span>País</span><span>Puntaje</span><span></span>${Object.values(BLOQ).map(b => `<span class="b" title="${esc(b)}">${esc(b.split(" ")[0])}</span>`).join("")}<span class="cal">S&amp;P · Moody's · Fitch</span></div>
+        ${filas}</div>
+        ${sin.length ? `<p class="note">Sin puntaje por falta de datos: ${sin.map(x => esc(x.nombre)).join(", ")}.</p>` : ""}
+        <p class="note">ref. = país de referencia (no está en la lista principal). El ranking compara posiciones relativas: un país puede estar arriba y tener igual algún semáforo en rojo.</p></div></section>`;
+  }
+
+  const ORDEN_GRUPOS = [["LatAm", "LatAm"], ["Desarrollados", "Desarrollados"], ["Asia", null]];
+
+  function filaMediana(g, cols) {
+    const M = D.medianas[g] || {};
+    return `<tr class="med"><td>Mediana ${g === "LatAm" ? "América Latina" : g === "Desarrollados" ? "desarrollados" : g === "Emergentes" ? "emergentes (LatAm + Tailandia)" : "13 países"}</td>${cols.map(c => c.med ? `<td>${c.med(M)}</td>` : "<td></td>").join("")}</tr>`;
+  }
+
+  function colsFund() {
+    return [
+      { h: "Puntaje", f: x => x.puntaje == null ? `<td class="na">—</td>` : `<td><span class="cz z${zScore(x.puntaje)}"><i class="dot"></i><span>${nf(x.puntaje, 0)}</span></span><span class="sub">#${x.ranking}</span></td>` },
+      { h: "Calif.", f: x => { const c = x.calificacion || {}; return celdaZ(x, "calificacion", esc(c.sp || c.fitch || "—")) .replace("</td>", `<span class="sub">${esc(c.moodys || "")}</span></td>`); }, med: M => nf(M.calificacion, 1) },
+      { h: "Riesgo país / spread (pb)", f: x => { const r = x.riesgo; if (!r) return `<td class="na">—</td>`; return celdaZ(x, "riesgo", nf(r.valor, 0)).replace("</td>", `<span class="sub">${esc(r.tipo === "EMBI" ? "EMBI" : r.tipo.startsWith("Spread") ? (r.tipo.includes("Bund") ? "vs Bund" : "vs Tesoro") : r.tipo)}</span></td>`); }, med: M => nf(M.riesgo, 0) },
+      { h: "Reservas (US$ mm)", f: x => x.reservas ? `<td>${usdmm(x.reservas.valor)}<span class="sub">${esc(x.reservas.periodo || fd(x.reservas.fecha))}</span></td>` : `<td class="na">—</td>` },
+      { h: "Reservas / PBI", f: x => x.moneda_reserva ? `<td class="na" title="Emite o comparte una moneda de reserva">n/a</td>` : celdaZ(x, "reservas_pbi", indVal("reservas_pbi", x.ind.reservas_pbi.valor)), med: M => indVal("reservas_pbi", M.reservas_pbi) },
+      { h: "Deuda CP / reservas", f: x => x.moneda_reserva ? `<td class="na">n/a</td>` : celdaZ(x, "deuda_cp_reservas", indVal("deuda_cp_reservas", x.ind.deuda_cp_reservas.valor)).replace("</td>", x.deuda_cp_reservas ? `<span class="sub">${esc(x.deuda_cp_reservas.anio)}</span></td>` : "</td>"), med: M => indVal("deuda_cp_reservas", M.deuda_cp_reservas) },
+      { h: "Cuenta corriente / PBI", f: x => celdaZ(x, "cta_cte", indVal("cta_cte", x.cta_cte)), med: M => indVal("cta_cte", M.cta_cte) },
+      { h: "Deuda pública / PBI", f: x => celdaZ(x, "deuda_pbi", indVal("deuda_pbi", x.deuda_pbi)), med: M => indVal("deuda_pbi", M.deuda_pbi) },
+      { h: "Resultado fiscal / PBI", f: x => celdaZ(x, "res_fiscal", indVal("res_fiscal", x.res_fiscal)), med: M => indVal("res_fiscal", M.res_fiscal) },
+      { h: "Resultado primario / PBI", f: x => celdaZ(x, "res_primario", indVal("res_primario", x.res_primario)), med: M => indVal("res_primario", M.res_primario) },
+      { h: "Inflación interanual", f: x => { const i = x.inflacion; return celdaZ(x, "inflacion", indVal("inflacion", i && i.interanual)).replace("</td>", i ? `<span class="sub">${esc(fmes(i.mes))}</span></td>` : "</td>"); }, med: M => indVal("inflacion", M.inflacion) },
+      { h: "Inflación mensual", f: x => x.inflacion && x.inflacion.mensual != null ? `<td>${nf(x.inflacion.mensual, 1)}%</td>` : `<td class="na">—</td>` },
+      { h: "Tasa de referencia", f: x => x.tasa ? `<td title="${esc(x.tasa.nombre)}">${nf(x.tasa.valor, 2)}%<span class="sub">${esc(x.id === "AR" ? "TAMAR" : fd(x.tasa.fecha))}</span></td>` : `<td class="na">—</td>` },
+      { h: "Tasa real", f: x => celdaZ(x, "tasa_real", indVal("tasa_real", x.tasa_real)), med: M => indVal("tasa_real", M.tasa_real) },
+      { h: "Desempleo", f: x => celdaZ(x, "desempleo", indVal("desempleo", x.desempleo && x.desempleo.valor)).replace("</td>", x.desempleo ? `<span class="sub">${esc(x.desempleo.periodo || "")}</span></td>` : "</td>"), med: M => indVal("desempleo", M.desempleo) },
+      { h: "Crecimiento PBI", f: x => celdaZ(x, "crecimiento", indVal("crecimiento", x.crecimiento)), med: M => indVal("crecimiento", M.crecimiento) },
+      { h: "PBI (US$ miles de mill.)", f: x => `<td>${usdbn(x.pbi_usd)}</td>` },
+    ];
+  }
+
+  function colsMerc() {
+    const v = (o, k) => o && o[k] != null ? `<td class="${cls(o[k])}">${pct(o[k])}</td>` : `<td class="na">—</td>`;
+    const vm = (k, pref) => M => pct(M[pref + "_" + k]);
+    return [
+      { h: "Moneda por US$", f: x => x.fx ? `<td>${nf(x.fx.valor, x.moneda === "EUR" ? 4 : x.fx.valor > 100 ? 1 : 3)}<span class="sub">${esc(x.moneda)}${x.id === "AR" ? " · Yahoo" : ""}</span></td>` : `<td class="na">${x.id === "US" ? "base" : "—"}</td>` },
+      { h: "Moneda día", f: x => v(x.fx, "d"), med: vm("d", "fx") },
+      { h: "Semana", f: x => v(x.fx, "s"), med: vm("s", "fx") },
+      { h: "Mes", f: x => v(x.fx, "m"), med: vm("m", "fx") },
+      { h: "Desde enero", f: x => v(x.fx, "ytd"), med: vm("ytd", "fx") },
+      { h: "12 meses", f: x => v(x.fx, "a12"), med: vm("a12", "fx") },
+      { h: "Volat. 3m", f: x => celdaZ(x, "vol_fx", indVal("vol_fx", x.fx && x.fx.vol3m)), med: M => indVal("vol_fx", M.vol_fx) },
+      { h: "Índice", f: x => x.indice ? `<td class="txt">${esc(x.indice.nombre)}</td>` : `<td class="na txt">Sin índice representativo</td>` },
+      { h: "En US$ día", f: x => v(x.indice && x.indice.usd, "d"), med: vm("d", "indice_usd") },
+      { h: "Semana", f: x => v(x.indice && x.indice.usd, "s"), med: vm("s", "indice_usd") },
+      { h: "Mes", f: x => v(x.indice && x.indice.usd, "m"), med: vm("m", "indice_usd") },
+      { h: "Desde enero", f: x => v(x.indice && x.indice.usd, "ytd"), med: vm("ytd", "indice_usd") },
+      { h: "12 meses", f: x => celdaZ(x, "indice_usd", pct(x.indice && x.indice.usd && x.indice.usd.a12)), med: vm("a12", "indice_usd") },
+      { h: "En moneda local, desde enero", f: x => v(x.indice && x.indice.local, "ytd") },
+      { h: "Bono 10 años", f: x => x.bono10 ? `<td>${nf(x.bono10.valor, 2)}%<span class="sub">día ${pb(x.bono10.d_pb)} pb</span></td>` : `<td class="na">—</td>` },
+      { h: "Riesgo país (pb)", f: x => x.riesgo ? `<td>${nf(x.riesgo.valor, 0)}<span class="sub">día ${pb(x.riesgo.d_pb)} · año ${pb(x.riesgo.ytd_pb)}</span></td>` : `<td class="na">—</td>`, med: M => nf(M.riesgo, 0) },
+    ];
+  }
+
+  function tabla() {
+    const cols = vista === "fund" ? colsFund() : colsMerc();
+    let rows = "";
+    ORDEN_GRUPOS.forEach(([g, gm]) => {
+      const xs = D.paises.filter(x => x.grupo === g).sort((a, b) => (b.principal - a.principal) || ((a.ranking || 99) - (b.ranking || 99)));
+      rows += `<tr class="grp"><td colspan="${cols.length + 1}">${esc(GRP[g])}</td></tr>`;
+      rows += xs.map(x => `<tr class="clk${x.principal ? "" : " esref"}" data-p="${x.id}"><td><span class="n">${esc(x.nombre)}</span>${x.principal ? "" : `<span class="sub">referencia</span>`}</td>${cols.map(c => c.f(x)).join("")}</tr>`).join("");
+      if (gm) rows += filaMediana(gm, cols);
+    });
+    rows += filaMediana("Emergentes", cols) + filaMediana("Todos", cols);
+    return `<table class="t" id="tablaPaises"><thead><tr><th>País</th>${cols.map(c => `<th>${esc(c.h)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>`;
+  }
+
+  function general() {
+    return refs() + ranking() + `<section class="sec"><div class="sec-head"><h2>Comparativo</h2>
+      <div class="seg" role="group" aria-label="Vista"><button type="button" data-v="fund" aria-pressed="${vista === "fund"}">Fundamentos</button><button type="button" data-v="merc" aria-pressed="${vista === "merc"}">Mercado</button></div></div>
+      <div class="scroll">${tabla()}</div>
+      <p class="note">Punto de color = semáforo del indicador (verde bien, amarillo atención, naranja débil, rojo mal; umbrales en «Cómo se arma»). Las filas en cursiva son medianas del grupo. Fiscal, deuda, cuenta corriente y crecimiento: estimación del FMI para ${new Date().getFullYear()} (WEO ${esc(fmes(D.weo_publicado) || "")}). Tocá una fila para ver la ficha del país.</p></section>`;
+  }
+
+  // ------------------------------------------------------------------ ficha de un país
+  function ficha(x) {
+    const g = x.grupo === "Asia" ? "Emergentes" : x.grupo;
+    const M = D.medianas[g] || {};
+    const c = x.calificacion || {};
+    const z = zScore(x.puntaje);
+    const r = x.riesgo, fx = x.fx;
+    const kpi = (k, v, d, sem) => `<div class="kpi"><span class="k">${k}</span><span class="v">${sem == null ? v : semTxt(sem, v)}</span><span class="d">${d || ""}</span></div>`;
+
+    let h = `<p><a href="#" data-p="">← Todos los países</a></p>
+      <section class="sec"><div class="ficha-top"><div><div class="muted" style="font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700">${esc(GRP[x.grupo])}${x.principal ? "" : " · país de referencia"}</div>
+        <h2 style="font-size:30px">${esc(x.nombre)}</h2></div>
+        <div style="text-align:right"><div class="muted" style="font-size:12px">Puntaje de confianza</div><div class="big z${z ?? "n"}">${x.puntaje == null ? "—" : nf(x.puntaje, 0)}<span class="muted" style="font-size:14px"> /100</span></div>
+        <div class="muted" style="font-size:12.5px">${x.ranking ? `Puesto ${x.ranking} de ${D.paises.filter(y => y.puntaje != null).length}` : ""}</div></div></div>
+        <div class="cal3"><div>S&amp;P<b>${esc(c.sp || "—")}</b> <span class="muted">${esc(c.sp_persp || "")}</span></div><div>Moody's<b>${esc(c.moodys || "—")}</b> <span class="muted">${esc(c.moodys_persp || "")}</span></div><div>Fitch<b>${esc(c.fitch || "—")}</b> <span class="muted">${esc(c.fitch_persp || "")}</span></div>
+          <div class="muted" style="background:none;border:0">${esc(c.ultimo_cambio || "")}</div></div></section>`;
+
+    // KPIs de mercado
+    h += `<section class="sec"><div class="sec-head"><h2>Hoy</h2><small>${esc(fd(D.actualizado))}</small></div><div class="kpis">`;
+    if (r) h += kpi(r.tipo === "EMBI" ? "Riesgo país (EMBI)" : esc(r.tipo), nf(r.valor, 0) + " pb", r.tipo === "EMBI" ? `día ${pb(r.d_pb)} · desde enero ${pb(r.ytd_pb)} · ${fd(r.fecha)}` : fd(r.fecha), x.ind.riesgo.sem);
+    else if (x.id === "UY") h += kpi("Riesgo país", "—", "Sin fuente automática (ver «Cómo se arma»)");
+    if (x.bono10) h += kpi("Bono a 10 años (moneda local)", nf(x.bono10.valor, 2) + "%", `día ${pb(x.bono10.d_pb)} pb · desde enero ${pb(x.bono10.ytd_pb)} pb`);
+    if (x.tasa) h += kpi(esc(x.tasa.nombre), nf(x.tasa.valor, 2) + "%", `${fd(x.tasa.fecha)} · tasa real ${x.tasa_real == null ? "—" : (x.tasa_real > 0 ? "+" : "") + nf(x.tasa_real, 1)} pp`, x.ind.tasa_real.sem);
+    if (x.inflacion) h += kpi("Inflación interanual", nf(x.inflacion.interanual, 1) + "%", `${fmes(x.inflacion.mes)} · mensual ${x.inflacion.mensual == null ? "—" : nf(x.inflacion.mensual, 1) + "%"}${x.inflacion.acum_anio != null ? " · acum. año " + nf(x.inflacion.acum_anio, 1) + "%" : ""}`, x.ind.inflacion.sem);
+    if (fx) h += kpi(`${esc(x.moneda)} por US$`, nf(fx.valor, x.moneda === "EUR" ? 4 : 2), `desde enero ${pct(fx.ytd)} · 12 meses ${pct(fx.a12)}`, x.ind.vol_fx.sem);
+    if (x.reservas) h += kpi("Reservas brutas", "US$ " + usdmm(x.reservas.valor) + " mm", `${esc(x.reservas.periodo || fd(x.reservas.fecha))} · ${x.reservas_pbi == null ? "" : nf(x.reservas_pbi, 1) + "% del PBI"}`);
+    if (x.desempleo) h += kpi("Desempleo", nf(x.desempleo.valor, 1) + "%", esc(x.desempleo.periodo || ""), x.ind.desempleo.sem);
+    h += `</div></section>`;
+
+    // Bloques con indicadores vs mediana
+    h += `<section class="sec"><div class="sec-head"><h2>Indicadores por bloque</h2><small>Valor del país, mediana de ${g === "LatAm" ? "América Latina" : g === "Desarrollados" ? "desarrollados" : "emergentes"} y puntaje del indicador (0–100)</small></div><div class="grid2">`;
+    Object.entries(BLOQ).forEach(([b, nombre]) => {
+      const bl = x.bloques[b] || {};
+      const ks = Object.keys(D.indicadores).filter(k => D.indicadores[k].bloque === b);
+      h += `<div class="card blk"><div class="hd"><h3>${esc(nombre)} <span class="muted" style="font-weight:400;font-size:12px">· peso ${bl.peso}%</span></h3><span class="s z${zScore(bl.puntaje) ?? "n"}">${bl.puntaje == null ? "—" : nf(bl.puntaje, 0)}</span></div>
+        <div class="rows"><div class="row h"><span>Indicador</span><span>País</span><span>Mediana</span><span>Pts.</span></div>
+        ${ks.map(k => { const i = x.ind[k] || {}; return `<div class="row" title="${esc(D.indicadores[k].texto)}"><span>${esc(D.indicadores[k].nombre)}</span><span class="v">${i.valor == null ? (x.moneda_reserva && ["reservas_pbi", "deuda_cp_reservas"].includes(k) ? "n/a" : "—") : semTxt(i.sem, indVal(k, i.valor))}</span><span class="m">${indVal(k, M[k])}</span><span class="p">${i.puntaje == null ? "—" : nf(i.puntaje, 0)}</span></div>`; }).join("")}
+        </div></div>`;
+    });
+    const info = ["desempleo", "crecimiento", "res_primario"];
+    h += `<div class="card blk"><div class="hd"><h3>Otros (no entran al ranking)</h3></div><div class="rows"><div class="row h"><span>Indicador</span><span>País</span><span>Mediana</span><span></span></div>
+      ${info.map(k => { const i = x.ind[k] || {}; return `<div class="row" title="${esc(D.indicadores[k].texto)}"><span>${esc(D.indicadores[k].nombre)}</span><span class="v">${i.valor == null ? "—" : semTxt(i.sem, indVal(k, i.valor))}</span><span class="m">${indVal(k, M[k])}</span><span></span></div>`; }).join("")}
+      ${x.tasa_empleo ? `<div class="row"><span>Tasa de empleo (ocupados / población 15+)</span><span class="v">${nf(x.tasa_empleo.valor, 1)}%</span><span class="m">${esc(x.tasa_empleo.anio)}</span><span></span></div>` : ""}
+      ${x.deuda_externa ? `<div class="row"><span>Deuda externa total (US$ mm)</span><span class="v">${usdmm(x.deuda_externa.valor)}</span><span class="m">${esc(x.deuda_externa.anio)}</span><span></span></div>` : ""}
+      </div></div></div></section>`;
+
+    // Argentina: todos los dólares
+    if (x.dolares) {
+      const ds = ["oficial", "mayorista", "mep", "ccl", "blue", "tarjeta"].filter(k => x.dolares[k]);
+      h += `<section class="sec"><div class="sec-head"><h2>Dólares</h2><small>Pesos por dólar (venta) · variaciones contra el cierre de cada fecha</small></div><div class="scroll"><table class="t"><thead><tr><th>Dólar</th><th>Valor</th><th>Brecha vs oficial</th><th>Día</th><th>Semana</th><th>Mes</th><th>Desde enero</th><th>12 meses</th></tr></thead><tbody>
+        ${ds.map(k => { const d = x.dolares[k]; const v = p => d[p] == null ? `<td class="na">—</td>` : `<td class="${cls(d[p])}">${pct(d[p])}</td>`; return `<tr><td class="txt"><b>${esc(d.nombre)}</b><span class="sub">${fd(d.fecha)}</span></td><td>$ ${nf(d.valor, 2)}</td><td>${d.brecha == null ? "—" : pct(d.brecha)}</td>${["d", "s", "m", "ytd", "a12"].map(v).join("")}</tr>`; }).join("")}
+        </tbody></table></div><p class="note">Fuente: dolarapi.com (dato del día) y argentinadatos.com (historia). Brecha: contra el oficial del BNA.</p></section>`;
+    }
+
+    // Moneda e índice: gráficos
+    h += `<section class="sec"><div class="sec-head"><h2>Moneda y bolsa</h2><small>Último año, datos semanales</small></div><div class="grid2">`;
+    if (fx && fx.serie && fx.serie.length) {
+      h += `<div class="card"><h3>${esc(x.moneda)} por dólar</h3>${linea([{ nombre: x.moneda + " por US$", color: "var(--s1)", pts: fx.serie }], { titulo: "Moneda" })}
+        <div class="rows"><div class="row h"><span>Variación</span><span>País</span><span>Mediana</span><span></span></div>
+        ${[["d", "Día"], ["s", "Semana"], ["m", "Mes"], ["ytd", "Desde enero"], ["a12", "12 meses"]].map(([k, n]) => `<div class="row"><span>${n}</span><span class="v ${cls(fx[k])}">${pct(fx[k])}</span><span class="m">${pct(M["fx_" + k])}</span><span></span></div>`).join("")}
+        <div class="row"><span>Volatilidad 3 meses (anualizada)</span><span class="v">${fx.vol3m == null ? "—" : nf(fx.vol3m, 1) + "%"}</span><span class="m">${indVal("vol_fx", M.vol_fx)}</span><span></span></div></div>
+        <p class="note">Suba = la moneda se deprecia (hacen falta más unidades por dólar).${x.moneda === "EUR" ? " Para el euro se muestra euros por dólar, para que se lea igual que el resto." : ""}</p></div>`;
+    }
+    if (x.indice) {
+      const ix = x.indice;
+      h += `<div class="card"><h3>${esc(ix.nombre)}</h3>${linea([{ nombre: "En US$", color: "var(--s1)", pts: base100(ix.usd.serie || []) }, { nombre: "En moneda local", color: "var(--s2)", pts: base100(ix.local.serie || []) }], { base100: true, titulo: "Índice base 100" })}
+        <div class="rows"><div class="row h"><span>Variación</span><span>En US$</span><span>Local</span><span></span></div>
+        ${[["d", "Día"], ["s", "Semana"], ["m", "Mes"], ["ytd", "Desde enero"], ["a12", "12 meses"]].map(([k, n]) => `<div class="row"><span>${n}</span><span class="v ${cls(ix.usd[k])}">${pct(ix.usd[k])}</span><span class="m ${cls(ix.local[k])}">${pct(ix.local[k])}</span><span></span></div>`).join("")}
+        </div><p class="note">Base 100 hace un año. ${esc(ix.nota || "")} Fuente: ${esc(ix.fuente || "")}.</p></div>`;
+    } else if (x.id === "UY") {
+      h += `<div class="card"><h3>Bolsa</h3><p class="note">Uruguay no tiene un índice bursátil representativo: la bolsa local opera casi solo bonos.</p></div>`;
+    }
+    if (r && r.serie && r.serie.length) {
+      h += `<div class="card"><h3>Riesgo país (EMBI)</h3>${linea([{ nombre: "EMBI " + x.nombre, color: "var(--s1)", pts: r.serie }], { titulo: "Riesgo país" })}<p class="note">${esc(r.fuente)}</p></div>`;
+    }
+    if (x.reservas && x.reservas.serie && x.reservas.serie.length) {
+      const s = x.reservas.serie; const sem = []; let u = null;
+      s.forEach(p => { const k = p[0].slice(0, 8) + (p[0].slice(8) < "16" ? "a" : "b"); if (k !== u) { sem.push([p[0], p[1]]); u = k; } else sem[sem.length - 1] = [p[0], p[1]]; });
+      h += `<div class="card"><h3>Reservas brutas del BCRA</h3>${linea([{ nombre: "US$ millones", color: "var(--s1)", pts: sem }], { titulo: "Reservas" })}<p class="note">Fuente: BCRA, dato diario en millones de dólares. Reservas netas (metodología FMI y de consultoras): próxima entrega.</p></div>`;
+    }
+    h += `</div></section>`;
+
+    // Macro anual del FMI
+    const W = x.weo || {}; const Dt = W.datos || {};
+    const anios = Object.keys(Dt.NGDPD || {}).sort();
+    const real = W.ultimo_real || {};
+    const filasW = [["NGDPD", "PBI (US$ miles de millones)", v => nf(v / 1e9, 1)], ["NGDP_RPCH", "Crecimiento real", v => pct(v)], ["NGDPDPC", "PBI por habitante (US$)", v => nf(v, 0)],
+      ["PCPIPCH", "Inflación promedio del año", v => nf(v, 1) + "%"], ["PCPIEPCH", "Inflación fin de año (dic/dic)", v => nf(v, 1) + "%"], ["LUR", "Desempleo", v => nf(v, 1) + "%"],
+      ["GGXWDG_NGDP", "Deuda pública / PBI", v => nf(v, 1) + "%"], ["GGXCNL_NGDP", "Resultado fiscal / PBI", v => pct(v)], ["GGXONLB_NGDP", "Resultado primario / PBI", v => pct(v)],
+      ["BCA_NGDPD", "Cuenta corriente / PBI", v => pct(v)], ["LP", "Población (millones)", v => nf(v / 1e6, 1)]];
+    if (anios.length) {
+      h += `<section class="sec"><div class="sec-head"><h2>Macroeconomía (FMI)</h2><small>Perspectivas de la Economía Mundial ${esc(fmes(W.publicado))} · «e» = estimación o proyección del FMI</small></div><div class="scroll"><table class="t"><thead><tr><th>Indicador</th>${anios.map(a => `<th>${a}</th>`).join("")}</tr></thead><tbody>
+        ${filasW.map(([k, n, f]) => `<tr><td class="txt">${n}</td>${anios.map(a => { const v = (Dt[k] || {})[a]; const e = real[k] && +a > +real[k]; return `<td>${v == null ? "—" : f(v) + (e ? "e" : "")}</td>`; }).join("")}</tr>`).join("")}
+        </tbody></table></div></section>`;
+    }
+
+    // Deuda (próxima entrega)
+    h += `<section class="sec"><div class="sec-head"><h2>Deuda y vencimientos</h2></div><div class="card"><p class="note">${x.id === "AR"
+      ? "Próxima entrega: stock de deuda por moneda (pesos CER, tasa fija, TAMAR, dollar-linked y dólares), por legislación (Bonares y Globales), por acreedor (privados, FMI, BID, Banco Mundial, CAF, Club de París y sector público), calendario de vencimientos mes por mes de los próximos 12 meses y totales de los 3 años siguientes, reservas netas (FMI y consultoras) y tasas de los bonos."
+      : "Próxima entrega: deuda separada por moneda (local, US$, euro, otras) y por legislación (local o internacional), con los vencimientos de los próximos 12 meses y de los 3 años siguientes."}</p></div></section>`;
+
+    if (x.avisos && x.avisos.length) h += `<p class="note">Avisos: ${x.avisos.map(esc).join(" · ")}</p>`;
+    return h;
+  }
+
+  // ------------------------------------------------------------------ metodología
+  function metodo() {
+    const I = D.indicadores;
+    const u = (k, i) => { const d = I[k]; const t = d.umbrales[i]; return (d.unidad === "pb" ? nf(t, 0) : nf(t, k === "calificacion" ? 0 : 0)) + (d.unidad === "%" ? "%" : d.unidad === "pp" ? " pp" : d.unidad === "pb" ? " pb" : ""); };
+    const um = k => {
+      const d = I[k];
+      if (k === "tasa_real") return "Verde: entre 0 y +4 pp · amarillo: −2 a 0 o +4 a +6 · naranja: −6 a −2 o +6 a +10 · rojo: más lejos";
+      if (k === "inflacion") return `Verde ≤ ${u(k, 0)} · amarillo ≤ ${u(k, 1)} · naranja ≤ ${u(k, 2)} · rojo más (la deflación también resta)`;
+      if (k === "calificacion") return "Verde: A- o más · amarillo: grado de inversión (BBB-/BBB+) · naranja: BB · rojo: B o menos";
+      return d.mejor === "alto" ? `Verde ≥ ${u(k, 0)} · amarillo ≥ ${u(k, 1)} · naranja ≥ ${u(k, 2)} · rojo menos` : `Verde ≤ ${u(k, 0)} · amarillo ≤ ${u(k, 1)} · naranja ≤ ${u(k, 2)} · rojo más`;
+    };
+    const filas = Object.entries(I).map(([k, d]) => `<tr><td><b>${esc(d.nombre)}</b></td><td>${d.bloque ? esc(BLOQ[d.bloque]) : "informativo"}</td><td>${esc(d.texto)}</td><td>${esc(um(k))}</td></tr>`).join("");
+    return `<p><b>Puntaje y ranking.</b> En cada indicador los 13 países se ordenan del mejor al peor: el mejor saca 100, el peor 0 y el resto queda en proporción a su posición. El puntaje de cada bloque es el promedio de sus indicadores, y el total pondera los bloques: ${Object.entries(D.pesos).map(([b, w]) => BLOQ[b] + " " + w + "%").join(", ")}. Si a un país le falta un dato, se usa el resto del bloque. Las reservas no cuentan para EE.UU. y la zona euro (emiten o comparten una moneda de reserva).</p>
+      <p><b>Semáforos.</b> Son absolutos (no dependen de los otros países): un país puede salir arriba en el ranking y tener igual un indicador en rojo.</p>
+      <div style="overflow-x:auto"><table><thead><tr><th>Indicador</th><th>Bloque</th><th>Qué mide</th><th>Umbrales</th></tr></thead><tbody>${filas}</tbody></table></div>
+      <p><b>Fuentes.</b> FMI: Perspectivas de la Economía Mundial (PBI, deuda, resultado fiscal, cuenta corriente; año en curso estimado), índices de precios al consumidor mensuales y reservas trimestrales. OIT: desempleo. Banco Mundial: deuda externa de corto plazo, deuda externa total y tasa de empleo (anuales). BIS: tasas de política monetaria. BCRA: reservas diarias y TAMAR. EMBI de JP Morgan publicado por el Banco Central de Reserva del Perú. Bonos a 10 años: CNBC. Monedas, índices, DXY, VIX, oro, Brent y soja: Yahoo Finance. Dólares de Argentina: dolarapi.com y argentinadatos.com. Calificaciones: carga manual (verificadas al ${esc(fd(D.calificaciones_verificadas))}).</p>
+      <p><b>Para tener en cuenta.</b> El riesgo país de España e Italia es la diferencia de su bono a 10 años contra el alemán; el de Japón, Tailandia y Alemania, contra el Tesoro de EE.UU. Esos bonos son en moneda local, así que la comparación mezcla riesgo de crédito con diferencias de inflación y de moneda (por eso Japón da negativo): se muestra como dato, pero no entra al puntaje. Uruguay: el BCRP no publica su EMBI y no hay otra fuente pública con datos diarios; se puede cargar a mano. Chile, Perú y Tailandia: Yahoo no publica sus índices, se usan los ETF de MSCI en dólares (el valor en moneda local es aproximado). Las variaciones «desde enero» son contra el último cierre del año anterior, para todos los países (sin años fiscales).</p>
+      <p><b>Actualización.</b> Monedas, bolsas, riesgo país y bonos: cada 15 minutos en horario de mercado, junto con el resto del tablero, o a pedido con «Actualizar mercados». Datos macro: una vez por día (cambian una vez por mes, trimestre o semestre). Cada dato muestra su fecha. No constituye asesoramiento financiero.</p>`;
+  }
+
+  // ------------------------------------------------------------------ render y navegación
+  function render() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const x = D.paises.find(p => p.id === id);
+    $("#main").innerHTML = x ? ficha(x) : general();
+    $("#titulo").textContent = x ? `${x.nombre} · confianza` : "Confianza de países";
+    document.title = (x ? x.nombre : "Países") + " · Tablero de Mercados";
+    if (x) window.scrollTo(0, 0);
+  }
+  $("#main").addEventListener("click", e => {
+    const b = e.target.closest("[data-v]");
+    if (b) { vista = b.dataset.v; render(); return; }
+    const p = e.target.closest("[data-p]");
+    if (p) { e.preventDefault(); location.hash = p.dataset.p ? "#" + p.dataset.p : ""; if (!p.dataset.p) history.replaceState(null, "", location.pathname); render(); }
+  });
+  $("#main").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".rk[data-p]")) { e.preventDefault(); e.target.click(); } });
+  window.addEventListener("hashchange", render);
+
+  function aviso(html, ok) { const b = $("#banner"); b.hidden = false; b.className = "banner" + (ok ? " ok" : ""); b.innerHTML = html; }
+
+  function pintar() {
+    $("#txtFecha").innerHTML = `Mercados al <b>${esc(fd(D.actualizado))} ${esc((D.actualizado || "").slice(11, 16))}</b> · datos macro al ${esc(fd(D.macro_actualizado))}. Cada dato indica su fecha.`;
+    const av = D.avisos || [];
+    $("#avisos").hidden = !av.length;
+    $("#avisosList").innerHTML = av.map(a => `<li>${esc(a)}</li>`).join("");
+    $("#metodoBody").innerHTML = metodo();
+    render();
+  }
+
+  async function cargar() {
+    try {
+      const r = await fetch("data/paises/actual.json?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status);
+      D = await r.json();
+      pintar();
+    } catch (e) {
+      $("#txtFecha").textContent = "";
+      $("#main").innerHTML = `<div class="banner">Todavía no hay datos de países: se generan en la próxima actualización del tablero.</div>`;
+    }
+  }
+
+  // Exportar
+  $("#btnXls").addEventListener("click", async () => {
+    const X = window.Exportar; if (!X || !D) return;
+    const btn = $("#btnXls"); btn.disabled = true;
+    const v0 = vista, h0 = location.hash;
+    try {
+      const hojas = [];
+      if (h0) { history.replaceState(null, "", location.pathname); }
+      for (const v of ["fund", "merc"]) {
+        vista = v; render();
+        hojas.push({ nombre: v === "fund" ? "Fundamentos" : "Mercado", filas: X.tabla($("#tablaPaises"), `Confianza de países · ${v === "fund" ? "fundamentos" : "mercado"} · ${fd(D.actualizado)}`) });
+      }
+      const rk = [["Puesto", "País", "Puntaje", ...Object.values(BLOQ), "S&P", "Moody's", "Fitch"]].concat(
+        D.paises.filter(x => x.puntaje != null).sort((a, b) => a.ranking - b.ranking).map(x => [x.ranking, x.nombre, x.puntaje, ...Object.keys(BLOQ).map(b => x.bloques[b].puntaje), x.calificacion.sp || "", x.calificacion.moodys || "", x.calificacion.fitch || ""]));
+      hojas.unshift({ nombre: "Ranking", filas: rk });
+      await X.excel(`Paises_${X.hoy()}.xlsx`, hojas);
+    } catch (e) { aviso(esc(e.message), false); }
+    finally { vista = v0; if (h0) location.hash = h0; render(); btn.disabled = false; }
+  });
+  $("#btnPdf").addEventListener("click", () => {
+    const d = new Date();
+    $("#emitido").textContent = "Emitido el " + d.toLocaleString("es-AR");
+    window.Exportar.pdf(`Paises ${String(d.getDate()).padStart(2, "0")}-${String(d.getMonth() + 1).padStart(2, "0")}-${d.getFullYear()}`);
+  });
+
+  if (window.ActualizarPrecios) ActualizarPrecios.init({
+    boton: $("#btnPrecios"), desde: "Países", base: "", archivo: "data/paises/actual.json", demora: "2 a 4 minutos", intentos: 22,
+    actual: () => D && D.actualizado, aviso,
+    listo: async () => { await cargar(); aviso("Listo: cotizaciones actualizadas.", true); setTimeout(() => { $("#banner").hidden = true; }, 8000); }
+  });
+
+  cargar();
+  setInterval(cargar, 10 * 60 * 1000);
+})();
+</script>
+</body>
+</html>

@@ -19,12 +19,18 @@ if len(out) > 100:
                "cierres": out}, open("data/paises/merval_sp.json", "w"), ensure_ascii=False, separators=(",", ":"))
     print("guardado", len(out))
 
-# Tasas de interés del FMI para Uruguay (para encontrar la tasa de política)
-r = requests.get("https://api.imf.org/external/sdmx/2.1/data/IMF.STA,MFS_IR/URY..M?startPeriod=2026-01",
-                 headers={"User-Agent": "Mozilla/5.0 (Tablero de Mercados)", "Accept": "application/vnd.sdmx.data+csv;version=1.0.0"}, timeout=120)
-rows = list(csv.DictReader(io.StringIO(r.text)))
-ult = {}
-for x in rows:
-    ult[x["INDICATOR"]] = (x["TIME_PERIOD"], x["OBS_VALUE"], (x.get("SERIES_NAME") or "")[:120])
-for k, v in sorted(ult.items()):
-    print("MFS_IR URY", k, v)
+# Fuentes alternativas para la historia del S&P Merval
+for u in ["https://stooq.com/q/d/l/?s=^mrv&i=d", "https://stooq.com/q/d/l/?s=^merv&i=d", "https://stooq.pl/q/d/l/?s=^mrv&i=d"]:
+    try:
+        r = requests.get(u, headers={"User-Agent": "Mozilla/5.0 (Tablero de Mercados)"}, timeout=60)
+        print("STOOQ", u, r.status_code, len(r.text), r.text[:200].replace("\n", " | "), "...", r.text[-200:].replace("\n", " | "))
+        filas = list(csv.DictReader(io.StringIO(r.text)))
+        c = {f["Date"]: round(float(f["Close"]), 2) for f in filas if f.get("Date", "") >= "2024-09-01" and f.get("Close")}
+        if len(c) > len(out):
+            out = c
+    except Exception as e:
+        print("STOOQ", u, "error", e)
+if len(out) > 100:
+    json.dump({"_nota": "Cierres del S&P Merval hasta el 16/10/2026, último día del índice. Carga única: base del empalme con el MSCI Merval.",
+               "cierres": {d: v for d, v in sorted(out.items()) if d <= "2026-10-16"}}, open("data/paises/merval_sp.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    print("guardado", len(out))
