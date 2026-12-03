@@ -24,5 +24,8 @@ https://www.rava.com/cotizaciones/historico/merval/2026/07 22
 https://www.rava.com/cotizaciones/historico/merval/2026/08 20
 https://www.rava.com/cotizaciones/historico/merval/2026/09 22
 https://www.rava.com/cotizaciones/historico/merval/2026/10 error no se encontró la tabla de cierres en https://www.rava.com/cotizaciones/historico/merval/2026/10 (HTTP 200, 22552 bytes)
-total 511 2024-09-02 2026-09-30
+https://www.rava.com/cotizaciones/historico/merval/2026/10/02 10 [('2026-10-01', 2758840.0), ('2026-10-02', 2767660.0)]
+https://www.rava.com/cotizaciones/historico/merval/2026/10/09 10 [('2026-10-08', 2832470.0), ('2026-10-09', 2828030.0)]
+https://www.rava.com/cotizaciones/historico/merval/2026/10/16 error no se encontró la tabla de cierres en https://www.rava.com/cotizaciones/historico/merval/2026/10/16 (HTTP 200, 22209 bytes)
+total 518 2024-09-02 2026-10-09
 guardado
