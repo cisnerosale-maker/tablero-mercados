@@ -468,8 +468,16 @@ def bases_dolares_ar(avisos):
     return out
 
 
+def riesgo_ar_hist(avisos):
+    """Historia diaria del riesgo país argentino (EMBI de JP Morgan, vía argentinadatos.com)."""
+    r = get("https://api.argentinadatos.com/v1/finanzas/indices/riesgo-pais", timeout=60)
+    desde = (ahora().date() - dt.timedelta(days=400)).isoformat()
+    pts = sorted((x["fecha"][:10], num(x.get("valor"))) for x in r.json() if x.get("fecha"))
+    return [[d, v] for d, v in pts if d >= desde and v]
+
+
 def actualizar_macro(macro: dict, avisos: list):
-    pasos = [("weo", macro_weo), ("inflacion", macro_cpi), ("desempleo", macro_desempleo), ("reservas", macro_reservas),
+    pasos = [("riesgo_ar", riesgo_ar_hist), ("weo", macro_weo), ("inflacion", macro_cpi), ("desempleo", macro_desempleo), ("reservas", macro_reservas),
              ("bm", macro_banco_mundial), ("tasas", macro_bis), ("bcra", macro_bcra), ("dolares_ar", bases_dolares_ar)]
     for clave, fn in pasos:
         try:
@@ -708,10 +716,14 @@ def armar(macro: dict, yh: dict, bonos: dict, embi: dict, avisos: list) -> dict:
         r = None
         if p.get("embi"):
             pts = embi.get(p["embi"], [])
+            if p["id"] == "AR":
+                serie_ar = {d: v for d, v in macro.get("riesgo_ar", [])}
+                serie_ar.update(cargar(HIST_TABLERO, {}).get("riesgo_ar", {}))
+                pts = sorted(serie_ar.items()) or pts
             if p["id"] == "AR" and tab.get("riesgo_ar", {}).get("valor"):
                 act = tab["riesgo_ar"]
                 v = variaciones(pts, 0, act["valor"], act["fecha"]) if pts else {"valor": act["valor"], "fecha": act["fecha"]}
-                fuente = "EMBI JP Morgan (Rava / argentinadatos; historia BCRP)"
+                fuente = "EMBI JP Morgan (Rava y argentinadatos.com)"
             elif pts:
                 v = variaciones(pts, 0)
                 fuente = "EMBI JP Morgan vía Banco Central de Reserva del Perú"
@@ -724,6 +736,10 @@ def armar(macro: dict, yh: dict, bonos: dict, embi: dict, avisos: list) -> dict:
                 if len(pts) > 1:
                     prev = [q for q in pts if q[0] < v["fecha"]]
                     r["d_pb"] = rnd(v["valor"] - prev[-1][1], 0) if prev else None
+                if (hoy - dt.date.fromisoformat(v["fecha"])).days > 10:
+                    r["viejo"] = True
+                    r["d_pb"] = None
+                    avis_p.append(f"Riesgo país: último dato publicado del {v['fecha']} (el BCRP no publica el EMBI diario desde entonces)")
         elif p["id"] == "UY":
             m = manual.get("riesgo_uy") or {}
             if m.get("valor") is not None:
@@ -888,6 +904,8 @@ def armar(macro: dict, yh: dict, bonos: dict, embi: dict, avisos: list) -> dict:
     for k, (cod, nombre) in EMBI_EXTRA.items():
         if embi.get(cod):
             refs["embi_" + k] = {"nombre": nombre, "unidad": "pb", **variaciones(embi[cod], 0)}
+            if (hoy - dt.date.fromisoformat(refs["embi_" + k]["fecha"])).days > 10:
+                refs["embi_" + k]["viejo"] = True
 
     return {
         "actualizado": ahora().isoformat(timespec="minutes"),
