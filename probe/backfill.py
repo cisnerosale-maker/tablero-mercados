@@ -1,34 +1,24 @@
-"""Carga única: cierres diarios del S&P Merval (sep-2024 a 16/10/2026) desde las páginas históricas mensuales de Rava.
-Yahoo dejó de devolver la historia del ^MERV cuando S&P dejó de calcular el índice."""
-import json
-import sys
-import time
+"""Prueba de fuentes de riesgo país (EMBI) para América Latina: Ipeadata y BCRP mensual."""
+import requests
 
-sys.path.insert(0, "scripts")
-import update_data as U  # noqa: E402
-
-out = {}
-meses = [(y, m) for y in (2024, 2025, 2026) for m in range(1, 13) if (2024, 9) <= (y, m) <= (2026, 10)]
-for y, m in meses:
-    url = f"https://www.rava.com/cotizaciones/historico/merval/{y}/{m:02d}"
+H = {"User-Agent": "Mozilla/5.0 (Tablero de Mercados; actualizacion automatica)"}
+try:
+    r = requests.get("http://www.ipeadata.gov.br/api/odata4/Metadados?$filter=contains(SERNOME,'EMBI')", headers=H, timeout=90)
+    print("IPEA meta", r.status_code)
+    for m in r.json().get("value", []):
+        print("IPEA", m.get("SERCODIGO"), "|", m.get("SERNOME"), "|", m.get("PERNOME"), "|", m.get("SERMAXDATA"), "|", m.get("SERATUALIZACAO"))
+except Exception as e:
+    print("IPEA error", e)
+try:
+    r = requests.get("http://www.ipeadata.gov.br/api/odata4/ValoresSerie(SERCODIGO='JPM366_EMBI366')", headers=H, timeout=90)
+    v = r.json().get("value", [])
+    print("IPEA EMBI BR ultimos", v[-5:])
+except Exception as e:
+    print("IPEA valores error", e)
+for cod in ["PN01129XM", "PN01130XM", "PN01131XM", "PN01132XM", "PN01133XM", "PN01134XM", "PN01135XM", "PN01136XM", "PN01137XM", "PN01138XM"]:
     try:
-        c = U.rava_cierres(url, 300000, 6000000)
-        out.update({d: v for d, v in c.items() if d <= "2026-10-16"})
-        print(url, len(c))
+        r = requests.get(f"https://estadisticas.bcrp.gob.pe/estadisticas/series/api/{cod}/json/2026-1/2026-12", headers=H, timeout=60)
+        j = r.json()
+        print("BCRP mensual", cod, j["config"]["series"][0]["name"][-60:], [(p["name"], p["values"][0]) for p in j["periods"]][-4:])
     except Exception as e:
-        print(url, "error", e)
-    time.sleep(1.5)
-for dia in ("02", "09", "16"):  # la página mensual de octubre-2026 cambió de formato: se usan las diarias (últimos 5 días)
-    url = f"https://www.rava.com/cotizaciones/historico/merval/2026/10/{dia}"
-    try:
-        c = U.rava_cierres(url, 300000, 6000000)
-        out.update({d: v for d, v in c.items() if d <= "2026-10-16"})
-        print(url, len(c), sorted(c.items())[-2:])
-    except Exception as e:
-        print(url, "error", e)
-    time.sleep(1.5)
-print("total", len(out), min(out) if out else None, max(out) if out else None)
-if len(out) > 200:
-    json.dump({"_nota": "Cierres diarios del S&P Merval hasta el 16/10/2026 (último día del índice), de las páginas históricas de Rava. Carga única: base del empalme con el MSCI Merval.",
-               "cierres": dict(sorted(out.items()))}, open("data/paises/merval_sp.json", "w"), ensure_ascii=False, separators=(",", ":"))
-    print("guardado")
+        print("BCRP mensual", cod, "error", e)
