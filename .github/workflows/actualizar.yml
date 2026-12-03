@@ -42,4 +42,4 @@ jobs:
       - name: Buscar y guardar datos cada 15 minutos (horario de mercado)
         run: |
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.ciclo }}" = "true" ]; then export UNA_VEZ=0; else export UNA_VEZ=1; fi
-          bash scripts/ciclo.sh "python scripts/update_data.py" "Datos" data/
+          bash scripts/ciclo.sh "python scripts/update_data.py; python scripts/update_paises.py || echo '::warning::Falló la actualización de Países'" "Datos" data/

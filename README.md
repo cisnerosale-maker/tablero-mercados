@@ -160,3 +160,18 @@ Valuación de los 11 sectores GICS del S&P 500 (Communication Services, Consumer
 Estudio Cisneros · Marcos Juárez · alejandro.estcisneros@gmail.com · +54 3472 589009
 
 Datos de fuentes públicas con hasta 30 minutos de demora. No constituye asesoramiento financiero.
+
+## Sección Países (`paises.html`)
+
+Confianza de 13 países (Argentina, Brasil, Chile, Uruguay, Colombia, España, Italia, Tailandia y Japón, más EE.UU., Alemania, México y Perú de referencia): reservas, deuda, resultado fiscal, cuenta corriente, inflación, tasas, desempleo, riesgo país, bono a 10 años, moneda e índice bursátil en dólares, con semáforo por indicador, medianas por grupo, ranking general y una ficha por país (`paises.html#AR`, `#BR`…).
+
+| Archivo | Para qué sirve | ¿Se edita? |
+|---|---|---|
+| `scripts/update_paises.py` | Junta los datos y calcula semáforos, puntajes y ranking | Sí, para cambiar fuentes, umbrales o pesos |
+| `data/paises/actual.json` | Lo que lee la página | No: lo escribe el programa |
+| `data/paises/macro.json` | Datos macro (FMI, OIT, Banco Mundial, BIS, BCRA): se renuevan una vez por día | No |
+| `data/paises/historial.json` | Historia propia de los bonos a 10 años | No |
+| `data/paises/merval_sp.json` | Cierres del S&P Merval hasta el 16/10/2026 (base del empalme con el MSCI Merval) | No |
+| `data/paises/manual.json` | Calificaciones (S&P, Moody's, Fitch) y riesgo país de Uruguay | Sí, cuando cambia una calificación |
+
+Corre dentro de **Actualizar datos** (cada 15 minutos en horario de mercado, después de `update_data.py`) y con el botón **Actualizar mercados** de la página. Si una fuente falla, se conserva el último dato bueno y queda el aviso al pie de la página.

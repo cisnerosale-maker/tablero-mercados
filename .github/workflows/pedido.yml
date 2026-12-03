@@ -2,7 +2,7 @@ name: Actualizar a pedido
 
 # Lo dispara el botón «Actualizar precios» de la Cartera y de Gestión, o «Actualizar mercados» de la portada:
 # la página guarda data/pedido.json con la clave de GitHub del usuario y este workflow lanza las actualizaciones.
-# Si el pedido viene de Mercados, solo se lanza la actualización de datos de mercado.
+# Si el pedido viene de Mercados o de Países, solo se lanza la actualización de datos de mercado (que incluye Países).
 on:
   push:
     paths:
@@ -41,6 +41,6 @@ jobs:
             gh api -X POST "repos/$REPO/actions/workflows/$wf/dispatches" -f ref=main "$@" && echo "$wf lanzado."
           }
           lanzar actualizar.yml -f "inputs[ciclo]=$CICLO"
-          if [ "$DESDE" = "Mercados" ]; then echo "Pedido de Mercados: Cartera y Gestión no se lanzan."; exit 0; fi
+          if [ "$DESDE" = "Mercados" ] || [ "$DESDE" = "Países" ]; then echo "Pedido de $DESDE: Cartera y Gestión no se lanzan."; exit 0; fi
           lanzar cartera.yml -f "inputs[ciclo]=$CICLO"
           lanzar gestion.yml
