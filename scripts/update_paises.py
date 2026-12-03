@@ -921,6 +921,49 @@ def armar(macro: dict, yh: dict, bonos: dict, embi: dict, avisos: list) -> dict:
         cal = calif.get(p["id"]) or {}
         nums = [n for n in (nota_num("sp", cal.get("sp")), nota_num("moodys", cal.get("moodys")), nota_num("fitch", cal.get("fitch"))) if n is not None]
         x["calificacion"] = {**cal, "num": rnd(statistics.fmean(nums), 1) if nums else None}
+        # Enlaces a la fuente de cada dato (para entrar a ver el dato original)
+        iso2 = {"AR": "AR", "BR": "BR", "CL": "CL", "UY": "UY", "CO": "CO", "MX": "MX", "PE": "PE", "ES": "ES", "IT": "IT", "JP": "JP", "TH": "TH", "US": "US", "DE": "DE"}[p["id"]]
+        BCRA_PV = "https://www.bcra.gob.ar/PublicacionesEstadisticas/Principales_variables.asp"
+        fx_url = {"AR": "https://www.bcra.gob.ar/PublicacionesEstadisticas/Tipos_de_cambios.asp",
+                  "BRL": "https://www.bcb.gov.br/estabilidadefinanceira/historicocotacoes",
+                  "CLP": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx",
+                  "COP": "https://www.datos.gov.co/Econom-a-y-Finanzas/Tasa-de-Cambio-Representativa-del-Mercado-Historic/32sa-8pi3",
+                  "PEN": "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/PD04640PD/html",
+                  "BCE": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"}
+        if p["id"] == "AR":
+            u_fx = fx_url["AR"]
+        elif x["fx"] and "Europeo" in (x["fx"].get("fuente") or ""):
+            u_fx = fx_url["BCE"]
+        elif x["fx"] and "Yahoo" == (x["fx"].get("fuente") or "")[:5]:
+            u_fx = f"https://finance.yahoo.com/quote/{p['fx']}"
+        else:
+            u_fx = fx_url.get(p["moneda"])
+        r_ = x["riesgo"] or {}
+        if p["id"] == "AR":
+            u_r = "https://www.rava.com/cotizaciones/historico/riesgo-pais/hoy/"
+        elif r_.get("tipo") == "EMBI":
+            u_r = f"https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/{p['embi']}/html"
+        elif p.get("bono"):
+            u_r = f"https://www.cnbc.com/quotes/{p['bono']}"
+        else:
+            u_r = None
+        indc = p.get("indice") or {}
+        x["fuentes"] = {
+            "riesgo": u_r,
+            "bono": f"https://www.cnbc.com/quotes/{p['bono']}" if p.get("bono") else None,
+            "tasa": BCRA_PV if p["id"] == "AR" else ("https://data.imf.org/en/datasets/IMF.STA:MFS_IR" if p["id"] == "UY" else f"https://data.bis.org/topics/CBPOL/BIS%2CWS_CBPOL%2C1.0/D.{p['bis']}"),
+            "inflacion": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-5-31" if p["id"] == "AR" else "https://data.imf.org/en/datasets/IMF.STA:CPI",
+            "desempleo": "https://ilostat.ilo.org/data/country-profiles/",
+            "reservas": BCRA_PV if p["id"] == "AR" else "https://data.imf.org/en/datasets/IMF.STA:IIP",
+            "weo": f"https://www.imf.org/external/datamapper/profile/{iso}",
+            "fx": u_fx,
+            "indice": "https://www.rava.com/perfil/MERVAL" if indc.get("tipo") == "merval" else (f"https://finance.yahoo.com/quote/{indc['ticker']}" if indc.get("ticker") else None),
+            "calificacion": f"https://tradingeconomics.com/{SLUG_TE[p['id']]}/rating",
+            "deuda_cp_reservas": f"https://data.worldbank.org/indicator/DT.DOD.DSTC.IR.ZS?locations={iso2}",
+            "tasa_empleo": f"https://data.worldbank.org/indicator/SL.EMP.TOTL.SP.ZS?locations={iso2}",
+            "deuda_externa": f"https://data.worldbank.org/indicator/DT.DOD.DECT.CD?locations={iso2}",
+            "dolares": "https://argentinadatos.com/" if p["id"] == "AR" else None,
+        }
         x["avisos"] = avis_p
         paises.append(x)
 
@@ -985,7 +1028,7 @@ def armar(macro: dict, yh: dict, bonos: dict, embi: dict, avisos: list) -> dict:
         if k == "soja":
             pts = [(d, v * SOJA_FACTOR) for d, v in pts]
         if pts:
-            refs[k] = {"nombre": nombre, "unidad": unidad, **variaciones(pts, dec)}
+            refs[k] = {"nombre": nombre, "unidad": unidad, **variaciones(pts, dec), "url": f"https://finance.yahoo.com/quote/{t}"}
             if k == "ust10":  # en tasas importa la diferencia en puntos básicos, no el % de cambio
                 f0 = dt.date.fromisoformat(pts[-1][0])
                 ini = base_en(pts, f"{f0.year - 1}-12-31")
@@ -993,7 +1036,8 @@ def armar(macro: dict, yh: dict, bonos: dict, embi: dict, avisos: list) -> dict:
                 refs[k]["ytd_pb"] = rnd((pts[-1][1] - ini) * 100, 0) if ini is not None else None
     for k, (cod, nombre) in EMBI_EXTRA.items():
         if embi.get(cod):
-            refs["embi_" + k] = {"nombre": nombre, "unidad": "pb", **variaciones(embi[cod], 0)}
+            refs["embi_" + k] = {"nombre": nombre, "unidad": "pb", **variaciones(embi[cod], 0),
+                                 "url": f"https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/resultados/{cod}/html"}
             if (hoy - dt.date.fromisoformat(refs["embi_" + k]["fecha"])).days > 10:
                 refs["embi_" + k]["viejo"] = True
 
@@ -1081,6 +1125,171 @@ def indicadores_def():
     }
 
 
+# ============================================================================= HISTORIA LARGA (gráficos de 1 mes a 10 años)
+SERIES = DIR / "series.json"
+SLUG_TE = {"AR": "argentina", "BR": "brazil", "CL": "chile", "UY": "uruguay", "CO": "colombia", "MX": "mexico", "PE": "peru",
+           "ES": "spain", "IT": "italy", "JP": "japan", "TH": "thailand", "US": "united-states", "DE": "germany"}
+
+
+def comprimir(pts, hoy: dt.date):
+    """Diario los últimos 200 días, semanal hasta 5 años y mensual hasta 10 años (así el archivo queda liviano)."""
+    d200 = (hoy - dt.timedelta(days=200)).isoformat()
+    d5 = (hoy - dt.timedelta(days=1830)).isoformat()
+    d10 = (hoy - dt.timedelta(days=3700)).isoformat()
+    out, ult = [], None
+    for d, v in sorted(pts):
+        if d < d10 or v is None:
+            continue
+        clave = d if d >= d200 else (dt.date.fromisoformat(d).isocalendar()[:2] if d >= d5 else d[:7])
+        a = abs(v)
+        x = round(v, 4) if a < 10 else round(v, 2) if a < 10000 else round(v)
+        if clave != ult:
+            out.append([d, x])
+            ult = clave
+        else:
+            out[-1] = [d, x]
+    return out
+
+
+def completar_merval_sp(avisos):
+    """Completa (una sola vez) los cierres diarios del S&P Merval desde 2016 con las páginas históricas de Rava."""
+    arch = DIR / "merval_sp.json"
+    datos = cargar(arch, {"cierres": {}})
+    c = datos.get("cierres", {})
+    if c and min(c) <= "2016-01-15":
+        return
+    try:
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import update_data as U  # noqa: E402
+    except Exception as e:
+        avisos.append(f"Merval histórico: {e}")
+        return
+    hasta = min(c) if c else "2026-10-17"
+    y, m = 2016, 1
+    nuevos = 0
+    while f"{y}-{m:02d}" < hasta[:7] or (f"{y}-{m:02d}" == hasta[:7] and not c):
+        try:
+            for d, v in U.rava_cierres(f"https://www.rava.com/cotizaciones/historico/merval/{y}/{m:02d}", 5000, 6000000).items():
+                if d <= "2026-10-16":
+                    c.setdefault(d, v)
+                    nuevos += 1
+        except Exception as e:
+            avisos.append(f"Merval histórico {y}-{m:02d}: {e}")
+        time.sleep(1.2)
+        y, m = (y + (m == 12), m % 12 + 1)
+    if nuevos:
+        datos["cierres"] = dict(sorted(c.items()))
+        datos["_nota"] = ("Cierres diarios del S&P Merval desde 2016 hasta el 16/10/2026 (último día del índice), de las páginas "
+                          "históricas de Rava. Base del empalme con el MSCI Merval.")
+        guardar(arch, datos)
+
+
+def historia_larga(macro: dict, avisos: list):
+    """Arma data/paises/series.json (una vez por día): moneda, bolsa (local y US$), riesgo país y reservas de hasta 10 años."""
+    import yfinance as yf
+
+    hoy = ahora().date()
+    completar_merval_sp(avisos)
+    tks = sorted({p["fx"] for p in PAISES if p.get("fx")} | {p["indice"]["ticker"] for p in PAISES if p.get("indice") and p["indice"].get("ticker")})
+    yl = {}
+    try:
+        df = yf.download(tks, period="10y", interval="1d", group_by="ticker", auto_adjust=False, progress=False, threads=False)
+        for t in tks:
+            try:
+                c = df[t]["Close"].dropna()
+                yl[t] = [(i.strftime("%Y-%m-%d"), float(v)) for i, v in c.items() if i.weekday() < 5]
+            except Exception:
+                pass
+    except Exception as e:
+        avisos.append(f"Historia Yahoo: {e}")
+
+    def hist_ad(ruta):
+        try:
+            j = get(f"https://api.argentinadatos.com/v1/{ruta}", timeout=90).json()
+            return sorted((x["fecha"][:10], num(x.get("venta", x.get("valor")))) for x in j if x.get("fecha"))
+        except Exception as e:
+            avisos.append(f"Historia argentinadatos ({ruta}): {e}")
+            return []
+
+    may = [(d, v) for d, v in hist_ad("cotizaciones/dolares/mayorista") if v]
+    ccl = dict((d, v) for d, v in hist_ad("cotizaciones/dolares/contadoconliqui") if v)
+    riesgo_ar = [(d, v) for d, v in hist_ad("finanzas/indices/riesgo-pais") if v]
+
+    embi = {}
+    try:
+        cods = [p["embi"] for p in PAISES if p.get("embi") and p["id"] != "AR"]
+        j = get(f"https://estadisticas.bcrp.gob.pe/estadisticas/series/api/{'-'.join(cods)}/json/{hoy.year - 11}-01-01/{hoy}", timeout=120).json()
+        nombres = [x["name"] for x in j["config"]["series"]]
+        orden = []
+        for n in nombres:
+            cod = None
+            for p in PAISES:
+                if p.get("embi") and re.search(r"EMBIG " + ({"México": "M.{1,2}xico", "Perú": "Per.{1,2}"}.get(p["nombre"]) or re.escape(p["nombre"])), n):
+                    cod = p["embi"]
+            orden.append(cod)
+        for per in j.get("periods", []):
+            mm = re.match(r"(\d{2})\.(\w{3})\.(\d{2})", per["name"])
+            if not mm:
+                continue
+            f = dt.date(2000 + int(mm.group(3)), MESES_BCRP[mm.group(2)[:3].capitalize()], int(mm.group(1))).isoformat()
+            for cod, v in zip(orden, per["values"]):
+                x = num(v)
+                if cod and x is not None:
+                    embi.setdefault(cod, []).append((f, x))
+    except Exception as e:
+        avisos.append(f"Historia EMBI (BCRP): {e}")
+
+    out = {}
+    of = macro.get("fx", {})
+    for p in PAISES:
+        o = {}
+        # moneda local por dólar
+        fx = {}
+        if p["id"] == "AR":
+            fx = dict(may)
+        elif p.get("fx"):
+            base = yl.get(p["fx"], [])
+            if p.get("fx_inv"):
+                base = [(d, 1 / v) for d, v in base if v]
+            fx = dict(despike(base, final=False))
+            fx.update(dict((of.get(p["moneda"]) or {}).get("pts", [])))
+        if fx:
+            o["fx"] = comprimir(fx.items(), hoy)
+        # bolsa
+        ind = p.get("indice")
+        if ind and ind.get("tipo") == "merval":
+            loc = merval_serie({})
+            o["idx_local"] = comprimir(loc, hoy)
+            o["idx_usd"] = comprimir([(d, v / ccl[d]) for d, v in loc if ccl.get(d)], hoy)
+        elif ind and yl.get(ind["ticker"]):
+            pts = yl[ind["ticker"]]
+            if p["id"] == "US":
+                loc = usd = pts
+            elif ind["moneda"] == "local":
+                loc, usd = pts, [(d, v / fx[d]) for d, v in pts if fx.get(d)]
+            else:
+                usd, loc = pts, [(d, v * fx[d]) for d, v in pts if fx.get(d)]
+            o["idx_local"] = comprimir(loc, hoy)
+            o["idx_usd"] = comprimir(usd, hoy)
+        # riesgo país
+        if p["id"] == "AR":
+            r = dict(riesgo_ar)
+            r.update(cargar(HIST_TABLERO, {}).get("riesgo_ar", {}))
+            o["riesgo"] = comprimir(r.items(), hoy)
+        elif p.get("embi") and embi.get(p["embi"]):
+            o["riesgo"] = comprimir(embi[p["embi"]], hoy)
+        # reservas (Argentina, diario del BCRA)
+        if p["id"] == "AR":
+            try:
+                o["reservas"] = comprimir(bcra_serie(1, 3700), hoy)
+            except Exception as e:
+                avisos.append(f"Historia reservas BCRA: {e}")
+        out[p["id"]] = o
+    guardar(SERIES, {"actualizado": ahora().isoformat(timespec="minutes"),
+                     "_nota": "Historia para los gráficos de la página Países: diaria los últimos 200 días, semanal hasta 5 años y mensual hasta 10 años.",
+                     "paises": out})
+
+
 def main():
     forzar = "--macro" in sys.argv
     avisos: list[str] = []
@@ -1096,6 +1305,13 @@ def main():
         macro = actualizar_macro(macro, avisos_m)
         macro["avisos"] = avisos_m
         guardar(MACRO, macro)
+    if forzar or viejo or not SERIES.exists() or "--historia" in sys.argv:
+        av_h: list[str] = []
+        try:
+            historia_larga(macro, av_h)
+        except Exception as e:
+            av_h.append(f"Historia de los gráficos: {e}")
+        avisos += [f"(historia) {a}" for a in av_h]
     # Monedas oficiales: se renuevan cada 3 horas (publican una vez por día, a distintas horas)
     try:
         f_fx = dt.datetime.fromisoformat(macro.get("_fechas", {}).get("fx", "2000-01-01T00:00-03:00"))
