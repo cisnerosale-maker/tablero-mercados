@@ -106,6 +106,7 @@ REFERENCIAS = {
 }
 SOJA_FACTOR = 36.7437 / 100  # centavos por bushel -> US$ por tonelada
 MERVAL_EMPALME = ("2026-10-16", 100000.0)
+MERVAL_SP_ULTIMO = 2848945.25  # último cierre del S&P Merval (16/10/2026)
 EMBI_EXTRA = {"latam": ("PD04708XD", "EMBI América Latina"), "em": ("PD38580XD", "EMBI Emergentes")}
 CNBC_BONOS = ["US10Y", "DE10Y-DE", "JP10Y-JP", "IT10Y-IT", "ES10Y-ES", "BR10Y-BR", "MX10Y-MX", "CL10Y-CL", "TH10Y-TH"]
 
@@ -523,7 +524,8 @@ def merval_serie(yh: dict):
         serie = {d: v * k for d, v in viejos.items() if d <= fecha_emp}
     if not serie:
         # Yahoo ya no devuelve la historia del S&P Merval: se usa la copia guardada (cierres hasta el 16/10/2026)
-        viejos = cargar(DIR / "merval_sp.json", {}).get("cierres", {})
+        viejos = dict(cargar(DIR / "merval_sp.json", {}).get("cierres", {}))
+        viejos.setdefault(fecha_emp, MERVAL_SP_ULTIMO)
         if viejos.get(fecha_emp):
             k = base / viejos[fecha_emp]
             serie = {d: v * k for d, v in viejos.items() if d <= fecha_emp}
