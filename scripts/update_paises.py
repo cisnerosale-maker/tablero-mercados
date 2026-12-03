@@ -562,7 +562,8 @@ def bcrd_embi(desde: str | None = None):
     """EMBI Global Diversified por país (puntos básicos), del archivo diario del BCRD. Devuelve {columna: [(fecha, pb)]}."""
     import pandas as pd
 
-    r = get(BCRD_EMBI, timeout=120, intentos=3)
+    # El CDN del BCRD a veces entrega una copia vieja: se pide con un parámetro distinto cada vez
+    r = get(f"{BCRD_EMBI}?v={int(time.time())}", timeout=120, intentos=3)
     df = pd.read_excel(io.BytesIO(r.content), sheet_name=0, header=None)
     fila = next(i for i in range(10) if str(df.iat[i, 0]).strip().lower() == "fecha")
     cols = {j: str(df.iat[fila, j]).strip() for j in range(1, df.shape[1]) if str(df.iat[fila, j]).strip() not in ("nan", "")}
