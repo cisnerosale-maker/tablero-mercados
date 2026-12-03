@@ -140,7 +140,17 @@ table.t .n { font-family: var(--f-body); font-weight: 600; }
 .row.h { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; font-weight: 600; border-top: 0; padding-top: 0; }
 .row.h > * { text-align: right; } .row.h > :first-child { text-align: left; }
 .chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart { position: relative; }
 .chart svg text { font-family: var(--f-data); font-size: 10.5px; fill: var(--muted); }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.12); white-space: nowrap; z-index: 3; }
+.tip b { font-family: var(--f-data); font-weight: 600; }
+.tip .k { display: inline-block; width: 12px; border-top: 2px solid; margin-right: 6px; vertical-align: middle; }
+.seg.rg { align-self: flex-start; }
+.seg.rg button { padding: 3px 10px; font-size: 12.5px; }
+.seg.rg button:disabled { opacity: .35; cursor: default; }
+.gbody { display: flex; flex-direction: column; gap: 8px; }
+a.fte { font-size: 11px; text-decoration: none; white-space: nowrap; font-weight: 500; }
+a.fte:hover { text-decoration: underline; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--muted); }
 .legend i { display: inline-block; width: 14px; border-top: 2px solid; vertical-align: middle; margin-right: 6px; }
 .cal3 { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -217,6 +227,15 @@ details.avisos ul { margin: 6px 0 0; padding-left: 18px; }
   const fmes = s => { if (!s) return "—"; const m = /^(\d{4})-(\d{2})/.exec(s); return m ? ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"][+m[2] - 1] + "-" + m[1].slice(2) : s; };
   const usdmm = v => v == null ? "—" : nf(v / 1e6, 0);   // millones de US$
   const usdbn = v => v == null ? "—" : nf(v / 1e9, v >= 1e11 ? 0 : 1);
+  const fte = (url, txt = "fuente") => url ? ` <a class="fte tag" href="${esc(url)}" target="_blank" rel="noopener" title="Ver el dato en la fuente">${esc(txt)} ↗</a>` : "";
+  const URLS = {
+    weo: "https://www.imf.org/external/datamapper/datasets/WEO", cpi: "https://data.imf.org/en/datasets/IMF.STA:CPI",
+    iip: "https://data.imf.org/en/datasets/IMF.STA:IIP", bis: "https://data.bis.org/topics/CBPOL", ilo: "https://ilostat.ilo.org/data/country-profiles/",
+    bmcp: "https://data.worldbank.org/indicator/DT.DOD.DSTC.IR.ZS", embi: "https://estadisticas.bcrp.gob.pe/estadisticas/series/diarias/tasas-de-interes-embig-variacion-en-pbs",
+    calif: "https://tradingeconomics.com/country-list/rating", monedas: "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+    indices: "https://finance.yahoo.com/markets/world-indices/", bonos: "https://www.cnbc.com/bonds/" };
+  const FUENTE_IND = { reservas_pbi: "reservas", deuda_cp_reservas: "deuda_cp_reservas", cta_cte: "weo", deuda_pbi: "weo", calificacion: "calificacion",
+    res_fiscal: "weo", inflacion: "inflacion", tasa_real: "tasa", riesgo: "riesgo", vol_fx: "fx", indice_usd: "indice", desempleo: "desempleo", crecimiento: "weo", res_primario: "weo" };
   const ZN = ["Bien", "Atención", "Débil", "Mal"];
   const ZCOL = ["var(--z0)", "var(--z1)", "var(--z2)", "var(--z3)"];
   const zScore = s => s == null ? null : s >= 70 ? 0 : s >= 50 ? 1 : s >= 30 ? 2 : 3;
@@ -240,33 +259,105 @@ details.avisos ul { margin: 6px 0 0; padding-left: 18px; }
     return nf(v, 1);
   };
 
-  // ------------------------------------------------------------------ gráfico de líneas simple (SVG)
+  // ------------------------------------------------------------------ gráficos con escala de tiempo y período elegible
+  const DIA = 86400000;
+  const tms = d => Date.parse(d + "T12:00:00Z");
   function linea(series, opt = {}) {
-    const W = opt.w || 520, H = opt.h || 170, L = 46, R = 8, T = 8, B = 20;
+    const W = opt.w || 520, H = opt.h || 190, L = 50, R = 10, T = 10, B = 22;
     const all = series.flatMap(s => s.pts.map(p => p[1])).filter(v => v != null);
-    if (all.length < 2) return `<p class="note">Sin historia suficiente para el gráfico.</p>`;
+    if (all.length < 2) return `<p class="note">Sin historia suficiente para este período.</p>`;
     let mn = Math.min(...all), mx = Math.max(...all);
-    if (mn === mx) { mn -= 1; mx += 1; }
-    const pad = (mx - mn) * 0.08; mn -= pad; mx += pad;
-    const fechas = [...new Set(series.flatMap(s => s.pts.map(p => p[0])))].sort();
-    const xi = d => L + (W - L - R) * (fechas.indexOf(d) / Math.max(1, fechas.length - 1));
-    const y = v => T + (H - T - B) * (1 - (v - mn) / (mx - mn));
+    // Escala logarítmica automática cuando la serie se multiplica mucho (pesos argentinos, Merval en pesos)
+    const log = mn > 0 && mx / mn > 12;
+    const tr = v => log ? Math.log10(v) : v, inv = v => log ? Math.pow(10, v) : v;
+    let a0 = tr(mn), a1 = tr(mx);
+    if (a0 === a1) { a0 -= 1; a1 += 1; }
+    const pad = (a1 - a0) * 0.08; a0 -= pad; a1 += pad;
+    if (!log && mn >= 0 && a0 < 0) a0 = 0;
+    const t0 = Math.min(...series.flatMap(s => s.pts.map(p => tms(p[0])))), t1 = Math.max(...series.flatMap(s => s.pts.map(p => tms(p[0]))));
+    const xt = t => L + (W - L - R) * ((t - t0) / Math.max(1, t1 - t0));
+    const y = v => T + (H - T - B) * (1 - (tr(v) - a0) / (a1 - a0));
     let g = "";
     for (let i = 0; i <= 3; i++) {
-      const v = mn + (mx - mn) * i / 3, yy = y(v);
-      g += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="var(--grid)"/><text x="${L - 6}" y="${yy + 3}" text-anchor="end">${nf(v, Math.abs(mx - mn) < 10 ? 1 : 0)}</text>`;
+      const v = inv(a0 + (a1 - a0) * i / 3), yy = y(v);
+      const dec = Math.abs(v) < 5 ? 2 : Math.abs(v) < 50 ? 1 : 0;
+      g += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="var(--grid)"/><text x="${L - 6}" y="${yy + 3}" text-anchor="end">${nf(v, dec)}</text>`;
     }
-    const ticks = [0, Math.floor(fechas.length / 2), fechas.length - 1];
-    ticks.forEach(i => { if (fechas[i]) g += `<text x="${xi(fechas[i])}" y="${H - 4}" text-anchor="${i === 0 ? "start" : i === fechas.length - 1 ? "end" : "middle"}">${fmes(fechas[i])}</text>`; });
-    if (opt.base100) g += `<line x1="${L}" x2="${W - R}" y1="${y(100)}" y2="${y(100)}" stroke="var(--muted)" stroke-dasharray="3 3" opacity=".6"/>`;
+    if (log) g += `<text x="${L + 4}" y="${T + 9}" text-anchor="start" opacity=".8">escala logarítmica</text>`;
+    const corto = (t1 - t0) < 220 * DIA;
+    const etq = t => { const d = new Date(t).toISOString().slice(0, 10); return corto ? d.slice(8, 10) + "/" + d.slice(5, 7) : fmes(d); };
+    for (let i = 0; i <= 4; i++) { const t = t0 + (t1 - t0) * i / 4; g += `<text x="${xt(t)}" y="${H - 5}" text-anchor="${i === 0 ? "start" : i === 4 ? "end" : "middle"}">${etq(t)}</text>`; }
+    if (opt.base100 && mn < 100 && mx > 100 && y(100) > T) g += `<line x1="${L}" x2="${W - R}" y1="${y(100)}" y2="${y(100)}" stroke="var(--muted)" stroke-dasharray="3 3" opacity=".6"/>`;
     series.forEach(s => {
-      const d = s.pts.filter(p => p[1] != null).map((p, i) => `${i ? "L" : "M"}${xi(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join("");
-      g += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="1.8"/>`;
+      const d = s.pts.filter(p => p[1] != null).map((p, i) => `${i ? "L" : "M"}${xt(tms(p[0])).toFixed(1)},${y(p[1]).toFixed(1)}`).join("");
+      g += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="1.8" stroke-linejoin="round"/>`;
     });
-    const leg = series.length > 1 || opt.leyenda ? `<div class="legend">${series.map(s => `<span><i style="border-color:${s.color}"></i>${esc(s.nombre)}</span>`).join("")}</div>` : "";
-    return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opt.titulo || "Gráfico")}">${g}</svg></div>${leg}`;
+    g += `<line class="cur" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-width="1" opacity="0"/>`;
+    const leg = series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="border-color:${s.color}"></i>${esc(s.nombre)}</span>`).join("")}</div>` : "";
+    return `<div class="chart" data-t0="${t0}" data-t1="${t1}" data-l="${L}" data-r="${R}" data-w="${W}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opt.titulo || "Gráfico")}">${g}</svg><div class="tip" hidden></div></div>${leg}`;
   }
   const base100 = pts => { const b = pts.find(p => p[1] != null); return b ? pts.map(p => [p[0], p[1] == null ? null : p[1] / b[1] * 100]) : pts; };
+
+  const RANGOS = [["1M", 31], ["6M", 183], ["1A", 366], ["3A", 1096], ["5A", 1827], ["10A", 3653]];
+  const rangoSel = {};          // período elegido en cada gráfico (se recuerda al cambiar de país)
+  let S = null, GRAFS = [], fichaActual = null;
+  async function cargarSeries() {
+    if (S) return S;
+    try { const r = await fetch("data/paises/series.json?t=" + Date.now(), { cache: "no-store" }); S = r.ok ? await r.json() : { paises: {} }; }
+    catch (e) { S = { paises: {} }; }
+    return S;
+  }
+  function serieCompleta(xid, sd) {
+    let pts = (((S && S.paises[xid]) || {})[sd.campo] || []).slice();
+    if (!pts.length && sd.respaldo) pts = sd.respaldo.slice();
+    const [fa, va] = sd.actual || [];
+    if (fa && va != null) { pts = pts.filter(p => p[0] < fa); pts.push([fa, va]); }
+    return pts;
+  }
+  function pintarGraf(g) {
+    const card = document.querySelector(`[data-graf="${g.key}"] .gbody`); if (!card) return;
+    const datos = g.series.map(sd => ({ ...sd, todo: serieCompleta(fichaActual.id, sd) }));
+    const fin = Math.max(...datos.map(d => d.todo.length ? tms(d.todo[d.todo.length - 1][0]) : 0));
+    const ini = Math.min(...datos.map(d => d.todo.length ? tms(d.todo[0][0]) : fin));
+    const disp = RANGOS.filter(([, dd]) => ini <= fin - dd * DIA * 0.9).map(([k]) => k);
+    let sel = rangoSel[g.key] || "1A";
+    if (!disp.includes(sel)) sel = disp[disp.length - 1] || "1M";
+    const desde = fin - (RANGOS.find(r => r[0] === sel)[1]) * DIA;
+    const ser = datos.map(d => { let pts = d.todo.filter(p => tms(p[0]) >= desde); if (g.base100) pts = base100(pts); return { nombre: d.nombre, color: d.color, pts, crudo: d.todo.filter(p => tms(p[0]) >= desde) }; });
+    const varTxt = ser.map(s => {
+      const c = s.crudo; if (c.length < 2) return "";
+      const a = c[0][1], b = c[c.length - 1][1];
+      const v = g.difPb ? (b - a) : (b / a - 1) * 100;
+      const cl = cls(g.invertir ? -v : v);
+      return `<span>${ser.length > 1 ? esc(s.nombre) + ": " : ""}<b class="${cl}">${g.difPb ? pb(v) + " pb" : pct(v)}</b></span>`;
+    }).filter(Boolean).join(" · ");
+    const rangoTxt = ser[0] && ser[0].crudo.length ? `${fd(ser[0].crudo[0][0])} → ${fd(ser[0].crudo[ser[0].crudo.length - 1][0])}` : "";
+    card.innerHTML = `<div class="seg rg" role="group" aria-label="Período">${RANGOS.map(([k]) => `<button type="button" data-rg="${k}" data-g="${g.key}" aria-pressed="${k === sel}" ${disp.includes(k) ? "" : "disabled title=\"No hay historia suficiente\""}>${k}</button>`).join("")}</div>
+      ${linea(ser, { base100: g.base100, titulo: g.titulo })}
+      <p class="note">En el período (${rangoTxt}): ${varTxt || "—"}. ${esc(g.pie || "")}</p>
+      <p class="note">Fuente: ${g.fuente ? `<a href="${esc(g.fuente)}" target="_blank" rel="noopener">${esc(g.fuenteTxt || "ver fuente")} ↗</a>` : esc(g.fuenteTxt || "")}</p>`;
+    const ch = card.querySelector(".chart"); if (!ch) return;
+    const svg = ch.querySelector("svg"), tip = ch.querySelector(".tip"), cur = svg.querySelector(".cur");
+    const t0 = +ch.dataset.t0, t1 = +ch.dataset.t1, L = +ch.dataset.l, R = +ch.dataset.r, W = +ch.dataset.w;
+    svg.addEventListener("mousemove", e => {
+      const bx = svg.getBoundingClientRect(); const px = (e.clientX - bx.left) / bx.width * W;
+      const t = t0 + (t1 - t0) * Math.min(1, Math.max(0, (px - L) / (W - L - R)));
+      const filas = ser.map(s => { let best = null; s.crudo.forEach((p, i) => { if (!best || Math.abs(tms(p[0]) - t) < Math.abs(tms(best.p[0]) - t)) best = { p, i }; }); return best && { s, ...best }; }).filter(Boolean);
+      if (!filas.length) return;
+      const f0 = filas[0].p[0];
+      cur.setAttribute("x1", L + (W - L - R) * ((tms(f0) - t0) / Math.max(1, t1 - t0))); cur.setAttribute("x2", cur.getAttribute("x1")); cur.setAttribute("opacity", ".7");
+      tip.hidden = false;
+      tip.innerHTML = `<div class="muted">${fd(f0)}</div>` + filas.map(r => `<div><i class="k" style="border-color:${r.s.color}"></i>${esc(r.s.nombre)}: <b>${nf(r.p[1], r.p[1] > 1000 ? 0 : 2)}</b></div>`).join("");
+      const xpx = e.clientX - bx.left; tip.style.left = Math.min(bx.width - 170, Math.max(0, xpx + 12)) + "px"; tip.style.top = "8px";
+    });
+    svg.addEventListener("mouseleave", () => { tip.hidden = true; cur.setAttribute("opacity", "0"); });
+  }
+  async function pintarGrafs(x) {
+    fichaActual = x;
+    await cargarSeries();
+    if (fichaActual !== x) return;
+    GRAFS.forEach(pintarGraf);
+  }
 
   // ------------------------------------------------------------------ vista general
   function refs() {
@@ -278,7 +369,7 @@ details.avisos ul { margin: 6px 0 0; padding-left: 18px; }
       const c = v => v == null ? "" : cls(inv ? -v : v);
       const esTasa = k === "ust10" && r.d_pb !== undefined;
       const dTxt = esTasa ? pb(r.d_pb) + " pb" : pct(r.d), yTxt = esTasa ? pb(r.ytd_pb) + " pb" : pct(r.ytd);
-      return `<div class="ref"><span class="k">${esc(r.nombre)}</span><span class="v">${nf(r.valor, k.startsWith("embi") ? 0 : k === "ust10" ? 2 : r.valor > 1000 ? 0 : 2)}${k === "ust10" ? "%" : ""}</span>
+      return `<div class="ref"><span class="k">${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none" title="Ver en la fuente">${esc(r.nombre)} ↗</a>` : esc(r.nombre)}</span><span class="v">${nf(r.valor, k.startsWith("embi") ? 0 : k === "ust10" ? 2 : r.valor > 1000 ? 0 : 2)}${k === "ust10" ? "%" : ""}</span>
         <span class="vs">${r.viejo ? `<span style="color:var(--warn)">último dato ${esc(fd(r.fecha))}</span>` : `<span>día <b class="${c(esTasa ? r.d_pb : r.d)}">${dTxt}</b></span><span>año <b class="${c(esTasa ? r.ytd_pb : r.ytd)}">${yTxt}</b></span>`}</span></div>`;
     };
     return `<section class="sec"><div class="sec-head"><h2>Referencias globales</h2><small>Dólar, volatilidad, tasa de EE.UU., riesgo emergente y materias primas · variación del día y desde el 1 de enero</small></div>
@@ -316,24 +407,24 @@ details.avisos ul { margin: 6px 0 0; padding-left: 18px; }
   function colsFund() {
     return [
       { h: "Puntaje", f: x => x.puntaje == null ? `<td class="na">—</td>` : `<td><span class="cz z${zScore(x.puntaje)}"><i class="dot"></i><span>${nf(x.puntaje, 0)}</span></span><span class="sub">#${x.ranking}</span></td>` },
-      { h: "Calif.", f: x => { const c = x.calificacion || {}; return celdaZ(x, "calificacion", esc(c.sp || c.fitch || "—")) .replace("</td>", `<span class="sub">${esc(c.moodys || "")}</span></td>`); }, med: M => nf(M.calificacion, 1) },
-      { h: "Riesgo país / spread (pb)", f: x => { const r = x.riesgo; if (!r) return `<td class="na">—</td>`; const sub = r.viejo ? `<span class="sub" style="color:var(--warn)" title="Último dato publicado">EMBI · ${esc(fd(r.fecha))}</span>` : `<span class="sub">${esc(r.tipo === "EMBI" ? "EMBI" : r.tipo.startsWith("Spread") ? (r.tipo.includes("Bund") ? "vs Bund" : "vs Tesoro") : r.tipo)}</span>`;
+      { h: "Calif.", u: URLS.calif, f: x => { const c = x.calificacion || {}; return celdaZ(x, "calificacion", esc(c.sp || c.fitch || "—")) .replace("</td>", `<span class="sub">${esc(c.moodys || "")}</span></td>`); }, med: M => nf(M.calificacion, 1) },
+      { h: "Riesgo país / spread (pb)", u: URLS.embi, f: x => { const r = x.riesgo; if (!r) return `<td class="na">—</td>`; const sub = r.viejo ? `<span class="sub" style="color:var(--warn)" title="Último dato publicado">EMBI · ${esc(fd(r.fecha))}</span>` : `<span class="sub">${esc(r.tipo === "EMBI" ? "EMBI" : r.tipo.startsWith("Spread") ? (r.tipo.includes("Bund") ? "vs Bund" : "vs Tesoro") : r.tipo)}</span>`;
         const td = x.ind.riesgo.valor == null ? `<td>${nf(r.valor, 0)}</td>` : celdaZ(x, "riesgo", nf(r.valor, 0));
         return td.replace("</td>", sub + "</td>"); }, med: M => nf(M.riesgo, 0) },
-      { h: "Reservas (US$ mm)", f: x => x.reservas ? `<td>${usdmm(x.reservas.valor)}<span class="sub">${esc(x.reservas.periodo || fd(x.reservas.fecha))}</span></td>` : `<td class="na">—</td>` },
-      { h: "Reservas / PBI", f: x => x.moneda_reserva ? `<td class="na" title="Emite o comparte una moneda de reserva">n/a</td>` : celdaZ(x, "reservas_pbi", indVal("reservas_pbi", x.ind.reservas_pbi.valor)), med: M => indVal("reservas_pbi", M.reservas_pbi) },
-      { h: "Deuda CP / reservas", f: x => x.moneda_reserva ? `<td class="na">n/a</td>` : celdaZ(x, "deuda_cp_reservas", indVal("deuda_cp_reservas", x.ind.deuda_cp_reservas.valor)).replace("</td>", x.deuda_cp_reservas ? `<span class="sub">${esc(x.deuda_cp_reservas.anio)}</span></td>` : "</td>"), med: M => indVal("deuda_cp_reservas", M.deuda_cp_reservas) },
-      { h: "Cuenta corriente / PBI", f: x => celdaZ(x, "cta_cte", indVal("cta_cte", x.cta_cte)), med: M => indVal("cta_cte", M.cta_cte) },
-      { h: "Deuda pública / PBI", f: x => celdaZ(x, "deuda_pbi", indVal("deuda_pbi", x.deuda_pbi)), med: M => indVal("deuda_pbi", M.deuda_pbi) },
-      { h: "Resultado fiscal / PBI", f: x => celdaZ(x, "res_fiscal", indVal("res_fiscal", x.res_fiscal)), med: M => indVal("res_fiscal", M.res_fiscal) },
-      { h: "Resultado primario / PBI", f: x => celdaZ(x, "res_primario", indVal("res_primario", x.res_primario)), med: M => indVal("res_primario", M.res_primario) },
-      { h: "Inflación interanual", f: x => { const i = x.inflacion; return celdaZ(x, "inflacion", indVal("inflacion", i && i.interanual)).replace("</td>", i ? `<span class="sub">${esc(fmes(i.mes))}</span></td>` : "</td>"); }, med: M => indVal("inflacion", M.inflacion) },
-      { h: "Inflación mensual", f: x => x.inflacion && x.inflacion.mensual != null ? `<td>${nf(x.inflacion.mensual, 1)}%</td>` : `<td class="na">—</td>` },
-      { h: "Tasa de referencia", f: x => x.tasa ? `<td title="${esc(x.tasa.nombre)}">${nf(x.tasa.valor, 2)}%<span class="sub">${esc(x.id === "AR" ? "TAMAR" : fd(x.tasa.fecha))}</span></td>` : `<td class="na">—</td>` },
+      { h: "Reservas (US$ mm)", u: URLS.iip, f: x => x.reservas ? `<td>${usdmm(x.reservas.valor)}<span class="sub">${esc(x.reservas.periodo || fd(x.reservas.fecha))}</span></td>` : `<td class="na">—</td>` },
+      { h: "Reservas / PBI", u: URLS.iip, f: x => x.moneda_reserva ? `<td class="na" title="Emite o comparte una moneda de reserva">n/a</td>` : celdaZ(x, "reservas_pbi", indVal("reservas_pbi", x.ind.reservas_pbi.valor)), med: M => indVal("reservas_pbi", M.reservas_pbi) },
+      { h: "Deuda CP / reservas", u: URLS.bmcp, f: x => x.moneda_reserva ? `<td class="na">n/a</td>` : celdaZ(x, "deuda_cp_reservas", indVal("deuda_cp_reservas", x.ind.deuda_cp_reservas.valor)).replace("</td>", x.deuda_cp_reservas ? `<span class="sub">${esc(x.deuda_cp_reservas.anio)}</span></td>` : "</td>"), med: M => indVal("deuda_cp_reservas", M.deuda_cp_reservas) },
+      { h: "Cuenta corriente / PBI", u: URLS.weo, f: x => celdaZ(x, "cta_cte", indVal("cta_cte", x.cta_cte)), med: M => indVal("cta_cte", M.cta_cte) },
+      { h: "Deuda pública / PBI", u: URLS.weo, f: x => celdaZ(x, "deuda_pbi", indVal("deuda_pbi", x.deuda_pbi)), med: M => indVal("deuda_pbi", M.deuda_pbi) },
+      { h: "Resultado fiscal / PBI", u: URLS.weo, f: x => celdaZ(x, "res_fiscal", indVal("res_fiscal", x.res_fiscal)), med: M => indVal("res_fiscal", M.res_fiscal) },
+      { h: "Resultado primario / PBI", u: URLS.weo, f: x => celdaZ(x, "res_primario", indVal("res_primario", x.res_primario)), med: M => indVal("res_primario", M.res_primario) },
+      { h: "Inflación interanual", u: URLS.cpi, f: x => { const i = x.inflacion; return celdaZ(x, "inflacion", indVal("inflacion", i && i.interanual)).replace("</td>", i ? `<span class="sub">${esc(fmes(i.mes))}</span></td>` : "</td>"); }, med: M => indVal("inflacion", M.inflacion) },
+      { h: "Inflación mensual", u: URLS.cpi, f: x => x.inflacion && x.inflacion.mensual != null ? `<td>${nf(x.inflacion.mensual, 1)}%</td>` : `<td class="na">—</td>` },
+      { h: "Tasa de referencia", u: URLS.bis, f: x => x.tasa ? `<td title="${esc(x.tasa.nombre)}">${nf(x.tasa.valor, 2)}%<span class="sub">${esc(x.id === "AR" ? "TAMAR" : fd(x.tasa.fecha))}</span></td>` : `<td class="na">—</td>` },
       { h: "Tasa real", f: x => celdaZ(x, "tasa_real", indVal("tasa_real", x.tasa_real)), med: M => indVal("tasa_real", M.tasa_real) },
-      { h: "Desempleo", f: x => celdaZ(x, "desempleo", indVal("desempleo", x.desempleo && x.desempleo.valor)).replace("</td>", x.desempleo ? `<span class="sub">${esc(x.desempleo.periodo || "")}</span></td>` : "</td>"), med: M => indVal("desempleo", M.desempleo) },
-      { h: "Crecimiento PBI", f: x => celdaZ(x, "crecimiento", indVal("crecimiento", x.crecimiento)), med: M => indVal("crecimiento", M.crecimiento) },
-      { h: "PBI (US$ miles de mill.)", f: x => `<td>${usdbn(x.pbi_usd)}</td>` },
+      { h: "Desempleo", u: URLS.ilo, f: x => celdaZ(x, "desempleo", indVal("desempleo", x.desempleo && x.desempleo.valor)).replace("</td>", x.desempleo ? `<span class="sub">${esc(x.desempleo.periodo || "")}</span></td>` : "</td>"), med: M => indVal("desempleo", M.desempleo) },
+      { h: "Crecimiento PBI", u: URLS.weo, f: x => celdaZ(x, "crecimiento", indVal("crecimiento", x.crecimiento)), med: M => indVal("crecimiento", M.crecimiento) },
+      { h: "PBI (US$ miles de mill.)", u: URLS.weo, f: x => `<td>${usdbn(x.pbi_usd)}</td>` },
     ];
   }
 
@@ -342,22 +433,22 @@ details.avisos ul { margin: 6px 0 0; padding-left: 18px; }
     const vf = (o, k) => o && o[k] != null ? `<td class="${cls(-o[k])}" title="Suba = la moneda pierde valor contra el dólar">${pct(o[k])}</td>` : `<td class="na">—</td>`;
     const vm = (k, pref) => M => pct(M[pref + "_" + k]);
     return [
-      { h: "Moneda por US$", f: x => x.fx ? `<td>${nf(x.fx.valor, x.moneda === "EUR" ? 4 : x.fx.valor > 100 ? 1 : 3)}<span class="sub">${esc(x.moneda)}${x.id === "AR" ? " · mayorista" : ""}</span></td>` : `<td class="na">${x.id === "US" ? "base" : "—"}</td>` },
+      { h: "Moneda por US$", u: URLS.monedas, f: x => x.fx ? `<td>${nf(x.fx.valor, x.moneda === "EUR" ? 4 : x.fx.valor > 100 ? 1 : 3)}<span class="sub">${esc(x.moneda)}${x.id === "AR" ? " · mayorista" : ""}</span></td>` : `<td class="na">${x.id === "US" ? "base" : "—"}</td>` },
       { h: "Moneda día", f: x => vf(x.fx, "d"), med: vm("d", "fx") },
       { h: "Semana", f: x => vf(x.fx, "s"), med: vm("s", "fx") },
       { h: "Mes", f: x => vf(x.fx, "m"), med: vm("m", "fx") },
       { h: "Desde enero", f: x => vf(x.fx, "ytd"), med: vm("ytd", "fx") },
       { h: "12 meses", f: x => vf(x.fx, "a12"), med: vm("a12", "fx") },
       { h: "Volat. 3m", f: x => celdaZ(x, "vol_fx", indVal("vol_fx", x.fx && x.fx.vol3m)), med: M => indVal("vol_fx", M.vol_fx) },
-      { h: "Índice", f: x => x.indice ? `<td class="txt">${esc(x.indice.nombre)}</td>` : `<td class="na txt">Sin índice representativo</td>` },
+      { h: "Índice", u: URLS.indices, f: x => x.indice ? `<td class="txt">${esc(x.indice.nombre)}</td>` : `<td class="na txt">Sin índice representativo</td>` },
       { h: "En US$ día", f: x => v(x.indice && x.indice.usd, "d"), med: vm("d", "indice_usd") },
       { h: "Semana", f: x => v(x.indice && x.indice.usd, "s"), med: vm("s", "indice_usd") },
       { h: "Mes", f: x => v(x.indice && x.indice.usd, "m"), med: vm("m", "indice_usd") },
       { h: "Desde enero", f: x => v(x.indice && x.indice.usd, "ytd"), med: vm("ytd", "indice_usd") },
       { h: "12 meses", f: x => celdaZ(x, "indice_usd", pct(x.indice && x.indice.usd && x.indice.usd.a12)), med: vm("a12", "indice_usd") },
       { h: "En moneda local, desde enero", f: x => v(x.indice && x.indice.local, "ytd") },
-      { h: "Bono 10 años", f: x => x.bono10 ? `<td>${nf(x.bono10.valor, 2)}%<span class="sub">día ${pb(x.bono10.d_pb)} pb</span></td>` : `<td class="na">—</td>` },
-      { h: "Riesgo país (pb)", f: x => x.riesgo ? `<td>${nf(x.riesgo.valor, 0)}<span class="sub"${x.riesgo.viejo ? ' style="color:var(--warn)"' : ""}>${x.riesgo.viejo ? "dato del " + fd(x.riesgo.fecha) : x.riesgo.tipo === "EMBI" ? `día ${pb(x.riesgo.d_pb)} · año ${pb(x.riesgo.ytd_pb)}` : esc(x.riesgo.tipo.replace("Spread 10 años ", ""))}</span></td>` : `<td class="na">—</td>`, med: M => nf(M.riesgo, 0) },
+      { h: "Bono 10 años", u: URLS.bonos, f: x => x.bono10 ? `<td>${nf(x.bono10.valor, 2)}%<span class="sub">día ${pb(x.bono10.d_pb)} pb</span></td>` : `<td class="na">—</td>` },
+      { h: "Riesgo país (pb)", u: URLS.embi, f: x => x.riesgo ? `<td>${nf(x.riesgo.valor, 0)}<span class="sub"${x.riesgo.viejo ? ' style="color:var(--warn)"' : ""}>${x.riesgo.viejo ? "dato del " + fd(x.riesgo.fecha) : x.riesgo.tipo === "EMBI" ? `día ${pb(x.riesgo.d_pb)} · año ${pb(x.riesgo.ytd_pb)}` : esc(x.riesgo.tipo.replace("Spread 10 años ", ""))}</span></td>` : `<td class="na">—</td>`, med: M => nf(M.riesgo, 0) },
     ];
   }
 
@@ -371,7 +462,7 @@ details.avisos ul { margin: 6px 0 0; padding-left: 18px; }
       if (gm) rows += filaMediana(gm, cols);
     });
     rows += filaMediana("Emergentes", cols) + filaMediana("Todos", cols);
-    return `<table class="t" id="tablaPaises"><thead><tr><th>País</th>${cols.map(c => `<th>${esc(c.h)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>`;
+    return `<table class="t" id="tablaPaises"><thead><tr><th>País</th>${cols.map(c => `<th>${esc(c.h)}${c.u ? fte(c.u, "") : ""}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>`;
   }
 
   function general() {
@@ -388,27 +479,27 @@ details.avisos ul { margin: 6px 0 0; padding-left: 18px; }
     const c = x.calificacion || {};
     const z = zScore(x.puntaje);
     const r = x.riesgo, fx = x.fx;
-    const kpi = (k, v, d, sem) => `<div class="kpi"><span class="k">${k}</span><span class="v">${sem == null ? v : semTxt(sem, v)}</span><span class="d">${d || ""}</span></div>`;
+    const kpi = (k, v, d, sem, u) => `<div class="kpi"><span class="k">${k}</span><span class="v">${sem == null ? v : semTxt(sem, v)}</span><span class="d">${d || ""}${u ? fte(u) : ""}</span></div>`;
 
     let h = `<p><a href="#" data-p="">← Todos los países</a></p>
       <section class="sec"><div class="ficha-top"><div><div class="muted" style="font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700">${esc(GRP[x.grupo])}${x.principal ? "" : " · país de referencia"}</div>
         <h2 style="font-size:30px">${esc(x.nombre)}</h2></div>
         <div style="text-align:right"><div class="muted" style="font-size:12px">Puntaje de confianza</div><div class="big z${z ?? "n"}">${x.puntaje == null ? "—" : nf(x.puntaje, 0)}<span class="muted" style="font-size:14px"> /100</span></div>
         <div class="muted" style="font-size:12.5px">${x.ranking ? `Puesto ${x.ranking} de ${D.paises.filter(y => y.puntaje != null).length}` : ""}</div></div></div>
-        <div class="cal3"><div>S&amp;P<b>${esc(c.sp || "—")}</b> <span class="muted">${esc(c.sp_persp || "")}</span></div><div>Moody's<b>${esc(c.moodys || "—")}</b> <span class="muted">${esc(c.moodys_persp || "")}</span></div><div>Fitch<b>${esc(c.fitch || "—")}</b> <span class="muted">${esc(c.fitch_persp || "")}</span></div>
+        <div class="cal3"><div>S&amp;P<b>${esc(c.sp || "—")}</b> <span class="muted">${esc(c.sp_persp || "")}</span></div><div>Moody's<b>${esc(c.moodys || "—")}</b> <span class="muted">${esc(c.moodys_persp || "")}</span></div><div>Fitch<b>${esc(c.fitch || "—")}</b> <span class="muted">${esc(c.fitch_persp || "")}</span></div><div style="background:none;border:0">${fte(x.fuentes.calificacion, "calificaciones")}</div>
           <div class="muted" style="background:none;border:0">${esc(c.ultimo_cambio || "")}</div></div></section>`;
 
     // KPIs de mercado
     h += `<section class="sec"><div class="sec-head"><h2>Hoy</h2><small>${esc(fd(D.actualizado))}</small></div><div class="kpis">`;
     if (r) h += kpi(r.tipo === "EMBI" ? "Riesgo país (EMBI)" : esc(r.tipo), nf(r.valor, 0) + " pb",
-      r.viejo ? `<span style="color:var(--warn)">último dato publicado: ${fd(r.fecha)}</span>` : r.tipo === "EMBI" ? `día ${pb(r.d_pb)} · desde enero ${pb(r.ytd_pb)} · ${fd(r.fecha)}` : (x.ind.riesgo.valor == null ? `${fd(r.fecha)} · informativo, no puntúa` : fd(r.fecha)), x.ind.riesgo.sem);
+      r.viejo ? `<span style="color:var(--warn)">último dato publicado: ${fd(r.fecha)}</span>` : r.tipo === "EMBI" ? `día ${pb(r.d_pb)} · desde enero ${pb(r.ytd_pb)} · ${fd(r.fecha)}` : (x.ind.riesgo.valor == null ? `${fd(r.fecha)} · informativo, no puntúa` : fd(r.fecha)), x.ind.riesgo.sem, x.fuentes.riesgo);
     else if (x.id === "UY") h += kpi("Riesgo país", "—", "Sin fuente automática (ver «Cómo se arma»)");
-    if (x.bono10) h += kpi("Bono a 10 años (moneda local)", nf(x.bono10.valor, 2) + "%", `día ${pb(x.bono10.d_pb)} pb · desde enero ${pb(x.bono10.ytd_pb)} pb`);
-    if (x.tasa) h += kpi(esc(x.tasa.nombre), nf(x.tasa.valor, 2) + "%", `${fd(x.tasa.fecha)} · tasa real ${x.tasa_real == null ? "—" : (x.tasa_real > 0 ? "+" : "") + nf(x.tasa_real, 1)} pp`, x.ind.tasa_real.sem);
-    if (x.inflacion) h += kpi("Inflación interanual", nf(x.inflacion.interanual, 1) + "%", `${fmes(x.inflacion.mes)} · mensual ${x.inflacion.mensual == null ? "—" : nf(x.inflacion.mensual, 1) + "%"}${x.inflacion.acum_anio != null ? " · acum. año " + nf(x.inflacion.acum_anio, 1) + "%" : ""}`, x.ind.inflacion.sem);
-    if (fx) h += kpi(`${esc(x.moneda)} por US$`, nf(fx.valor, x.moneda === "EUR" ? 4 : 2), `desde enero ${pct(fx.ytd)} · 12 meses ${pct(fx.a12)}`, x.ind.vol_fx.sem);
-    if (x.reservas) h += kpi("Reservas brutas", "US$ " + usdmm(x.reservas.valor) + " mm", `${esc(x.reservas.periodo || fd(x.reservas.fecha))} · ${x.reservas_pbi == null ? "" : nf(x.reservas_pbi, 1) + "% del PBI"}`);
-    if (x.desempleo) h += kpi("Desempleo", nf(x.desempleo.valor, 1) + "%", esc(x.desempleo.periodo || ""), x.ind.desempleo.sem);
+    if (x.bono10) h += kpi("Bono a 10 años (moneda local)", nf(x.bono10.valor, 2) + "%", `día ${pb(x.bono10.d_pb)} pb · desde enero ${pb(x.bono10.ytd_pb)} pb`, null, x.fuentes.bono);
+    if (x.tasa) h += kpi(esc(x.tasa.nombre), nf(x.tasa.valor, 2) + "%", `${fd(x.tasa.fecha)} · tasa real ${x.tasa_real == null ? "—" : (x.tasa_real > 0 ? "+" : "") + nf(x.tasa_real, 1)} pp`, x.ind.tasa_real.sem, x.fuentes.tasa);
+    if (x.inflacion) h += kpi("Inflación interanual", nf(x.inflacion.interanual, 1) + "%", `${fmes(x.inflacion.mes)} · mensual ${x.inflacion.mensual == null ? "—" : nf(x.inflacion.mensual, 1) + "%"}${x.inflacion.acum_anio != null ? " · acum. año " + nf(x.inflacion.acum_anio, 1) + "%" : ""}`, x.ind.inflacion.sem, x.fuentes.inflacion);
+    if (fx) h += kpi(`${esc(x.moneda)} por US$`, nf(fx.valor, x.moneda === "EUR" ? 4 : 2), `desde enero ${pct(fx.ytd)} · 12 meses ${pct(fx.a12)}`, x.ind.vol_fx.sem, x.fuentes.fx);
+    if (x.reservas) h += kpi("Reservas brutas", "US$ " + usdmm(x.reservas.valor) + " mm", `${esc(x.reservas.periodo || fd(x.reservas.fecha))} · ${x.reservas_pbi == null ? "" : nf(x.reservas_pbi, 1) + "% del PBI"}`, null, x.fuentes.reservas);
+    if (x.desempleo) h += kpi("Desempleo", nf(x.desempleo.valor, 1) + "%", esc(x.desempleo.periodo || ""), x.ind.desempleo.sem, x.fuentes.desempleo);
     h += `</div></section>`;
 
     // Bloques con indicadores vs mediana
@@ -418,14 +509,14 @@ details.avisos ul { margin: 6px 0 0; padding-left: 18px; }
       const ks = Object.keys(D.indicadores).filter(k => D.indicadores[k].bloque === b);
       h += `<div class="card blk"><div class="hd"><h3>${esc(nombre)} <span class="muted" style="font-weight:400;font-size:12px">· peso ${bl.peso}%</span></h3><span class="s z${zScore(bl.puntaje) ?? "n"}">${bl.puntaje == null ? "—" : nf(bl.puntaje, 0)}</span></div>
         <div class="rows"><div class="row h"><span>Indicador</span><span>País</span><span>Mediana</span><span>Pts.</span></div>
-        ${ks.map(k => { const i = x.ind[k] || {}; return `<div class="row" title="${esc(D.indicadores[k].texto)}"><span>${esc(D.indicadores[k].nombre)}</span><span class="v">${i.valor == null ? (x.moneda_reserva && ["reservas_pbi", "deuda_cp_reservas"].includes(k) ? "n/a" : "—") : semTxt(i.sem, indVal(k, i.valor))}</span><span class="m">${indVal(k, M[k])}</span><span class="p">${i.puntaje == null ? "—" : nf(i.puntaje, 0)}</span></div>`; }).join("")}
+        ${ks.map(k => { const i = x.ind[k] || {}; return `<div class="row" title="${esc(D.indicadores[k].texto)}"><span>${esc(D.indicadores[k].nombre)}${fte(x.fuentes[FUENTE_IND[k]], "")}</span><span class="v">${i.valor == null ? (x.moneda_reserva && ["reservas_pbi", "deuda_cp_reservas"].includes(k) ? "n/a" : "—") : semTxt(i.sem, indVal(k, i.valor))}</span><span class="m">${indVal(k, M[k])}</span><span class="p">${i.puntaje == null ? "—" : nf(i.puntaje, 0)}</span></div>`; }).join("")}
         </div></div>`;
     });
     const info = ["desempleo", "crecimiento", "res_primario"];
     h += `<div class="card blk"><div class="hd"><h3>Otros (no entran al ranking)</h3></div><div class="rows"><div class="row h"><span>Indicador</span><span>País</span><span>Mediana</span><span></span></div>
-      ${info.map(k => { const i = x.ind[k] || {}; return `<div class="row" title="${esc(D.indicadores[k].texto)}"><span>${esc(D.indicadores[k].nombre)}</span><span class="v">${i.valor == null ? "—" : semTxt(i.sem, indVal(k, i.valor))}</span><span class="m">${indVal(k, M[k])}</span><span></span></div>`; }).join("")}
-      ${x.tasa_empleo ? `<div class="row"><span>Tasa de empleo (ocupados / población 15+)</span><span class="v">${nf(x.tasa_empleo.valor, 1)}%</span><span class="m">${esc(x.tasa_empleo.anio)}</span><span></span></div>` : ""}
-      ${x.deuda_externa ? `<div class="row"><span>Deuda externa total (US$ mm)</span><span class="v">${usdmm(x.deuda_externa.valor)}</span><span class="m">${esc(x.deuda_externa.anio)}</span><span></span></div>` : ""}
+      ${info.map(k => { const i = x.ind[k] || {}; return `<div class="row" title="${esc(D.indicadores[k].texto)}"><span>${esc(D.indicadores[k].nombre)}${fte(x.fuentes[FUENTE_IND[k]], "")}</span><span class="v">${i.valor == null ? "—" : semTxt(i.sem, indVal(k, i.valor))}</span><span class="m">${indVal(k, M[k])}</span><span></span></div>`; }).join("")}
+      ${x.tasa_empleo ? `<div class="row"><span>Tasa de empleo (ocupados / población 15+)${fte(x.fuentes.tasa_empleo, "")}</span><span class="v">${nf(x.tasa_empleo.valor, 1)}%</span><span class="m">${esc(x.tasa_empleo.anio)}</span><span></span></div>` : ""}
+      ${x.deuda_externa ? `<div class="row"><span>Deuda externa total (US$ mm)${fte(x.fuentes.deuda_externa, "")}</span><span class="v">${usdmm(x.deuda_externa.valor)}</span><span class="m">${esc(x.deuda_externa.anio)}</span><span></span></div>` : ""}
       </div></div></div></section>`;
 
     // Argentina: todos los dólares
@@ -433,35 +524,35 @@ details.avisos ul { margin: 6px 0 0; padding-left: 18px; }
       const ds = ["oficial", "mayorista", "mep", "ccl", "blue", "tarjeta"].filter(k => x.dolares[k]);
       h += `<section class="sec"><div class="sec-head"><h2>Dólares</h2><small>Pesos por dólar (venta) · variaciones contra el cierre de cada fecha</small></div><div class="scroll"><table class="t"><thead><tr><th>Dólar</th><th>Valor</th><th>Brecha vs oficial</th><th>Día</th><th>Semana</th><th>Mes</th><th>Desde enero</th><th>12 meses</th></tr></thead><tbody>
         ${ds.map(k => { const d = x.dolares[k]; const v = p => d[p] == null ? `<td class="na">—</td>` : `<td class="${cls(d[p])}">${pct(d[p])}</td>`; return `<tr><td class="txt"><b>${esc(d.nombre)}</b><span class="sub">${fd(d.fecha)}</span></td><td>$ ${nf(d.valor, 2)}</td><td>${d.brecha == null ? "—" : pct(d.brecha)}</td>${["d", "s", "m", "ytd", "a12"].map(v).join("")}</tr>`; }).join("")}
-        </tbody></table></div><p class="note">Fuente: dolarapi.com (dato del día) y argentinadatos.com (historia). Brecha: contra el oficial del BNA.</p></section>`;
+        </tbody></table></div><p class="note">Fuente: <a href="https://dolarapi.com" target="_blank" rel="noopener">dolarapi.com ↗</a> (dato del día) y <a href="https://argentinadatos.com" target="_blank" rel="noopener">argentinadatos.com ↗</a> (historia). Brecha: contra el oficial del BNA.</p></section>`;
     }
 
-    // Moneda e índice: gráficos
-    h += `<section class="sec"><div class="sec-head"><h2>Moneda y bolsa</h2><small>Último año, datos semanales</small></div><div class="grid2">`;
-    if (fx && fx.serie && fx.serie.length) {
-      h += `<div class="card"><h3>${esc(x.moneda)} por dólar</h3>${linea([{ nombre: x.moneda + " por US$", color: "var(--s1)", pts: fx.serie }], { titulo: "Moneda" })}
-        <div class="rows"><div class="row h"><span>Variación</span><span>País</span><span>Mediana</span><span></span></div>
+    // Moneda, bolsa, riesgo y reservas: gráficos con período elegible (se completan al llegar la historia)
+    GRAFS = [];
+    if (fx) GRAFS.push({ key: "fx", titulo: `${x.moneda} por dólar`, unidad: x.moneda, fuente: x.fuentes.fx, fuenteTxt: fx.fuente, invertir: true,
+      series: [{ campo: "fx", nombre: x.moneda + " por US$", color: "var(--s1)", actual: [fx.fecha, fx.valor], respaldo: fx.serie }],
+      pie: `Suba = la moneda se deprecia (hacen falta más unidades por dólar).${x.moneda === "EUR" ? " Para el euro se muestra euros por dólar, para que se lea igual que el resto." : ""}`,
+      extra: `<div class="rows"><div class="row h"><span>Variación</span><span>País</span><span>Mediana</span><span></span></div>
         ${[["d", "Día"], ["s", "Semana"], ["m", "Mes"], ["ytd", "Desde enero"], ["a12", "12 meses"]].map(([k, n]) => `<div class="row"><span>${n}</span><span class="v ${cls(fx[k] == null ? null : -fx[k])}">${pct(fx[k])}</span><span class="m">${pct(M["fx_" + k])}</span><span></span></div>`).join("")}
-        <div class="row"><span>Volatilidad 3 meses (anualizada)</span><span class="v">${fx.vol3m == null ? "—" : nf(fx.vol3m, 1) + "%"}</span><span class="m">${indVal("vol_fx", M.vol_fx)}</span><span></span></div></div>
-        <p class="note">Suba = la moneda se deprecia (hacen falta más unidades por dólar), por eso va en rojo. Fuente: ${esc(fx.fuente || "")}.${x.moneda === "EUR" ? " Para el euro se muestra euros por dólar, para que se lea igual que el resto." : ""}</p></div>`;
-    }
+        <div class="row"><span>Volatilidad 3 meses (anualizada)</span><span class="v">${fx.vol3m == null ? "—" : nf(fx.vol3m, 1) + "%"}</span><span class="m">${indVal("vol_fx", M.vol_fx)}</span><span></span></div></div>` });
     if (x.indice) {
       const ix = x.indice;
-      h += `<div class="card"><h3>${esc(ix.nombre)}</h3>${linea([{ nombre: "En US$", color: "var(--s1)", pts: base100(ix.usd.serie || []) }, { nombre: "En moneda local", color: "var(--s2)", pts: base100(ix.local.serie || []) }], { base100: true, titulo: "Índice base 100" })}
-        <div class="rows"><div class="row h"><span>Variación</span><span>En US$</span><span>Local</span><span></span></div>
-        ${[["d", "Día"], ["s", "Semana"], ["m", "Mes"], ["ytd", "Desde enero"], ["a12", "12 meses"]].map(([k, n]) => `<div class="row"><span>${n}</span><span class="v ${cls(ix.usd[k])}">${pct(ix.usd[k])}</span><span class="m ${cls(ix.local[k])}">${pct(ix.local[k])}</span><span></span></div>`).join("")}
-        </div><p class="note">Base 100 hace un año. ${esc(ix.nota || "")} Fuente: ${esc(ix.fuente || "")}.</p></div>`;
-    } else if (x.id === "UY") {
-      h += `<div class="card"><h3>Bolsa</h3><p class="note">Uruguay no tiene un índice bursátil representativo: la bolsa local opera casi solo bonos.</p></div>`;
+      GRAFS.push({ key: "idx", titulo: ix.nombre, base100: true, fuente: x.fuentes.indice, fuenteTxt: ix.fuente,
+        series: [{ campo: "idx_usd", nombre: "En US$", color: "var(--s1)", actual: [ix.usd.fecha, ix.usd.valor], respaldo: ix.usd.serie },
+                 { campo: "idx_local", nombre: "En moneda local", color: "var(--s2)", actual: [ix.local.fecha, ix.local.valor], respaldo: ix.local.serie }],
+        pie: `Base 100 al comienzo del período elegido. ${ix.nota || ""}`,
+        extra: `<div class="rows"><div class="row h"><span>Variación</span><span>En US$</span><span>Local</span><span></span></div>
+        ${[["d", "Día"], ["s", "Semana"], ["m", "Mes"], ["ytd", "Desde enero"], ["a12", "12 meses"]].map(([k, n]) => `<div class="row"><span>${n}</span><span class="v ${cls(ix.usd[k])}">${pct(ix.usd[k])}</span><span class="m ${cls(ix.local[k])}">${pct(ix.local[k])}</span><span></span></div>`).join("")}</div>` });
     }
-    if (r && r.serie && r.serie.length) {
-      h += `<div class="card"><h3>Riesgo país (EMBI)</h3>${linea([{ nombre: "EMBI " + x.nombre, color: "var(--s1)", pts: r.serie }], { titulo: "Riesgo país" })}<p class="note">${esc(r.fuente)}</p></div>`;
-    }
-    if (x.reservas && x.reservas.serie && x.reservas.serie.length) {
-      const s = x.reservas.serie; const sem = []; let u = null;
-      s.forEach(p => { const k = p[0].slice(0, 8) + (p[0].slice(8) < "16" ? "a" : "b"); if (k !== u) { sem.push([p[0], p[1]]); u = k; } else sem[sem.length - 1] = [p[0], p[1]]; });
-      h += `<div class="card"><h3>Reservas brutas del BCRA</h3>${linea([{ nombre: "US$ millones", color: "var(--s1)", pts: sem }], { titulo: "Reservas" })}<p class="note">Fuente: BCRA, dato diario en millones de dólares. Reservas netas (metodología FMI y de consultoras): próxima entrega.</p></div>`;
-    }
+    if (r && (r.tipo === "EMBI")) GRAFS.push({ key: "riesgo", titulo: "Riesgo país (EMBI)", unidad: "pb", difPb: true, fuente: x.fuentes.riesgo, fuenteTxt: r.fuente, invertir: true,
+      series: [{ campo: "riesgo", nombre: "EMBI " + x.nombre, color: "var(--s1)", actual: [r.fecha, r.valor], respaldo: r.serie }],
+      pie: r.viejo ? `El BCRP no publica el EMBI diario desde el ${fd(r.fecha)}.` : "Puntos básicos sobre el Tesoro de EE.UU." });
+    if (x.id === "AR" && x.reservas) GRAFS.push({ key: "reservas", titulo: "Reservas brutas del BCRA", unidad: "US$ mm", fuente: x.fuentes.reservas, fuenteTxt: "BCRA (dato diario, millones de US$)",
+      series: [{ campo: "reservas", nombre: "US$ millones", color: "var(--s1)", actual: [x.reservas.fecha, x.reservas.valor / 1e6], respaldo: (x.reservas.serie || []) }],
+      pie: "Reservas netas (metodología FMI y de consultoras): próxima entrega." });
+    h += `<section class="sec"><div class="sec-head"><h2>Gráficos</h2><small>Elegí el período en cada gráfico: 1 mes, 6 meses, 1, 3, 5 o 10 años</small></div><div class="grid2">`;
+    h += GRAFS.map(g => `<div class="card" data-graf="${g.key}"><h3>${esc(g.titulo)}</h3><div class="gbody"><p class="note">Cargando historia…</p></div>${g.extra || ""}</div>`).join("");
+    if (!x.indice && x.id === "UY") h += `<div class="card"><h3>Bolsa</h3><p class="note">Uruguay no tiene un índice bursátil representativo: la bolsa local opera casi solo bonos.</p></div>`;
     h += `</div></section>`;
 
     // Macro anual del FMI
@@ -473,7 +564,7 @@ details.avisos ul { margin: 6px 0 0; padding-left: 18px; }
       ["GGXWDG_NGDP", "Deuda pública / PBI", v => nf(v, 1) + "%"], ["GGXCNL_NGDP", "Resultado fiscal / PBI", v => pct(v)], ["GGXONLB_NGDP", "Resultado primario / PBI", v => pct(v)],
       ["BCA_NGDPD", "Cuenta corriente / PBI", v => pct(v)], ["LP", "Población (millones)", v => nf(v / 1e6, 1)]];
     if (anios.length) {
-      h += `<section class="sec"><div class="sec-head"><h2>Macroeconomía (FMI)</h2><small>Perspectivas de la Economía Mundial ${esc(fmes(W.publicado))} · «e» = estimación o proyección del FMI</small></div><div class="scroll"><table class="t"><thead><tr><th>Indicador</th>${anios.map(a => `<th>${a}</th>`).join("")}</tr></thead><tbody>
+      h += `<section class="sec"><div class="sec-head"><h2>Macroeconomía (FMI)</h2><small>Perspectivas de la Economía Mundial ${esc(fmes(W.publicado))} · «e» = estimación o proyección del FMI ·${fte(x.fuentes.weo, "ver en el FMI")}</small></div><div class="scroll"><table class="t"><thead><tr><th>Indicador</th>${anios.map(a => `<th>${a}</th>`).join("")}</tr></thead><tbody>
         ${filasW.map(([k, n, f]) => `<tr><td class="txt">${n}</td>${anios.map(a => { const v = (Dt[k] || {})[a]; const e = real[k] && +a > +real[k]; return `<td>${v == null ? "—" : f(v) + (e ? "e" : "")}</td>`; }).join("")}</tr>`).join("")}
         </tbody></table></div></section>`;
     }
@@ -512,11 +603,14 @@ details.avisos ul { margin: 6px 0 0; padding-left: 18px; }
     const id = decodeURIComponent(location.hash.slice(1));
     const x = D.paises.find(p => p.id === id);
     $("#main").innerHTML = x ? ficha(x) : general();
+    if (x) pintarGrafs(x);
     $("#titulo").textContent = x ? `${x.nombre} · confianza` : "Confianza de países";
     document.title = (x ? x.nombre : "Países") + " · Tablero de Mercados";
     if (x) window.scrollTo(0, 0);
   }
   $("#main").addEventListener("click", e => {
+    const rg = e.target.closest("[data-rg]");
+    if (rg) { if (rg.disabled) return; rangoSel[rg.dataset.g] = rg.dataset.rg; const g = GRAFS.find(q => q.key === rg.dataset.g); if (g) pintarGraf(g); return; }
     const b = e.target.closest("[data-v]");
     if (b) { vista = b.dataset.v; render(); return; }
     const p = e.target.closest("[data-p]");

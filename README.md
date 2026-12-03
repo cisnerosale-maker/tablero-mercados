@@ -171,7 +171,8 @@ Confianza de 13 países (Argentina, Brasil, Chile, Uruguay, Colombia, España, I
 | `data/paises/actual.json` | Lo que lee la página | No: lo escribe el programa |
 | `data/paises/macro.json` | Datos macro (FMI, OIT, Banco Mundial, BIS, BCRA): se renuevan una vez por día | No |
 | `data/paises/historial.json` | Historia propia de los bonos a 10 años | No |
-| `data/paises/merval_sp.json` | Cierres del S&P Merval hasta el 16/10/2026 (base del empalme con el MSCI Merval) | No |
+| `data/paises/series.json` | Historia de hasta 10 años para los gráficos (diaria 200 días, semanal hasta 5 años, mensual después): se rearma una vez por día | No |
+| `data/paises/merval_sp.json` | Cierres del S&P Merval desde 2016 hasta el 16/10/2026 (base del empalme con el MSCI Merval) | No |
 | `data/paises/manual.json` | Calificaciones (S&P, Moody's, Fitch) y riesgo país de Uruguay | Sí, cuando cambia una calificación |
 
 Corre dentro de **Actualizar datos** (cada 15 minutos en horario de mercado, después de `update_data.py`) y con el botón **Actualizar mercados** de la página. Si una fuente falla, se conserva el último dato bueno y queda el aviso al pie de la página.
