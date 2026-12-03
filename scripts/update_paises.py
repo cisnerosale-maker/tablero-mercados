@@ -590,6 +590,70 @@ def bcrp_embi(avisos):
     return out
 
 
+def despike(pts, u=0.02, final=True):
+    """Saca saltos de un día que se revierten al siguiente (Yahoo mezcla cotizaciones de distintas fuentes en algunas monedas)."""
+    pts = [(d, v) for d, v in pts if v]
+    out = []
+    for i, (d, v) in enumerate(pts):
+        if out and i + 1 < len(pts):
+            a, b = out[-1][1], pts[i + 1][1]
+            if abs(v / a - 1) > u and abs(b / a - 1) < u / 2:
+                continue
+        out.append((d, v))
+    if final and len(out) > 2 and abs(out[-1][1] / out[-2][1] - 1) > 1.5 * u:
+        out = out[:-1]
+    return out
+
+
+def fx_oficiales(avisos):
+    """Tipos de cambio oficiales (moneda local por dólar): son más limpios que los de Yahoo para América Latina."""
+    hoy = ahora().date()
+    desde = hoy - dt.timedelta(days=430)
+    out = {}
+    try:  # Real: PTAX del Banco Central de Brasil
+        url = ("https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/"
+               "CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)"
+               f"?@dataInicial='{desde:%m-%d-%Y}'&@dataFinalCotacao='{hoy:%m-%d-%Y}'&$format=json&$select=cotacaoVenda,dataHoraCotacao")
+        rows = get(url, timeout=40).json()["value"]
+        out["BRL"] = {"pts": sorted({r["dataHoraCotacao"][:10]: float(r["cotacaoVenda"]) for r in rows}.items()), "fuente": "Banco Central de Brasil (PTAX)"}
+    except Exception as e:
+        avisos.append(f"Real (PTAX): {e}")
+    try:  # Peso chileno: dólar observado
+        serie = {}
+        for anio in sorted({desde.year, hoy.year}):
+            for x in get(f"https://mindicador.cl/api/dolar/{anio}", timeout=60, intentos=3).json().get("serie", []):
+                serie[x["fecha"][:10]] = float(x["valor"])
+        out["CLP"] = {"pts": sorted(serie.items()), "fuente": "Banco Central de Chile (dólar observado)"}
+    except Exception as e:
+        avisos.append(f"Peso chileno (mindicador): {e}")
+    for base_url in ("https://api.frankfurter.dev/v1", "https://api.frankfurter.app"):  # BCE: euro, yen, baht, peso mexicano
+        try:
+            j = get(f"{base_url}/{desde:%Y-%m-%d}..?base=USD&symbols=EUR,JPY,THB,MXN", timeout=40).json()
+            for cur in ("EUR", "JPY", "THB", "MXN"):
+                out[cur] = {"pts": sorted((f, float(v[cur])) for f, v in j["rates"].items() if cur in v), "fuente": "Banco Central Europeo (referencia diaria)"}
+            break
+        except Exception as e:
+            avisos.append(f"Monedas BCE ({base_url}): {e}")
+    try:  # Peso colombiano: TRM (Superintendencia Financiera, datos.gov.co)
+        j = get(f"https://www.datos.gov.co/resource/32sa-8pi3.json?$where=vigenciadesde>='{desde}T00:00:00'&$order=vigenciadesde&$limit=2000", timeout=60).json()
+        out["COP"] = {"pts": sorted((x["vigenciadesde"][:10], float(x["valor"])) for x in j if x.get("valor")), "fuente": "TRM (Superintendencia Financiera de Colombia)"}
+    except Exception as e:
+        avisos.append(f"Peso colombiano (TRM): {e}")
+    try:  # Sol: tipo de cambio interbancario venta (BCRP)
+        j = get(f"https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04640PD/json/{desde}/{hoy}", timeout=60).json()
+        pts = []
+        for per in j.get("periods", []):
+            m = re.match(r"(\d{2})\.(\w{3})\.(\d{2})", per["name"])
+            x = num(per["values"][0])
+            if m and x:
+                pts.append((dt.date(2000 + int(m.group(3)), MESES_BCRP[m.group(2)[:3].capitalize()], int(m.group(1))).isoformat(), x))
+        if pts:
+            out["PEN"] = {"pts": sorted(pts), "fuente": "Banco Central de Reserva del Perú (interbancario)"}
+    except Exception as e:
+        avisos.append(f"Sol (BCRP): {e}")
+    return out
+
+
 # ============================================================================= armado
 def ultimo_anio_weo(w: dict, ind: str, anio: int):
     s = (w or {}).get(ind, {})
@@ -637,6 +701,31 @@ def armar(macro: dict, yh: dict, bonos: dict, embi: dict, avisos: list) -> dict:
     bcra = macro.get("bcra", {})
     calif = manual.get("calificaciones", {})
 
+    # Moneda local por dólar: fuente oficial cuando hay; Yahoo (sin saltos raros) como respaldo y para el dato del día
+    oficiales = macro.get("fx", {})
+    monedas = {}
+    for p in PAISES:
+        if not p.get("fx"):
+            continue
+        yh_pts = yh.get(p["fx"], [])
+        if p.get("fx_inv"):
+            yh_pts = [(d, 1 / v) for d, v in yh_pts if v]
+        yh_pts = despike(yh_pts)
+        of = oficiales.get(p["moneda"]) or {}
+        if p["id"] == "AR":
+            may = dict(macro.get("dolares_ar", {}).get("mayorista", []))
+            if tab.get("mayorista", {}).get("valor"):
+                may[tab["mayorista"]["fecha"]] = tab["mayorista"]["valor"]
+            monedas["AR"] = (sorted(may.items()), "Dólar mayorista (BCRA, vía argentinadatos y dolarapi)") if may else (yh_pts, "Yahoo Finance")
+        elif of.get("pts"):
+            serie = dict(of["pts"])
+            # Si Yahoo tiene un día más nuevo que la fuente oficial, se suma como dato del día
+            if yh_pts and yh_pts[-1][0] > max(serie):
+                serie[yh_pts[-1][0]] = yh_pts[-1][1]
+            monedas[p["id"]] = (sorted(serie.items()), of["fuente"] + (" + Yahoo (hoy)" if yh_pts and yh_pts[-1][0] in serie and yh_pts[-1][0] > of["pts"][-1][0] else ""))
+        elif yh_pts:
+            monedas[p["id"]] = (yh_pts, "Yahoo Finance")
+
     paises = []
     for p in PAISES:
         iso = p["iso3"]
@@ -647,14 +736,12 @@ def armar(macro: dict, yh: dict, bonos: dict, embi: dict, avisos: list) -> dict:
 
         # ---------------- moneda
         fx = None
-        if p.get("fx") and yh.get(p["fx"]):
-            pts = yh[p["fx"]]
-            if p.get("fx_inv"):
-                pts = [(d, 1 / v) for d, v in pts if v]
-            fx = variaciones(pts, 4 if p["moneda"] in ("EUR",) else 2)
-            fx["vol3m"] = volatilidad(pts)
+        fx_pts, fx_fuente = monedas.get(p["id"], ([], None))
+        if fx_pts:
+            fx = variaciones(fx_pts, 4 if p["moneda"] in ("EUR",) else 2)
+            fx["vol3m"] = volatilidad(fx_pts)
             fx["unidad"] = f"{p['moneda']} por US$"
-            fx["fuente"] = "Yahoo Finance"
+            fx["fuente"] = fx_fuente
         x["fx"] = fx
         if p["id"] == "AR":
             dol = {}
@@ -695,17 +782,17 @@ def armar(macro: dict, yh: dict, bonos: dict, embi: dict, avisos: list) -> dict:
                 x["indice"] = {"nombre": ind["nombre"], "local": il, "usd": iu, "fuente": "Rava (MSCI Merval) + Yahoo; en US$ al CCL"}
             else:
                 pts = yh.get(ind["ticker"], [])
-                fxp = dict(yh.get(p["fx"], [])) if p.get("fx") else {}
+                fxp = dict(monedas.get(p["id"], ([], None))[0])
                 if pts:
                     if ind["moneda"] == "local":
                         loc = pts
                         if p["id"] == "US":
                             usd = pts
                         else:
-                            usd = [(d, (v * fxp[d]) if p.get("fx_inv") else (v / fxp[d])) for d, v in pts if fxp.get(d)]
+                            usd = [(d, v / fxp[d]) for d, v in pts if fxp.get(d)]
                     else:  # el instrumento ya cotiza en dólares
                         usd = pts
-                        loc = [(d, (v / fxp[d]) if p.get("fx_inv") else (v * fxp[d])) for d, v in pts if fxp.get(d)]
+                        loc = [(d, v * fxp[d]) for d, v in pts if fxp.get(d)]
                     x["indice"] = {"nombre": ind["nombre"], "ticker": ind["ticker"], "base": ind["moneda"],
                                    "local": variaciones(loc, 2), "usd": variaciones(usd, 2),
                                    "nota": ind.get("nota"), "fuente": "Yahoo Finance"}
@@ -1006,6 +1093,19 @@ def main():
         macro = actualizar_macro(macro, avisos_m)
         macro["avisos"] = avisos_m
         guardar(MACRO, macro)
+    # Monedas oficiales: se renuevan cada 3 horas (publican una vez por día, a distintas horas)
+    try:
+        f_fx = dt.datetime.fromisoformat(macro.get("_fechas", {}).get("fx", "2000-01-01T00:00-03:00"))
+    except Exception:
+        f_fx = dt.datetime(2000, 1, 1, tzinfo=TZ_AR)
+    if forzar or (ahora() - f_fx).total_seconds() > 3 * 3600:
+        av_fx: list[str] = []
+        nuevo = fx_oficiales(av_fx)
+        if nuevo:
+            macro.setdefault("fx", {}).update(nuevo)
+            macro.setdefault("_fechas", {})["fx"] = ahora().isoformat(timespec="minutes")
+            guardar(MACRO, macro)
+        avisos += av_fx
     avisos += [f"(macro) {a}" for a in macro.get("avisos", [])]
     yh = yahoo(avisos)
     bonos = cnbc_bonos(avisos)
