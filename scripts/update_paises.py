@@ -719,10 +719,13 @@ def armar(macro: dict, yh: dict, bonos: dict, embi: dict, avisos: list) -> dict:
             monedas["AR"] = (sorted(may.items()), "Dólar mayorista (BCRA, vía argentinadatos y dolarapi)") if may else (yh_pts, "Yahoo Finance")
         elif of.get("pts"):
             serie = dict(of["pts"])
-            # Si Yahoo tiene un día más nuevo que la fuente oficial, se suma como dato del día
-            if yh_pts and yh_pts[-1][0] > max(serie):
+            fuente = of["fuente"]
+            # Si Yahoo tiene un día más nuevo que la fuente oficial (y un valor coherente), se suma como dato del día
+            ult = serie[max(serie)]
+            if yh_pts and yh_pts[-1][0] > max(serie) and abs(yh_pts[-1][1] / ult - 1) < 0.015:
                 serie[yh_pts[-1][0]] = yh_pts[-1][1]
-            monedas[p["id"]] = (sorted(serie.items()), of["fuente"] + (" + Yahoo (hoy)" if yh_pts and yh_pts[-1][0] in serie and yh_pts[-1][0] > of["pts"][-1][0] else ""))
+                fuente += " + Yahoo (dato del día)"
+            monedas[p["id"]] = (sorted(serie.items()), fuente)
         elif yh_pts:
             monedas[p["id"]] = (yh_pts, "Yahoo Finance")
 
