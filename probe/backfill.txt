@@ -1,31 +1,12 @@
-https://www.rava.com/cotizaciones/historico/merval/2024/09 21
-https://www.rava.com/cotizaciones/historico/merval/2024/10 20
-https://www.rava.com/cotizaciones/historico/merval/2024/11 20
-https://www.rava.com/cotizaciones/historico/merval/2024/12 20
-https://www.rava.com/cotizaciones/historico/merval/2025/01 22
-https://www.rava.com/cotizaciones/historico/merval/2025/02 20
-https://www.rava.com/cotizaciones/historico/merval/2025/03 18
-https://www.rava.com/cotizaciones/historico/merval/2025/04 20
-https://www.rava.com/cotizaciones/historico/merval/2025/05 17
-https://www.rava.com/cotizaciones/historico/merval/2025/06 20
-https://www.rava.com/cotizaciones/historico/merval/2025/07 13
-https://www.rava.com/cotizaciones/historico/merval/2025/08 21
-https://www.rava.com/cotizaciones/historico/merval/2025/09 22
-https://www.rava.com/cotizaciones/historico/merval/2025/10 23
-https://www.rava.com/cotizaciones/historico/merval/2025/11 20
-https://www.rava.com/cotizaciones/historico/merval/2025/12 21
-https://www.rava.com/cotizaciones/historico/merval/2026/01 22
-https://www.rava.com/cotizaciones/historico/merval/2026/02 20
-https://www.rava.com/cotizaciones/historico/merval/2026/03 22
-https://www.rava.com/cotizaciones/historico/merval/2026/04 22
-https://www.rava.com/cotizaciones/historico/merval/2026/05 21
-https://www.rava.com/cotizaciones/historico/merval/2026/06 22
-https://www.rava.com/cotizaciones/historico/merval/2026/07 22
-https://www.rava.com/cotizaciones/historico/merval/2026/08 20
-https://www.rava.com/cotizaciones/historico/merval/2026/09 22
-https://www.rava.com/cotizaciones/historico/merval/2026/10 error no se encontró la tabla de cierres en https://www.rava.com/cotizaciones/historico/merval/2026/10 (HTTP 200, 22552 bytes)
-https://www.rava.com/cotizaciones/historico/merval/2026/10/02 10 [('2026-10-01', 2758840.0), ('2026-10-02', 2767660.0)]
-https://www.rava.com/cotizaciones/historico/merval/2026/10/09 10 [('2026-10-08', 2832470.0), ('2026-10-09', 2828030.0)]
-https://www.rava.com/cotizaciones/historico/merval/2026/10/16 error no se encontró la tabla de cierres en https://www.rava.com/cotizaciones/historico/merval/2026/10/16 (HTTP 200, 22209 bytes)
-total 518 2024-09-02 2026-10-09
-guardado
+IPEA meta 400
+IPEA EMBI BR ultimos [{'SERCODIGO': 'JPM366_EMBI366', 'VALDATA': '2024-07-24T00:00:00-03:00', 'VALVALOR': 220.0, 'NIVNOME': '', 'TERCODIGO': ''}, {'SERCODIGO': 'JPM366_EMBI366', 'VALDATA': '2024-07-25T00:00:00-03:00', 'VALVALOR': 226.0, 'NIVNOME': '', 'TERCODIGO': ''}, {'SERCODIGO': 'JPM366_EMBI366', 'VALDATA': '2024-07-26T00:00:00-03:00', 'VALVALOR': 224.0, 'NIVNOME': '', 'TERCODIGO': ''}, {'SERCODIGO': 'JPM366_EMBI366', 'VALDATA': '2024-07-29T00:00:00-03:00', 'VALVALOR': 225.0, 'NIVNOME': '', 'TERCODIGO': ''}, {'SERCODIGO': 'JPM366_EMBI366', 'VALDATA': '2024-07-30T00:00:00-03:00', 'VALVALOR': 228.0, 'NIVNOME': '', 'TERCODIGO': ''}]
+BCRP mensual PN01129XM os del Índice de Bonos de Mercados Emergentes (EMBIG) - Perú [('Jun.2026', '110.033333333333'), ('Jul.2026', '108.225806451613'), ('Ago.2026', '106.193548387097'), ('Sep.2026', '107.328391571429')]
+BCRP mensual PN01130XM l Índice de Bonos de Mercados Emergentes (EMBIG) - Argentina [('Jun.2026', '452.733333333333'), ('Jul.2026', '418.806451612903'), ('Ago.2026', '464.806451612903'), ('Sep.2026', '534.483593619048')]
+BCRP mensual PN01131XM  del Índice de Bonos de Mercados Emergentes (EMBIG) - Brasil [('Jun.2026', '178.433333333333'), ('Jul.2026', '175.387096774194'), ('Ago.2026', '177'), ('Sep.2026', '166.759403952381')]
+BCRP mensual PN01132XM s del Índice de Bonos de Mercados Emergentes (EMBIG) - Chile [('Jun.2026', '86.5'), ('Jul.2026', '86'), ('Ago.2026', '88.2903225806452'), ('Sep.2026', '89.1163553809524')]
+BCRP mensual PN01133XM el Índice de Bonos de Mercados Emergentes (EMBIG) - Colombia [('Jun.2026', '192.466666666667'), ('Jul.2026', '187.548387096774'), ('Ago.2026', '189.322580645161'), ('Sep.2026', '206.775517761905')]
+BCRP mensual PN01134XM del Índice de Bonos de Mercados Emergentes (EMBIG) - Ecuador [('Jun.2026', '403.733333333333'), ('Jul.2026', '416.58064516129'), ('Ago.2026', '425.677419354839'), ('Sep.2026', '444.028545047619')]
+BCRP mensual PN01135XM  del Índice de Bonos de Mercados Emergentes (EMBIG) - México [('Jun.2026', '200.8'), ('Jul.2026', '204.548387096774'), ('Ago.2026', '195.967741935484'), ('Sep.2026', '198.469487380952')]
+BCRP mensual PN01136XM l Índice de Bonos de Mercados Emergentes (EMBIG) - Venezuela [('Jun.2026', '6085.2'), ('Jul.2026', '6814.22580645161'), ('Ago.2026', '6639.25806451613'), ('Sep.2026', '4261.9536797619')]
+BCRP mensual PN01137XM íses emergentes: EMBIG - Latin EMBIG Países Latinoamericanos [('Jun.2026', '268.866666666667'), ('Jul.2026', '270.516129032258'), ('Ago.2026', '271.290322580645'), ('Sep.2026', '189.125041571429')]
+BCRP mensual PN01138XM esgo para países emergentes: EMBIG - EMBIG Países Emergentes [('Jun.2026', '215.666666666667'), ('Jul.2026', '221.193548387097'), ('Ago.2026', '219.096774193548'), ('Sep.2026', '168.346195142857')]
