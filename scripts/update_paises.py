@@ -404,6 +404,14 @@ def macro_bis(avisos):
         out[r["REF_AREA"]] = {"valor": v, "fecha": r["TIME_PERIOD"][:10]}
     if not out:
         raise ValueError("el BIS no devolvió tasas")
+    # Uruguay no está en el BIS: tasa del mercado de dinero (call interbancario, sigue a la TPM del BCU) del FMI
+    try:
+        rows = sdmx(IMF + f"IMF.STA,MFS_IR/URY.MMRT_RT_PT_A_PT.M?startPeriod={ahora().year - 1}-01")
+        pts = sorted((r["TIME_PERIOD"], num(r.get("OBS_VALUE"))) for r in rows if num(r.get("OBS_VALUE")) is not None)
+        if pts:
+            out["UY"] = {"valor": pts[-1][1], "fecha": periodo_fecha(pts[-1][0]), "mensual": True}
+    except Exception as e:
+        avisos.append(f"Tasa Uruguay (FMI): {e}")
     return out
 
 
@@ -746,8 +754,11 @@ def armar(macro: dict, yh: dict, bonos: dict, embi: dict, avisos: list) -> dict:
                          "fuente": "BCRA", "nota": "Desde julio de 2025 el BCRA no fija una tasa de política: se toma la TAMAR."}
         elif tasas.get(p.get("bis")):
             t = tasas[p["bis"]]
-            x["tasa"] = {**t, "nombre": "Tasa de política monetaria" + (" (BCE, depósito)" if p.get("bis") == "XM" else ""),
-                         "fuente": "BIS (Banco de Pagos Internacionales)"}
+            if p["id"] == "UY":
+                x["tasa"] = {**t, "nombre": "Tasa interbancaria a 1 día (sigue a la TPM)", "fuente": "FMI (estadísticas monetarias, mensual)"}
+            else:
+                x["tasa"] = {**t, "nombre": "Tasa de política monetaria" + (" (BCE, depósito)" if p.get("bis") == "XM" else ""),
+                             "fuente": "BIS (Banco de Pagos Internacionales)"}
         else:
             x["tasa"] = None
 
