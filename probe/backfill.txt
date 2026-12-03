@@ -1,23 +1,21 @@
-/home/runner/work/tablero-mercados/tablero-mercados/probe/backfill.py:26: Pandas4Warning: The xlrd engine is deprecated and will be removed in a future version. Use the calamine engine instead, by setting engine='calamine'.
-  hojas = pd.read_excel(io.BytesIO(r.content), sheet_name=None, header=None)
-/home/runner/work/tablero-mercados/tablero-mercados/probe/backfill.py:26: Pandas4Warning: The xlrd engine is deprecated and will be removed in a future version. Use the calamine engine instead, by setting engine='calamine'.
-  hojas = pd.read_excel(io.BytesIO(r.content), sheet_name=None, header=None)
-API total 1000
-ARCHIVO infomondia.xls 200 5015552
-  hojas ['GRAFICOS | GRAPHS', 'DATOS | DATA', 'CUADRO 1 | TABLE 1', 'CUADRO 2 | TABLE 2', 'Observaciones', 'GRAFICOS AUX | GRAPHS AUX']
-ARCHIVO infomondia.xls error sequence item 0: expected str instance, float found
-ARCHIVO seriese.xls 200 11132928
-  hojas ['BASE MONETARIA', 'RESERVAS', 'DEPOSITOS', 'PRESTAMOS', 'TASAS DE MERCADO', 'INSTRUMENTOS DEL BCRA', 'NOTAS']
-ARCHIVO seriese.xls error sequence item 1: expected str instance, float found
-DATULIS https://datulis.com/monetario-y-financiero/riesgo-pais/brasil 200 225618
-   apis: ['https://api.datulis.com/v1', 'https://api.datulis.com/v1/riesgo-pais/region?pais=brasil&from=2007-10-29', 'https://apidocs.ripiotrade.co/', 'https://datulis.com/dev/api']
-   texto: lisis.","sameAs":["https://x.com/datulisar"]},{"@type":"WebSite","@id":"https://datulis.com/#website","name":"Datulis","url":"https://datulis.com","inLanguage":"es-AR","publisher":{"@id":"https://datulis.com/#organization"}}]} <meta property="og:description" content="El Riesgo País de Brasil desde 2007, según J.P. Morgan: el sobrecosto de financiarse en dólares frente a los bonos del Tesor
-DATULIS https://datulis.com/robots.txt 200 183
-   apis: []
-# START nuxt-robots (indexable)
-User-agent: *
-Disallow: /l39m/
-Content-Signal: search=yes, ai-input=yes, ai-train=yes
-
-Sitemap: https://datulis.com/sitemap_index.xml
-# END nuxt-robots
+PAGINA https://www.bancentral.gov.do/a/d/2585-entorno-internacional 200 88213
+PAGINA https://www.bancentral.gov.do/a/d/2585 200 88217
+PAGINA https://www.bancentral.gov.do/SectorExterno/HistoricoEMBI 200 71394
+LINKS ['https://cdn.bancentral.gov.do/documents/entorno-internacional/documents/Serie_Historica_Spread_del_EMBI.xlsx', 'https://cdn.bancentral.gov.do/documents/entorno-internacional/documents/serie_historica_spread_del_embi.xlsx']
+ARCHIVO https://cdn.bancentral.gov.do/documents/entorno-internacional/documents/Serie_Historica_Spread_del_EMBI.xlsx 200 981164 application/octet-stream
+  hoja Serie Histórica (4774, 28)
+                                    0        1        2        3          4        5        6        7         8           9        10           11         12        13       14        15       16       17       18         19         20  21  22  23  24  25  26  27
+0   EMBI Global Diversified Subindices      NaN      NaN      NaN        NaN      NaN      NaN      NaN       NaN         NaN      NaN          NaN        NaN       NaN      NaN       NaN      NaN      NaN      NaN        NaN        NaN NaN NaN NaN NaN NaN NaN NaN
+1                                Fecha   Global   LATINO  REP DOM  Argentina  Bolivia   Brasil    Chile  Colombia  Costa Rica  Ecuador  El Salvador  Guatemala  Honduras   México  Paraguay     Perú   Panamá  Uruguay  Venezuela  RD-LATINO NaN NaN NaN NaN NaN NaN NaN
+2                  2007-10-29 00:00:00  2.10117  2.32541  2.28217    3.50066      NaN  1.74591  1.12264    1.6012         NaN  5.97284       1.6925        NaN       NaN  1.25739       NaN  1.45609   1.5724  2.05193    4.01601   -0.04324 NaN NaN NaN NaN NaN NaN NaN
+3                  2007-10-30 00:00:00  2.09184  2.30653  2.28059    3.40902      NaN  1.73399  1.12886   1.57447         NaN    5.957      1.66766        NaN       NaN  1.26494       NaN  1.45076   1.5661  2.01736    3.99061   -0.02594 NaN NaN NaN NaN NaN NaN NaN
+4                  2007-10-31 00:00:00   2.0105  2.20068  2.13124    3.11642      NaN  1.65654  1.11809   1.47853         NaN  5.75163      1.58238        NaN       NaN  1.20928       NaN  1.36579  1.45827  1.91474    3.82922   -0.06944 NaN NaN NaN NaN NaN NaN NaN
+5                  2007-11-01 00:00:00  2.12474  2.31998  2.22515    3.28787      NaN  1.78215  1.09782   1.60699         NaN  5.90083      1.67401        NaN       NaN   1.3077       NaN  1.45911  1.57267   1.9808    4.01389   -0.09483 NaN NaN NaN NaN NaN NaN NaN
+6                  2007-11-02 00:00:00  2.20092  2.39996  2.31217    3.40686      NaN  1.85498  1.14779   1.68363         NaN  5.95847      1.74595        NaN       NaN  1.37776       NaN  1.52888   1.6553  2.04029    4.12753   -0.08779 NaN NaN NaN NaN NaN NaN NaN
+7                  2007-11-05 00:00:00   2.2178  2.42442  2.28358    3.55485      NaN   1.8496  1.14929   1.66223         NaN  5.93929      1.72257        NaN       NaN  1.36235       NaN  1.50675  1.65477  2.02998    4.30244   -0.14084 NaN NaN NaN NaN NaN NaN NaN
+8                  2007-11-06 00:00:00  2.18372  2.38971  2.24981    3.44561      NaN  1.83288  1.15067   1.65152  
+                       0        1        2        3        4        5        6        7        8        9        10       11       12       13       14       15       16       17       18        19       20  21  22  23  24  25  26  27
+4770  2026-11-27 00:00:00  2.20222  2.19214  2.01933  9.72676  6.00909  1.87695  1.09646  2.48792  1.62767  6.02225  3.35168   1.4964  2.10369   2.3688  1.38506  1.30975    1.362  0.84212  44.15686 -0.17281 NaN NaN NaN NaN NaN NaN NaN
+4771  2026-11-30 00:00:00  2.19023  2.18382  1.98615  9.76933  5.78716  1.86831  1.10867  2.52937  1.58456  5.87255  3.26394  1.45611  2.04386  2.40425   1.3756  1.30977  1.37951  0.86091  44.82354 -0.19767 NaN NaN NaN NaN NaN NaN NaN
+4772  2026-12-01 00:00:00  2.17228  2.16539  1.93782  9.80575  5.77118  1.87204  1.07497  2.51952  1.54614  5.83966  3.21194   1.4231  1.96964  2.39549  1.36066  1.30051  1.35683  0.85616  44.87778 -0.22757 NaN NaN NaN NaN NaN NaN NaN
+4773  2026-12-02 00:00:00  2.17914  2.14561  1.90866  9.98631  5.73188   1.8782    1.083  2.42192   1.5188  5.71044  3.15209  1.38657  1.90542  2.35888    1.345  1.28986  1.35037  0.86159  44.33774 -0.23695 NaN NaN NaN NaN NaN NaN NaN
