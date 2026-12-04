@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-04T18:13-03:00",
+ "actualizado": "2026-12-04T18:28-03:00",
  "fund_actualizado": "2026-12-04T08:04-03:00",
  "dolar": {
   "mep": 1659.4,
@@ -102,13 +102,18 @@
   },
   "US:BABA": {
    "moneda": "USD",
-   "panio": 86.260002,
-   "fanio": "2026-11-26",
-   "base_propia": true
+   "precio": 85.379997,
+   "fecha": "2026-12-04",
+   "ant": 87.260002,
+   "p30": 105.290001,
+   "f30": "2026-11-04",
+   "panio": 146.580002,
+   "fanio": "2025-12-31",
+   "fuente": "Yahoo Finance"
   },
   "US:FINV": {
    "moneda": "USD",
-   "precio": 2.93,
+   "precio": 2.92,
    "fecha": "2026-12-04",
    "ant": 2.79,
    "p30": 3.04,
@@ -672,10 +677,10 @@
    "ant": 1.583523,
    "p30": null,
    "f30": null,
-   "panio": 1.690506,
+   "panio": 1.656732,
    "fanio": "2025-12-31",
    "fuente": "argentinadatos.com (CAFCI)",
-   "anio_por_ytd": -5.82
+   "anio_por_ytd": -3.9
   }
  },
  "fundamentos": {
@@ -1676,9 +1681,7 @@
   }
  },
  "manual": {},
- "avisos": [
-  "BABA: sin cotización"
- ],
+ "avisos": [],
  "diagnostico": {
   "fci_iol_n": 23,
   "fci_cafci": "Expecting value: line 1 column 1 (char 0)"
