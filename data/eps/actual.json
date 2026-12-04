@@ -1,253 +1,253 @@
 {
- "actualizado": "2026-12-04T11:09:30+00:00",
+ "actualizado": "2026-12-04T22:30:28+00:00",
  "acciones": {
   "META": {
-   "precio": 627.51,
-   "fecha": "2026-12-03"
+   "precio": 625.7,
+   "fecha": "2026-12-04"
   },
   "MSFT": {
-   "precio": 467.11,
-   "fecha": "2026-12-03"
+   "precio": 450.0,
+   "fecha": "2026-12-04"
   },
   "NVDA": {
-   "precio": 150.57,
-   "fecha": "2026-12-03"
+   "precio": 138.81,
+   "fecha": "2026-12-04"
   },
   "ADBE": {
-   "precio": 217.81,
-   "fecha": "2026-12-03"
+   "precio": 218.6,
+   "fecha": "2026-12-04"
   },
   "SFM": {
-   "precio": 50.79,
-   "fecha": "2026-12-03"
+   "precio": 51.48,
+   "fecha": "2026-12-04"
   },
   "AAPL": {
-   "precio": 346.85,
-   "fecha": "2026-12-03"
+   "precio": 345.87,
+   "fecha": "2026-12-04"
   },
   "ADP": {
-   "precio": 315.21,
-   "fecha": "2026-12-03"
+   "precio": 320.06,
+   "fecha": "2026-12-04"
   },
   "AMAT": {
-   "precio": 344.08,
-   "fecha": "2026-12-03"
+   "precio": 321.6,
+   "fecha": "2026-12-04"
   },
   "AMD": {
-   "precio": 490.43,
-   "fecha": "2026-12-03"
+   "precio": 451.14,
+   "fecha": "2026-12-04"
   },
   "AMZN": {
-   "precio": 258.78,
-   "fecha": "2026-12-03"
+   "precio": 254.52,
+   "fecha": "2026-12-04"
   },
   "ASML": {
-   "precio": 1368.22,
-   "fecha": "2026-12-03"
+   "precio": 1323.35,
+   "fecha": "2026-12-04"
   },
   "AXP": {
-   "precio": 313.06,
-   "fecha": "2026-12-03"
+   "precio": 309.04,
+   "fecha": "2026-12-04"
   },
   "BABA": {
-   "precio": 87.26,
-   "fecha": "2026-12-03"
+   "precio": 85.38,
+   "fecha": "2026-12-04"
   },
   "BAC": {
-   "precio": 47.49,
-   "fecha": "2026-12-03"
+   "precio": 46.8,
+   "fecha": "2026-12-04"
   },
   "BBD": {
-   "precio": 2.55,
-   "fecha": "2026-12-03"
+   "precio": 2.5,
+   "fecha": "2026-12-04"
   },
   "BMA": {
-   "precio": 49.76,
-   "fecha": "2026-12-03"
+   "precio": 51.85,
+   "fecha": "2026-12-04"
   },
   "BN": {
-   "precio": 43.99,
-   "fecha": "2026-12-03"
+   "precio": 43.28,
+   "fecha": "2026-12-04"
   },
   "BRK.B": {
-   "precio": 574.46,
-   "fecha": "2026-12-03"
+   "precio": 581.95,
+   "fecha": "2026-12-04"
   },
   "C": {
-   "precio": 117.62,
-   "fecha": "2026-12-03"
+   "precio": 116.59,
+   "fecha": "2026-12-04"
   },
   "CAT": {
-   "precio": 596.11,
-   "fecha": "2026-12-03"
+   "precio": 586.44,
+   "fecha": "2026-12-04"
   },
   "CB": {
-   "precio": 373.87,
-   "fecha": "2026-12-03"
+   "precio": 377.29,
+   "fecha": "2026-12-04"
   },
   "COST": {
-   "precio": 1095.26,
-   "fecha": "2026-12-03"
+   "precio": 1105.04,
+   "fecha": "2026-12-04"
   },
   "CRM": {
-   "precio": 182.88,
-   "fecha": "2026-12-03"
+   "precio": 180.23,
+   "fecha": "2026-12-04"
   },
   "DECK": {
-   "precio": 80.98,
-   "fecha": "2026-12-03"
+   "precio": 80.31,
+   "fecha": "2026-12-04"
   },
   "DIS": {
-   "precio": 129.95,
-   "fecha": "2026-12-03"
+   "precio": 130.03,
+   "fecha": "2026-12-04"
   },
   "GGAL": {
-   "precio": 26.32,
-   "fecha": "2026-12-03"
+   "precio": 27.37,
+   "fecha": "2026-12-04"
   },
   "GLOB": {
-   "precio": 45.93,
-   "fecha": "2026-12-03"
+   "precio": 47.42,
+   "fecha": "2026-12-04"
   },
   "GOOGL": {
-   "precio": 291.71,
-   "fecha": "2026-12-03"
+   "precio": 285.39,
+   "fecha": "2026-12-04"
   },
   "INTU": {
-   "precio": 272.51,
-   "fecha": "2026-12-03"
+   "precio": 276.65,
+   "fecha": "2026-12-04"
   },
   "ITUB": {
-   "precio": 7.13,
-   "fecha": "2026-12-03"
+   "precio": 7.16,
+   "fecha": "2026-12-04"
   },
   "JNJ": {
-   "precio": 264.38,
-   "fecha": "2026-12-03"
+   "precio": 268.29,
+   "fecha": "2026-12-04"
   },
   "JPM": {
-   "precio": 320.91,
-   "fecha": "2026-12-03"
+   "precio": 317.85,
+   "fecha": "2026-12-04"
   },
   "KO": {
-   "precio": 94.85,
-   "fecha": "2026-12-03"
+   "precio": 95.72,
+   "fecha": "2026-12-04"
   },
   "MA": {
-   "precio": 666.83,
-   "fecha": "2026-12-03"
+   "precio": 668.06,
+   "fecha": "2026-12-04"
   },
   "MCD": {
-   "precio": 281.0,
-   "fecha": "2026-12-03"
+   "precio": 284.64,
+   "fecha": "2026-12-04"
   },
   "MCO": {
-   "precio": 484.27,
-   "fecha": "2026-12-03"
+   "precio": 491.57,
+   "fecha": "2026-12-04"
   },
   "MELI": {
-   "precio": 1496.49,
-   "fecha": "2026-12-03"
+   "precio": 1479.54,
+   "fecha": "2026-12-04"
   },
   "MU": {
-   "precio": 761.1,
-   "fecha": "2026-12-03"
+   "precio": 727.08,
+   "fecha": "2026-12-04"
   },
   "NFLX": {
-   "precio": 59.78,
-   "fecha": "2026-12-03"
+   "precio": 57.98,
+   "fecha": "2026-12-04"
   },
   "NKE": {
-   "precio": 36.07,
-   "fecha": "2026-12-03"
+   "precio": 34.74,
+   "fecha": "2026-12-04"
   },
   "NU": {
-   "precio": 12.16,
-   "fecha": "2026-12-03"
+   "precio": 11.99,
+   "fecha": "2026-12-04"
   },
   "NVO": {
-   "precio": 41.58,
-   "fecha": "2026-12-03"
+   "precio": 41.23,
+   "fecha": "2026-12-04"
   },
   "ONON": {
-   "precio": 31.47,
-   "fecha": "2026-12-03"
+   "precio": 31.01,
+   "fecha": "2026-12-04"
   },
   "PAM": {
-   "precio": 61.71,
-   "fecha": "2026-12-03"
+   "precio": 62.12,
+   "fecha": "2026-12-04"
   },
   "PEP": {
-   "precio": 139.51,
-   "fecha": "2026-12-03"
+   "precio": 138.17,
+   "fecha": "2026-12-04"
   },
   "PFE": {
-   "precio": 28.32,
-   "fecha": "2026-12-03"
+   "precio": 28.86,
+   "fecha": "2026-12-04"
   },
   "PG": {
-   "precio": 175.15,
-   "fecha": "2026-12-03"
+   "precio": 175.88,
+   "fecha": "2026-12-04"
   },
   "PM": {
-   "precio": 188.05,
-   "fecha": "2026-12-03"
+   "precio": 190.62,
+   "fecha": "2026-12-04"
   },
   "PYPL": {
-   "precio": 58.03,
-   "fecha": "2026-12-03"
+   "precio": 57.51,
+   "fecha": "2026-12-04"
   },
   "RIO": {
-   "precio": 80.15,
-   "fecha": "2026-12-03"
+   "precio": 80.27,
+   "fecha": "2026-12-04"
   },
   "SNY": {
-   "precio": 54.12,
-   "fecha": "2026-12-03"
+   "precio": 53.77,
+   "fecha": "2026-12-04"
   },
   "SPGI": {
-   "precio": 461.07,
-   "fecha": "2026-12-03"
+   "precio": 469.16,
+   "fecha": "2026-12-04"
   },
   "TSLA": {
-   "precio": 424.76,
-   "fecha": "2026-12-03"
+   "precio": 410.65,
+   "fecha": "2026-12-04"
   },
   "TSM": {
-   "precio": 376.05,
-   "fecha": "2026-12-03"
+   "precio": 358.41,
+   "fecha": "2026-12-04"
   },
   "UBER": {
-   "precio": 65.34,
-   "fecha": "2026-12-03"
+   "precio": 64.56,
+   "fecha": "2026-12-04"
   },
   "UNH": {
-   "precio": 362.97,
-   "fecha": "2026-12-03"
+   "precio": 362.16,
+   "fecha": "2026-12-04"
   },
   "UNP": {
-   "precio": 301.96,
-   "fecha": "2026-12-03"
+   "precio": 302.24,
+   "fecha": "2026-12-04"
   },
   "V": {
-   "precio": 430.33,
-   "fecha": "2026-12-03"
+   "precio": 430.97,
+   "fecha": "2026-12-04"
   },
   "VIST": {
-   "precio": 50.95,
-   "fecha": "2026-12-03"
+   "precio": 50.21,
+   "fecha": "2026-12-04"
   },
   "WMT": {
-   "precio": 126.04,
-   "fecha": "2026-12-03"
+   "precio": 126.76,
+   "fecha": "2026-12-04"
   },
   "XOM": {
-   "precio": 161.37,
-   "fecha": "2026-12-03"
+   "precio": 162.3,
+   "fecha": "2026-12-04"
   },
   "YPF": {
-   "precio": 32.48,
-   "fecha": "2026-12-03"
+   "precio": 33.25,
+   "fecha": "2026-12-04"
   }
  },
  "avisos": [
@@ -257,6 +257,9 @@
   "BBD: Yahoo informa el EPS en BRL y la cotización en USD. Los EPS nuevos hay que cargarlos a mano.",
   "BMA: Yahoo informa el EPS en ARS y la cotización en USD. Los EPS nuevos hay que cargarlos a mano.",
   "BMA: EPS pendiente. El último trimestre cargado cerró el 2026-06-30 y ya debería estar el siguiente.",
+  "BN: ejercicio 2022-12-31 cargado 0.7933 (stockmcp), Yahoo da 1.19. Se deja el cargado.",
+  "BN: ejercicio 2023-12-31 cargado 0.4067 (stockmcp), Yahoo da 0.61. Se deja el cargado.",
+  "BN: Yahoo informa el EPS en otra base que lo cargado. Los períodos nuevos hay que cargarlos con la planilla.",
   "GGAL: Yahoo informa el EPS en ARS y la cotización en USD. Los EPS nuevos hay que cargarlos a mano.",
   "GGAL: EPS pendiente. El último trimestre cargado cerró el 2026-06-30 y ya debería estar el siguiente.",
   "ITUB: Yahoo informa el EPS en BRL y la cotización en USD. Los EPS nuevos hay que cargarlos a mano.",
@@ -264,6 +267,13 @@
   "NVO: Yahoo informa el EPS en DKK y la cotización en USD. Los EPS nuevos hay que cargarlos a mano.",
   "ONON: Yahoo informa el EPS en CHF y la cotización en USD. Los EPS nuevos hay que cargarlos a mano.",
   "ONON: sin precio de cierre para 2019-12-31, 2020-12-31.",
+  "PAM: trimestre 2025-09-30 cargado 0.56 (stockmcp), Yahoo da 0.5. Se deja el cargado.",
+  "PAM: trimestre 2025-12-31 cargado 3 (stockmcp), Yahoo da 2.5. Se deja el cargado.",
+  "PAM: trimestre 2026-09-30 cargado 2.41 (stockmcp), Yahoo da 2.5. Se deja el cargado.",
+  "PAM: ejercicio 2022-12-31 cargado 8.98 (stockmcp), Yahoo da 8.25. Se deja el cargado.",
+  "PAM: ejercicio 2023-12-31 cargado 2.14 (stockmcp), Yahoo da 5.5. Se deja el cargado.",
+  "PAM: ejercicio 2025-12-31 cargado 7.25 (stockmcp), Yahoo da 7. Se deja el cargado.",
+  "PAM: Yahoo informa el EPS en otra base que lo cargado. Los períodos nuevos hay que cargarlos con la planilla.",
   "RIO: EPS pendiente. El último trimestre cargado cerró el 2026-06-30 y ya debería estar el siguiente.",
   "SNY: Yahoo informa el EPS en EUR y la cotización en USD. Los EPS nuevos hay que cargarlos a mano.",
   "TSM: Yahoo informa el EPS en TWD y la cotización en USD. Los EPS nuevos hay que cargarlos a mano.",
