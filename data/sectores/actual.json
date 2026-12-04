@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-03T18:53-03:00",
+ "actualizado": "2026-12-04T08:19-03:00",
  "errores": [],
  "fuentes": {
   "worldperatio": "en vivo",
@@ -56,7 +56,7 @@
       ],
       [
        "Yahoo",
-       15.87,
+       15.8,
        ""
       ]
      ],
@@ -121,7 +121,7 @@
      "otros": [
       [
        "Yahoo",
-       3.1,
+       3.22,
        ""
       ]
      ],
@@ -172,9 +172,9 @@
      "nombre": "P/Ventas",
      "principal": false,
      "no_repr": null,
-     "actual": 2.22,
+     "actual": 2.2,
      "fuente": "Yahoo (ETF XLC)",
-     "fecha": "2026-12-03",
+     "fecha": "2026-12-04",
      "p3": 3.91,
      "p5": 3.6,
      "p10": 3.28,
@@ -226,7 +226,7 @@
      "nombre": "P/E",
      "principal": true,
      "no_repr": null,
-     "actual": 24.8,
+     "actual": 24.81,
      "fuente": "worldperatio (ETF XLY)",
      "fecha": "2026-12-03",
      "p3": 27.4,
@@ -242,14 +242,14 @@
       ],
       [
        "Yahoo",
-       24.15,
+       25.16,
        ""
       ]
      ],
-     "comparado": 24.8,
+     "comparado": 24.81,
      "d3": -9.5,
      "d5": -7.1,
-     "d10": -1.9,
+     "d10": -1.8,
      "zona": "En línea",
      "nivel": 1
     },
@@ -307,7 +307,7 @@
      "otros": [
       [
        "Yahoo",
-       5.62,
+       5.69,
        ""
       ]
      ],
@@ -358,9 +358,9 @@
      "nombre": "P/Ventas",
      "principal": false,
      "no_repr": null,
-     "actual": 2.3,
+     "actual": 2.53,
      "fuente": "Yahoo (ETF XLY)",
-     "fecha": "2026-12-03",
+     "fecha": "2026-12-04",
      "p3": 1.86,
      "p5": 1.9,
      "p10": 1.77,
@@ -412,7 +412,7 @@
      "nombre": "P/E",
      "principal": true,
      "no_repr": null,
-     "actual": 24.5,
+     "actual": 24.49,
      "fuente": "worldperatio (ETF XLP)",
      "fecha": "2026-12-03",
      "p3": 23.77,
@@ -428,13 +428,13 @@
       ],
       [
        "Yahoo",
-       24.06,
+       26.18,
        ""
       ]
      ],
-     "comparado": 24.5,
-     "d3": 3.1,
-     "d5": 4.5,
+     "comparado": 24.49,
+     "d3": 3.0,
+     "d5": 4.4,
      "d10": 15.4,
      "zona": "Caro",
      "nivel": 2
@@ -493,7 +493,7 @@
      "otros": [
       [
        "Yahoo",
-       4.52,
+       4.97,
        ""
       ]
      ],
@@ -544,9 +544,9 @@
      "nombre": "P/Ventas",
      "principal": false,
      "no_repr": null,
-     "actual": 1.32,
+     "actual": 1.45,
      "fuente": "Yahoo (ETF XLP)",
-     "fecha": "2026-12-03",
+     "fecha": "2026-12-04",
      "p3": 1.69,
      "p5": 1.56,
      "p10": 1.39,
@@ -614,7 +614,7 @@
       ],
       [
        "Yahoo",
-       17.48,
+       13.71,
        ""
       ]
      ],
@@ -679,7 +679,7 @@
      "otros": [
       [
        "Yahoo",
-       2.46,
+       2.4,
        ""
       ]
      ],
@@ -730,9 +730,9 @@
      "nombre": "P/Ventas",
      "principal": false,
      "no_repr": null,
-     "actual": 1.71,
+     "actual": 1.58,
      "fuente": "Yahoo (ETF XLE)",
-     "fecha": "2026-12-03",
+     "fecha": "2026-12-04",
      "p3": 1.23,
      "p5": 1.19,
      "p10": 1.23,
@@ -800,7 +800,7 @@
       ],
       [
        "Yahoo",
-       15.26,
+       16.15,
        ""
       ]
      ],
@@ -865,7 +865,7 @@
      "otros": [
       [
        "Yahoo",
-       2.28,
+       2.41,
        ""
       ]
      ],
@@ -916,9 +916,9 @@
      "nombre": "P/Ventas",
      "principal": false,
      "no_repr": "Los ingresos de un banco no son comparables con los de una empresa industrial.",
-     "actual": 3.26,
+     "actual": 3.4,
      "fuente": "Yahoo (ETF XLF)",
-     "fecha": "2026-12-03",
+     "fecha": "2026-12-04",
      "p3": 3.11,
      "p5": 2.82,
      "p10": 2.61,
@@ -986,7 +986,7 @@
       ],
       [
        "Yahoo",
-       30.14,
+       31.36,
        ""
       ]
      ],
@@ -1051,7 +1051,7 @@
      "otros": [
       [
        "Yahoo",
-       4.82,
+       5.05,
        ""
       ]
      ],
@@ -1102,9 +1102,9 @@
      "nombre": "P/Ventas",
      "principal": false,
      "no_repr": null,
-     "actual": 1.66,
+     "actual": 1.77,
      "fuente": "Yahoo (ETF XLV)",
-     "fecha": "2026-12-03",
+     "fecha": "2026-12-04",
      "p3": 1.75,
      "p5": 1.9,
      "p10": 1.9,
@@ -1172,7 +1172,7 @@
       ],
       [
        "Yahoo",
-       26.85,
+       26.34,
        ""
       ]
      ],
@@ -1237,7 +1237,7 @@
      "otros": [
       [
        "Yahoo",
-       6.33,
+       6.32,
        ""
       ]
      ],
@@ -1288,9 +1288,9 @@
      "nombre": "P/Ventas",
      "principal": false,
      "no_repr": null,
-     "actual": 2.84,
+     "actual": 2.85,
      "fuente": "Yahoo (ETF XLI)",
-     "fecha": "2026-12-03",
+     "fecha": "2026-12-04",
      "p3": 2.08,
      "p5": 2.17,
      "p10": 2.1,
@@ -1358,7 +1358,7 @@
       ],
       [
        "Yahoo",
-       31.66,
+       24.93,
        ""
       ]
      ],
@@ -1423,7 +1423,7 @@
      "otros": [
       [
        "Yahoo",
-       11.55,
+       9.29,
        ""
       ]
      ],
@@ -1474,9 +1474,9 @@
      "nombre": "P/Ventas",
      "principal": false,
      "no_repr": null,
-     "actual": 8.87,
+     "actual": 7.19,
      "fuente": "Yahoo (ETF XLK)",
-     "fecha": "2026-12-03",
+     "fecha": "2026-12-04",
      "p3": 7.54,
      "p5": 6.63,
      "p10": 5.16,
@@ -1544,7 +1544,7 @@
       ],
       [
        "Yahoo",
-       21.94,
+       23.49,
        ""
       ]
      ],
@@ -1609,7 +1609,7 @@
      "otros": [
       [
        "Yahoo",
-       2.74,
+       2.81,
        ""
       ]
      ],
@@ -1660,9 +1660,9 @@
      "nombre": "P/Ventas",
      "principal": false,
      "no_repr": null,
-     "actual": 1.71,
+     "actual": 1.81,
      "fuente": "Yahoo (ETF XLB)",
-     "fecha": "2026-12-03",
+     "fecha": "2026-12-04",
      "p3": 1.72,
      "p5": 1.64,
      "p10": 1.54,
@@ -1714,7 +1714,7 @@
      "nombre": "P/E",
      "principal": false,
      "no_repr": "Las amortizaciones contables deprimen la ganancia de los REIT: el P/E no sirve. Se usa EV/EBITDA, que se acerca al P/FFO (Nareit publica el P/FFO solo en gráficos).",
-     "actual": 28.75,
+     "actual": 28.74,
      "fuente": "worldperatio (ETF XLRE)",
      "fecha": "2026-12-03",
      "p3": 34.38,
@@ -1730,13 +1730,13 @@
       ],
       [
        "Yahoo",
-       28.81,
+       30.53,
        ""
       ]
      ],
-     "comparado": 28.75,
+     "comparado": 28.74,
      "d3": -16.4,
-     "d5": -16.0,
+     "d5": -16.1,
      "d10": -23.7,
      "zona": "Muy barato",
      "nivel": 0
@@ -1795,7 +1795,7 @@
      "otros": [
       [
        "Yahoo",
-       2.69,
+       2.6,
        ""
       ]
      ],
@@ -1846,9 +1846,9 @@
      "nombre": "P/Ventas",
      "principal": false,
      "no_repr": null,
-     "actual": 5.45,
+     "actual": 5.63,
      "fuente": "Yahoo (ETF XLRE)",
-     "fecha": "2026-12-03",
+     "fecha": "2026-12-04",
      "p3": 4.74,
      "p5": 5.12,
      "p10": 5.33,
@@ -1916,7 +1916,7 @@
       ],
       [
        "Yahoo",
-       17.87,
+       18.12,
        ""
       ]
      ],
@@ -1981,7 +1981,7 @@
      "otros": [
       [
        "Yahoo",
-       2.03,
+       2.15,
        ""
       ]
      ],
@@ -2032,9 +2032,9 @@
      "nombre": "P/Ventas",
      "principal": false,
      "no_repr": null,
-     "actual": 2.51,
+     "actual": 2.68,
      "fuente": "Yahoo (ETF XLU)",
-     "fecha": "2026-12-03",
+     "fecha": "2026-12-04",
      "p3": 2.5,
      "p5": 2.52,
      "p10": 2.4,
