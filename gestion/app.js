@@ -13,7 +13,9 @@
   const CARRIL = { "CORE": "Calidad", "CERCA DE CORE": "Calidad", "CÍCLICAS": "Oportunidad", "RIESGO": "Oportunidad", "TURNAROUND": "Oportunidad", "APUESTA": "Oportunidad", "ARGENTINA": "Calidad", "ÍNDICE": "—" };
   const MOTIVOS = ["Entrada nueva", "Ampliación bajo nivel de compra", "Segundo / tercer tramo", "Recorte por peso", "Toma de ganancia por valuación", "Tesis rota", "Estancamiento", "Rotación", "Renta fija por TIR objetivo o vencimiento", "Aviso de posición chica", "Liquidez / colocación", "Otro"];
   const TIPOS_COND = ["Calidad", "Crecimiento", "Cobertura", "Revaluación de múltiplo", "Dividendo / recompras", "Ciclo", "Turnaround", "Otro"];
-  const MULT = [["p", "Precio (US$)"], ["l", "P/E LTM"], ["n", "P/E NTM"], ["e", "EV/EBITDA LTM"]];
+  const MULT = [["p", "Precio (US$)"], ["l", "P/E LTM"], ["n", "P/E NTM"], ["e", "EV/EBITDA LTM"], ["b", "P/B (precio / libros)"]];
+  // Medidas que se usan por defecto (además del precio): en financieras P/B en lugar de EV/EBITDA
+  const MEDS_DEF = fin => fin ? ["l", "n", "b"] : ["l", "n", "e"];
   const COLORES = { verde: "Verde", amarilla: "Amarilla", roja: "Roja" };
   const LISTAS = {
     idea: { nombre: "Ideas de inversión", corto: "Ideas de inversión", ayuda: "Acciones que estás analizando para entrar, ampliar, reducir, salir o dejar de seguir.",
@@ -261,11 +263,17 @@
       precio, moneda: fusd || m.precio != null ? "USD" : (F && F.moneda_cot) || "USD",
       var_dia: m.var_dia != null ? m.var_dia / 100 : (P && P.rows[0].p.var_dia != null ? P.rows[0].p.var_dia / 100 : null),
       fecha: m.fecha || (F && F.fecha), ma200: m.ma200, dist: ok(dist) ? dist / 100 : null, max52: m.max52, min52: m.min52,
-      l: F ? F.pe_ltm : m.pe_ltm, n: F ? F.pe_ntm : m.pe_ntm, e: F ? F.ev_ebitda : m.ev_ebitda, p: precio,
+      l: F ? F.pe_ltm : m.pe_ltm, n: F ? F.pe_ntm : m.pe_ntm, e: F ? F.ev_ebitda : m.ev_ebitda, b: F ? F.pvl : m.pvl, p: precio, meds: medsDe(k),
       prox_balance: pb, fuente: F ? "Cartera del Tablero (Yahoo con control TIKR)" : (m.precio != null ? "Yahoo (lista de seguimiento)" : "sin datos todavía"),
       avisosF: F ? F.avisos : []
     };
   }
+  function medsSel(k) {
+    const A = G.activos[k] || {}, P = C().pos[k];
+    return Array.isArray(A.medidas) ? A.medidas : MEDS_DEF(P ? P.financiera : false);
+  }
+  // Precio siempre; los múltiplos, los tildados en la ficha (sin tildar no se muestran ni disparan avisos)
+  const medsDe = k => { const sel = medsSel(k); return MULT.filter(([m]) => m === "p" || sel.includes(m)); };
   const topesDe = (k, cat) => (G.params.topes_activo || {})[k] || G.params.topes[cat] || null;
   const tesisDe = k => G.tesis[k] && G.tesis[k].original ? G.tesis[k] : null;
   const ultimaEval = k => G.evaluaciones.filter(e => e.key === k).sort((a, b) => (b.fecha + b.id).localeCompare(a.fecha + a.id))[0] || null;
@@ -273,7 +281,7 @@
 
   function enNivel(k, d) {
     const A = G.activos[k] || {}, nv = A.niveles, out = [];
-    if (nv) MULT.forEach(([m, lab]) => { const v = d[m], n = nv[m]; if (n > 0 && v > 0 && v <= n) out.push(m === "p" ? "precio" : lab); });
+    if (nv) (d.meds || MULT).forEach(([m, lab]) => { const v = d[m], n = nv[m]; if (n > 0 && v > 0 && v <= n) out.push(m === "p" ? "precio" : lab); });
     if (A.valuador && A.valuador.compra > 0 && d.precio > 0 && d.precio <= A.valuador.compra) out.push("valor compra");
     return out;
   }
@@ -284,7 +292,7 @@
   function distEsc(e, d) {
     // distancia de la medida más cercana a su objetivo (0 o positiva = alcanzado)
     let best = null;
-    MULT.forEach(([m]) => { const o = e[m], v = d[m]; if (o > 0 && v > 0) { const x = v / o - 1; if (!best || x > best.x) best = { x, m }; } });
+    (d.meds || MULT).forEach(([m]) => { const o = e[m], v = d[m]; if (o > 0 && v > 0) { const x = v / o - 1; if (!best || x > best.x) best = { x, m }; } });
     return best;
   }
   function revisarSalidas() {
@@ -295,7 +303,7 @@
       const d = datos(k);
       (sp.escalones || []).forEach(e => {
         if ((e.estado || "pendiente") !== "pendiente") return;
-        const por = MULT.filter(([m]) => e[m] > 0 && d[m] > 0 && d[m] >= e[m]).map(([m]) => medLab(m));
+        const por = (d.meds || MULT).filter(([m]) => e[m] > 0 && d[m] > 0 && d[m] >= e[m]).map(([m]) => medLab(m));
         if (por.length) { e.estado = "alcanzado"; e.alcanzado = { fecha: hoy(), por, precio: d.precio }; camb = true; }
       });
     });
@@ -698,13 +706,13 @@
   function vSalidas() {
     const fs = filasSalidas(), con = fs.filter(x => x.sp), sin = fs.filter(x => !x.sp);
     const chips = sp => (sp.escalones || []).map((e, i) => `<span class="tag ${e.estado === "alcanzado" ? "r" : e.estado === "ejecutado" ? "v" : e.estado === "descartado" ? "" : "i"}" title="${esc(e.nombre || "")}">${i + 1}.º ${fmt(e.pct || 0, 0)}% · ${esc(ESTADOS_SAL[e.estado || "pendiente"].toLowerCase())}</span>`).join(" ");
-    const obj = e => MULT.filter(([m]) => e[m] > 0).map(([m, lab]) => `${m === "p" ? "US$ " + fmt(e[m], 2) : lab + " " + fmt(e[m], 1)}`).join(" · ") || "—";
+    const obj = (e, meds) => (meds || MULT).filter(([m]) => e[m] > 0).map(([m, lab]) => `${m === "p" ? "US$ " + fmt(e[m], 2) : lab + " " + fmt(e[m], 1)}`).join(" · ") || "—";
     let html = `<section class="card"><div class="row between"><div><h2>Salidas</h2><p class="note">Plan de salida de cada posición: el próximo escalón, cuánto falta para alcanzarlo y cuánto habría que vender. Arriba, los alcanzados; después, los más cercanos.</p></div>
       <div class="row noprint"><button class="btn" id="sX">Excel</button><button class="btn" id="sP">PDF</button></div></div>
       <div class="kpis">${kpi("Con plan", con.length, sin.length ? sin.length + " posiciones sin plan" : "todas con plan")}${kpi("Escalones alcanzados", con.reduce((n, x) => n + x.alc.length, 0), "esperan la venta o el descarte")}${kpi("A menos de 10%", con.filter(x => !x.alc.length && x.pr && x.pr.dist != null && x.pr.dist >= -0.10).length, "del próximo escalón")}</div>
       <div class="scroll sticky"><table class="t" id="tblSal"><thead><tr><th>Activo</th><th>Peso</th><th>Precio US$</th><th class="l">Escalón</th><th class="l">Objetivo (lo primero que llegue)</th><th>Distancia</th><th>Vender</th><th>≈ US$</th><th class="l">Escalones</th><th>Piso</th><th class="l">Último cambio</th></tr></thead><tbody>
       ${con.map(x => { const f = x.foco, e = f ? f.e : null; return `<tr class="clic" data-k="${esc(x.k)}"><td class="tk">${esc(x.k)}<small>${esc((x.P && x.P.nombre) || (G.activos[x.k] || {}).nombre || "")}</small></td><td>${x.P && x.P.held ? fmt(x.P.w * 100, 2) + "%" : '<span class="muted">seguimiento</span>'}</td><td>${fmt(x.d.precio, 2)}</td>
-        <td class="txt" style="white-space:nowrap">${e ? `${f.i + 1}.º${e.nombre ? " · " + esc(e.nombre) : ""}` : '<span class="muted">sin escalones pendientes</span>'}</td><td class="txt">${e ? esc(obj(e)) : ""}</td>
+        <td class="txt" style="white-space:nowrap">${e ? `${f.i + 1}.º${e.nombre ? " · " + esc(e.nombre) : ""}` : '<span class="muted">sin escalones pendientes</span>'}</td><td class="txt">${e ? esc(obj(e, x.d.meds)) : ""}</td>
         <td>${x.alc.length ? '<span class="tag r">alcanzado</span>' : x.pr && x.pr.dist != null ? dsal(x.pr.dist) + `<small class="muted" style="display:block">${esc(x.pr.med)}</small>` : '<span class="muted">—</span>'}</td>
         <td>${e && e.pct ? fmt(e.pct, 0) + "%" : '<span class="muted">falta %</span>'}</td><td>${x.av ? usd(x.av.usd, 0) : '<span class="muted">—</span>'}</td>
         <td class="tags" style="white-space:normal;min-width:230px;line-height:1.9">${chips(x.sp)}</td><td>${x.sp.caida && x.sp.caida.activa && x.sp.caida.p ? fmt(x.sp.caida.p, 2) + (x.d.precio > 0 && x.d.precio <= x.sp.caida.p ? ' <span class="tag r">perforado</span>' : "") : '<span class="muted">—</span>'}</td>
@@ -739,7 +747,7 @@
       <div>${tagsHTML(avisos(k))}</div></section>`;
     html += `<div class="grid2"><section class="card"><h3>Datos de hoy</h3><dl class="dl">
       <dt>Precio</dt><dd>${d.moneda === "USD" ? usd(d.precio, 2) : fmt(d.precio, 2) + " " + esc(d.moneda)} ${pcc(d.var_dia)} <span class="muted">${dmy(d.fecha)}</span></dd>
-      <dt>P/E LTM · NTM</dt><dd>${mx(d.l)} · ${mx(d.n)}</dd><dt>EV/EBITDA LTM</dt><dd>${mx(d.e)}</dd>
+      <dt>P/E LTM · NTM</dt><dd>${mx(d.l)} · ${mx(d.n)}</dd><dt>EV/EBITDA LTM</dt><dd>${mx(d.e)}</dd><dt>P/B (precio / libros)</dt><dd>${mx(d.b)}</dd>
       <dt>Media de 200 ruedas</dt><dd>${fmt(d.ma200, 2)} <span class="muted">(precio ${pcs(d.dist)})</span></dd>
       <dt>Rango 52 semanas</dt><dd>${fmt(d.min52, 2)} – ${fmt(d.max52, 2)}</dd>
       <dt>Próximo balance</dt><dd>${dmy(d.prox_balance)}</dd></dl>
@@ -754,8 +762,12 @@
     }
     html += `</div>`;
     // niveles y valuador
+    const sel = medsSel(k), meds = d.meds;
+    html += `<section class="card"><div class="row between"><h3>Medidas que uso para ${esc(k)}</h3></div>
+      <div class="row" style="gap:18px;flex-wrap:wrap"><span class="note">Precio: siempre.</span>${MULT.slice(1).map(([m, lab]) => `<label class="note" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" data-med="${m}" ${sel.includes(m) ? "checked" : ""}> ${lab}</label>`).join("")}</div>
+      <p class="note">Las medidas tildadas se muestran en los niveles de compra, el plan de salida y la tesis, y son las únicas que disparan avisos. Si destildás una, los valores que tenía cargados se guardan igual por si la volvés a usar. En bancos, prestamistas y aseguradoras conviene P/B en lugar de EV/EBITDA.</p></section>`;
     html += `<section class="card"><div class="row between"><h3>Niveles de compra y Valuador</h3><button class="btn sm noprint" id="fGuardarNiv">Aplicar cambios</button></div><div class="scroll"><table class="t"><thead><tr><th>Medida</th><th>Actual</th><th>Nivel de compra</th><th>vs nivel</th></tr></thead><tbody>
-      ${MULT.map(([m, lab]) => `<tr><td class="txt">${lab}</td><td>${m === "p" ? fmt(d.p, 2) : mx(d[m])}</td><td><input class="in n" data-niv="${m}" value="${vin(nv[m])}" aria-label="Nivel ${lab}"></td><td>${pcc(dist(d[m], nv[m]))}</td></tr>`).join("")}
+      ${meds.map(([m, lab]) => `<tr><td class="txt">${lab}</td><td>${m === "p" ? fmt(d.p, 2) : mx(d[m])}</td><td><input class="in n" data-niv="${m}" value="${vin(nv[m])}" aria-label="Nivel ${lab}"></td><td>${pcc(dist(d[m], nv[m]))}</td></tr>`).join("")}
       <tr><td class="txt">Valor intrínseco (Valuador)</td><td>${fmt(d.precio, 2)}</td><td><input class="in n" id="fVI" value="${vin(va.vi)}" aria-label="Valor intrínseco"></td><td>${pcc(dist(d.precio, va.vi))}</td></tr>
       <tr><td class="txt">Valor compra (Valuador)</td><td>${fmt(d.precio, 2)}</td><td><input class="in n" id="fVC" value="${vin(va.compra)}" aria-label="Valor compra"></td><td>${pcc(dist(d.precio, va.compra))}</td></tr>
       </tbody></table></div><p class="note">Niveles: ${nv.fecha ? "fijados al " + dmy(nv.fecha) + (nv.origen ? " (" + esc(nv.origen) + ")" : "") : "sin fijar"}. Valuador: ${va.fecha ? dmy(va.fecha) : "sin fecha"}. Se puede usar coma decimal.</p></section>`;
@@ -768,7 +780,7 @@
         let barraS = "";
         if (refP > 0 && e.p > 0 && d.precio > 0 && e.p > refP) { const av_ = Math.max(0, Math.min(1, (d.precio - refP) / (e.p - refP))); barraS = `<div class="pbar" title="Avance del precio desde ${fmt(refP, 2)} hasta ${fmt(e.p, 2)}"><div class="fi${av_ >= 1 ? " r" : ""}" style="width:${av_ * 100}%"></div></div>`; }
         return `<tr><td><input class="in" data-sn="${i}" value="${esc(e.nombre || "")}" placeholder="${i + 1}.º escalón" style="min-width:120px"></td>
-          ${MULT.map(([m]) => `<td><input class="in n" data-sv="${i}" data-m="${m}" value="${vin(e[m])}" style="width:72px"></td>`).join("")}
+          ${meds.map(([m]) => `<td><input class="in n" data-sv="${i}" data-m="${m}" value="${vin(e[m])}" style="width:72px"></td>`).join("")}
           <td><input class="in n" data-sp="${i}" value="${vin(e.pct)}" style="width:58px"></td>
           <td>${av ? usd(av.usd, 0) + `<small class="muted" style="display:block;white-space:normal;max-width:190px">${esc(av.txt)}</small>` : '<span class="muted">—</span>'}</td>
           <td>${est === "pendiente" ? (ds ? dsal(ds.x) + `<small class="muted" style="display:block">${esc(medLab(ds.m))}</small>` : '<span class="muted">—</span>') + barraS : '<span class="muted">—</span>'}</td>
@@ -778,9 +790,9 @@
       const hist = (plan.historial || []).slice().reverse();
       html += `<section class="card" id="secSalida"><div class="row between"><h3>Plan de salida</h3><div class="row noprint"><button class="btn sm" id="sAdd">Agregar escalón</button><button class="btn sm" id="sPlant">Plantilla 33 / 33 / 100 %</button><button class="btn sm primary" id="sGuardar">Aplicar cambios</button></div></div>
         <p class="note">Cada escalón se dispara con <b>la primera medida que llegue</b> a su objetivo (dejá vacías las que no uses). El % se aplica sobre la posición que tengas en ese momento. Una vez alcanzado, el aviso queda fijo hasta que registres la venta o lo descartes, aunque el precio vuelva a bajar.</p>
-        <div class="scroll"><table class="t"><thead><tr><th class="l">Escalón</th>${MULT.map(([, lab]) => `<th>${lab} ≥</th>`).join("")}<th>Vender %</th><th>≈ A vender</th><th>Distancia</th><th class="l">Estado</th><th class="noprint"></th></tr></thead><tbody>
-          <tr><td class="txt muted">Hoy</td>${MULT.map(([m]) => `<td class="muted">${m === "p" ? fmt(d.p, 2) : mx(d[m])}</td>`).join("")}<td></td><td class="muted">${P && P.held ? usd(P.vU, 0) : ""}</td><td></td><td></td><td class="noprint"></td></tr>
-          ${(plan.escalones || []).map(filaEsc).join("") || `<tr><td colspan="${MULT.length + 6}" class="txt muted">Todavía sin escalones. Tocá «Agregar escalón» o «Plantilla».</td></tr>`}
+        <div class="scroll"><table class="t"><thead><tr><th class="l">Escalón</th>${meds.map(([, lab]) => `<th>${lab} ≥</th>`).join("")}<th>Vender %</th><th>≈ A vender</th><th>Distancia</th><th class="l">Estado</th><th class="noprint"></th></tr></thead><tbody>
+          <tr><td class="txt muted">Hoy</td>${meds.map(([m]) => `<td class="muted">${m === "p" ? fmt(d.p, 2) : mx(d[m])}</td>`).join("")}<td></td><td class="muted">${P && P.held ? usd(P.vU, 0) : ""}</td><td></td><td></td><td class="noprint"></td></tr>
+          ${(plan.escalones || []).map(filaEsc).join("") || `<tr><td colspan="${meds.length + 6}" class="txt muted">Todavía sin escalones. Tocá «Agregar escalón» o «Plantilla».</td></tr>`}
         </tbody></table></div>
         <div class="form"><label class="f">Salida por caída (piso)<select class="in" id="sCA"><option value="0">Desactivada</option><option value="1" ${plan.caida && plan.caida.activa ? "selected" : ""}>Activada</option></select></label>
           <label class="f">Precio piso (US$)<input class="in n" id="sCP" value="${vin(plan.caida && plan.caida.p)}"></label>
@@ -795,7 +807,7 @@
         <p style="white-space:pre-wrap">${esc(o.porque)}</p>
         ${(o.condiciones || []).length ? `<div class="scroll"><table class="t"><thead><tr><th>Tipo</th><th class="l">Indicador</th><th class="l">Esperado</th><th class="l">Ruptura</th></tr></thead><tbody>${o.condiciones.map(x => `<tr><td class="txt">${esc(x.tipo)}</td><td class="txt">${esc(x.indicador)}</td><td class="txt">${esc(x.esperado)}</td><td class="txt">${esc(x.ruptura)}</td></tr>`).join("")}</tbody></table></div>` : ""}
         <div class="scroll"><table class="t"><thead><tr><th>Medida</th><th>Entrada</th><th>Venta base (orig.)</th><th>Venta opt. (orig.)</th><th>Base vigente</th><th>Opt. vigente</th><th>Actual</th><th>vs base vigente</th></tr></thead><tbody>
-        ${MULT.map(([m, lab]) => `<tr><td class="txt">${lab}</td><td>${fmt(o.entrada[m], m === "p" ? 2 : 1)}</td><td>${fmt(o.base[m], m === "p" ? 2 : 1)}</td><td>${fmt(o.opt[m], m === "p" ? 2 : 1)}</td><td>${fmt(tz.vigente.base[m], m === "p" ? 2 : 1)}</td><td>${fmt(tz.vigente.opt[m], m === "p" ? 2 : 1)}</td><td>${fmt(d[m], m === "p" ? 2 : 1)}</td><td>${pcc(dist(d[m], tz.vigente.base[m]))}</td></tr>`).join("")}
+        ${meds.map(([m, lab]) => `<tr><td class="txt">${lab}</td><td>${fmt(o.entrada[m], m === "p" ? 2 : 1)}</td><td>${fmt(o.base[m], m === "p" ? 2 : 1)}</td><td>${fmt(o.opt[m], m === "p" ? 2 : 1)}</td><td>${fmt(tz.vigente.base[m], m === "p" ? 2 : 1)}</td><td>${fmt(tz.vigente.opt[m], m === "p" ? 2 : 1)}</td><td>${fmt(d[m], m === "p" ? 2 : 1)}</td><td>${pcc(dist(d[m], tz.vigente.base[m]))}</td></tr>`).join("")}
         </tbody></table></div>
         <dl class="dl"><dt>Escenarios a 5 años</dt><dd>${o.escenarios ? `VI ${fmt(o.escenarios.vi.pes, 2)} / ${fmt(o.escenarios.vi.base, 2)} / ${fmt(o.escenarios.vi.opt, 2)} · precio 5a ${fmt(o.escenarios.p5.pes, 2)} / ${fmt(o.escenarios.p5.base, 2)} / ${fmt(o.escenarios.p5.opt, 2)}` : "—"}</dd>
         <dt>Tamaño objetivo · tramos</dt><dd>${fmt(o.tamano, 1)}% · ${esc(o.tramos)}${tz.primer_tramo ? ' <span class="tag a">segundo tramo pendiente</span>' : ""}</dd><dt>Siguiente tramo</dt><dd style="font-family:var(--f-body)">${esc(o.siguiente || "—")}</dd></dl></section>`;
@@ -819,6 +831,14 @@
     $("main").innerHTML = html;
     on("[data-ir]", "click", e => { location.hash = "#ideas/" + e.currentTarget.dataset.ir; });
     $("fCat").onchange = e => { A_.categoria = e.target.value || undefined; cambio(); };
+    on("[data-med]", "change", () => {
+      if (document.querySelector("[data-sv]")) leerPlan();   // no perder lo que se esté editando en el plan de salida
+      const nuevo = MULT.slice(1).map(([m]) => m).filter(m => { const i = document.querySelector(`[data-med="${m}"]`); return i && i.checked; });
+      A_.medidas = nuevo;
+      if (A_.salida) (A_.salida.historial = A_.salida.historial || []).push({ fecha: hoy(), texto: "Medidas que se usan: precio" + nuevo.map(m => ", " + medLab(m)).join("") });
+      if (SAL_TMP && SAL_TMP.k === k && A_.salida) SAL_TMP.plan.historial = A_.salida.historial.slice();
+      cambio();
+    });
     $("fGuardarNiv").onclick = () => {
       const n2 = Object.assign({}, nv); let camb = false;
       document.querySelectorAll("[data-niv]").forEach(i => { const v = num(i.value); if (v !== (nv[i.dataset.niv] == null ? null : nv[i.dataset.niv])) { n2[i.dataset.niv] = v; camb = true; } });
@@ -828,7 +848,7 @@
       if (camb) cambio(); else banner("No hubo cambios en niveles ni en el Valuador.", true);
     };
     // plan de salida: edición
-    const leerPlan = () => {
+    function leerPlan() {
       const plan = planEd(k);
       document.querySelectorAll("[data-sn]").forEach(i => { const e = plan.escalones[+i.dataset.sn]; if (e) e.nombre = i.value.trim(); });
       document.querySelectorAll("[data-sv]").forEach(i => { const e = plan.escalones[+i.dataset.sv]; if (e) e[i.dataset.m] = num(i.value); });
@@ -837,7 +857,7 @@
       plan.caida = { activa: $("sCA").value === "1", p: num($("sCP").value) };
       SAL_TMP = { k, plan };
       return plan;
-    };
+    }
     const verPlan = () => { render(); const el = $("secSalida"); if (el) el.scrollIntoView({ block: "start" }); };
     $("sAdd").onclick = () => { const pl = leerPlan(); pl.escalones.push({ id: uid(), nombre: "", estado: "pendiente" }); verPlan(); };
     $("sPlant").onclick = () => {
@@ -891,7 +911,7 @@
       cambio();
     };
     $("fX").onclick = () => {
-      const filas = [["Dato", "Valor"], ["Activo", k], ["Nombre", A_.nombre || ""], ["Categoría", cat], ["Precio", xn(d.precio)], ["P/E LTM", xn(d.l)], ["P/E NTM", xn(d.n)], ["EV/EBITDA", xn(d.e)], ["Media 200", xn(d.ma200)], ["Próximo balance", d.prox_balance || ""]];
+      const filas = [["Dato", "Valor"], ["Activo", k], ["Nombre", A_.nombre || ""], ["Categoría", cat], ["Precio", xn(d.precio)], ["P/E LTM", xn(d.l)], ["P/E NTM", xn(d.n)], ["EV/EBITDA", xn(d.e)], ["P/B", xn(d.b)], ["Media 200", xn(d.ma200)], ["Próximo balance", d.prox_balance || ""]];
       if (P && P.held) filas.push(["Valor US$", xn(P.vU)], ["Peso", xn(P.w, "0.00%")]);
       MULT.forEach(([m, lab]) => filas.push(["Nivel " + lab, xn(nv[m])]));
       filas.push(["Valor intrínseco", xn(va.vi)], ["Valor compra", xn(va.compra)]);
@@ -924,7 +944,7 @@
       const cat = (P && P.cat) || A_.categoria || "";
       EV = { key: k, fecha: hoy(), categoria: cat, carril: CARRIL[cat] && CARRIL[cat] !== "—" ? CARRIL[cat] : "Calidad", precio: d.precio || null, tir: le ? le.tir : G.params.umbrales.tir_exigida, div: le ? le.div : null,
         vi: le ? Object.assign({}, le.vi) : { pes: null, base: A_.valuador ? A_.valuador.vi : null, opt: null }, p5: le ? Object.assign({}, le.p5) : { pes: null, base: null, opt: null },
-        mult: { p: d.precio || null, l: d.l || null, n: d.n || null, e: d.e || null }, nota: "", descartar: false };
+        mult: { p: d.precio || null, l: d.l || null, n: d.n || null, e: d.e || null, b: d.b || null }, nota: "", descartar: false };
     }
     const keys = Array.from(new Set(Object.keys(G.activos).concat(Object.keys(c.pos)))).sort();
     let html = `<section class="card"><div class="row between"><h2>Evaluar entrada</h2><span class="note">Pilar 1 del reglamento. Los resultados se calculan mientras cargás.</span></div>
@@ -1009,12 +1029,12 @@
     const held = P && P.held;
     const b = T.borrador || {
       tipo: held && !le ? "mantenimiento" : "entrada", fecha: hoy(), porque: "", condiciones: [{ tipo: "Calidad", indicador: "", esperado: "", ruptura: "" }, { tipo: "Crecimiento", indicador: "", esperado: "", ruptura: "" }],
-      entrada: { p: d.precio || (le && le.precio) || null, l: d.l || (le && le.mult && le.mult.l) || null, n: d.n || (le && le.mult && le.mult.n) || null, e: d.e || (le && le.mult && le.mult.e) || null }, base: {}, opt: {}, tamano: P && topesDe(k, P.cat) ? topesDe(k, P.cat)[0] : null, tramos: le && le.r.dictamen === "Aprobada" ? "1 tramo" : "2 tramos (50/50)", siguiente: "",
+      entrada: { p: d.precio || (le && le.precio) || null, l: d.l || (le && le.mult && le.mult.l) || null, n: d.n || (le && le.mult && le.mult.n) || null, e: d.e || (le && le.mult && le.mult.e) || null, b: d.b || (le && le.mult && le.mult.b) || null }, base: {}, opt: {}, tamano: P && topesDe(k, P.cat) ? topesDe(k, P.cat)[0] : null, tramos: le && le.r.dictamen === "Aprobada" ? "1 tramo" : "2 tramos (50/50)", siguiente: "",
       escenarios: le ? { vi: le.vi, p5: le.p5, eval: le.id, dictamen: le.r.dictamen } : null
     };
     if (!b.base.p && le) {
       b.base.p = le.vi.base; b.opt.p = le.vi.opt;
-      ["l", "n", "e"].forEach(m => { if (b.entrada[m] > 0 && b.entrada.p > 0) { b.base[m] = Math.round(b.entrada[m] * b.base.p / b.entrada.p * 10) / 10; b.opt[m] = Math.round(b.entrada[m] * b.opt.p / b.entrada.p * 10) / 10; } });
+      ["l", "n", "e", "b"].forEach(m => { if (b.entrada[m] > 0 && b.entrada.p > 0) { b.base[m] = Math.round(b.entrada[m] * b.base.p / b.entrada.p * 10) / 10; b.opt[m] = Math.round(b.entrada[m] * b.opt.p / b.entrada.p * 10) / 10; } });
     }
     const condRow = (x, i) => `<tr class="cond"><td><select class="in" data-c="tipo" data-i="${i}">${TIPOS_COND.map(t => `<option ${t === x.tipo ? "selected" : ""}>${t}</option>`).join("")}</select></td><td><input class="in" data-c="indicador" data-i="${i}" value="${esc(x.indicador)}" placeholder="ej. Margen operativo"></td><td><input class="in" data-c="esperado" data-i="${i}" value="${esc(x.esperado)}" placeholder="ej. ≥ 30%"></td><td><input class="in" data-c="ruptura" data-i="${i}" value="${esc(x.ruptura)}" placeholder="ej. < 25% dos trimestres"></td><td><button class="btn sm danger" data-cdel="${i}" type="button">✕</button></td></tr>`;
     let html = `<section class="card"><div class="note"><a href="#ficha/${encodeURIComponent(k)}">← Ficha de ${esc(k)}</a></div><h2>Tesis de ${esc(k)}</h2>
@@ -1030,7 +1050,7 @@
       <div><button class="btn sm" id="tAdd" type="button">+ Condición</button></div>
       <h3>Entrada y objetivos de venta</h3><p class="note">Venta base y optimista = precio y múltiplos a los que, con lo que sabés hoy, la acción estaría sobrevaluada. La alerta salta con lo que llegue primero.</p>
       <div class="scroll"><table class="t"><thead><tr><th>Medida</th><th>Entrada</th><th>Venta base</th><th>Venta optimista</th></tr></thead><tbody>
-        ${MULT.map(([m, lab]) => `<tr><td class="txt">${lab}</td><td><input class="in n" data-te="${m}" value="${vin(b.entrada[m])}"></td><td><input class="in n" data-tb="${m}" value="${vin(b.base[m])}"></td><td><input class="in n" data-to="${m}" value="${vin(b.opt[m])}"></td></tr>`).join("")}
+        ${d.meds.map(([m, lab]) => `<tr><td class="txt">${lab}</td><td><input class="in n" data-te="${m}" value="${vin(b.entrada[m])}"></td><td><input class="in n" data-tb="${m}" value="${vin(b.base[m])}"></td><td><input class="in n" data-to="${m}" value="${vin(b.opt[m])}"></td></tr>`).join("")}
       </tbody></table></div>
       <div class="row"><button class="btn" id="tBorr">Guardar borrador</button><button class="btn primary" id="tConf">Confirmar y congelar</button><a class="btn" href="#ficha/${encodeURIComponent(k)}">Volver</a></div></section>`;
     $("main").innerHTML = html;

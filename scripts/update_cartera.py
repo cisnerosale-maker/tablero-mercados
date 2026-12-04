@@ -579,7 +579,10 @@ def fundamentos_de(acc_fund: str, meta: dict, ccl: float, local_price, avisos):
                 r["pe_ntm"] = round(pe_a, 2)
             else:
                 ok = [c for c in cands if 0.25 <= c[0] / pe_l <= 2.5]
-                if ok and ok[0] is cands[0]:
+                # sin conversión se acepta si queda razonablemente cerca del P/E LTM; si hay otra moneda/ratio
+                # posible y la versión sin convertir es muy baja (FINV: consenso en CNY por ADS), se elige la más cercana
+                sin_conv_ok = ok and ok[0] is cands[0] and (len(cands) == 1 or 0.4 <= pe_a / pe_l <= 2.5)
+                if sin_conv_ok:
                     r["pe_ntm"] = round(pe_a, 2)
                 elif ok:
                     best = min(ok, key=lambda c: abs(math.log(c[0] / pe_l)))

@@ -89,6 +89,7 @@ def main():
         r["pe_ltm"] = num(info.get("trailingPE"))
         r["pe_ntm"] = num(info.get("forwardPE"))
         r["ev_ebitda"] = num(info.get("enterpriseToEbitda"))
+        r["pvl"] = num(info.get("priceToBook"))
         r["nombre"] = info.get("shortName") or info.get("longName")
         r["moneda"] = info.get("currency")
         ts = info.get("earningsTimestamp") or info.get("earningsTimestampStart")

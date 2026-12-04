@@ -224,6 +224,19 @@
     "ev_ebitda"
    ],
    "nota": "P/E LTM de TIKR dividido por el ratio del ADR (TIKR lo informa por acción ordinaria)."
+  },
+  "FINV": {
+   "fecha": "2026-12-03",
+   "fuente": "TIKR (página de la empresa)",
+   "precio": 2.79,
+   "pe_ltm": 3.16,
+   "pe_ntm": 3.5,
+   "ev_ebitda": null,
+   "usar": [
+    "pe_ltm",
+    "pe_ntm"
+   ],
+   "nota": "Yahoo daba P/E NTM 0,66 (consenso en yuanes por ADS sin convertir); se usan los de TIKR. EV/EBITDA no aplica: financiera con caja mayor que la capitalización."
   }
  }
 }
