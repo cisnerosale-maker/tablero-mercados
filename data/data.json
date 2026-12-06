@@ -1,14 +1,14 @@
 {
- "actualizado": "2026-12-05T16:15-03:00",
+ "actualizado": "2026-12-06T16:16-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
    "unidad": "US$/lb",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 5.578,
+   "valor": 5.655,
    "anterior": 5.618,
-   "var_pct": -0.71,
-   "mm50": 6.236,
+   "var_pct": 0.67,
+   "mm50": 6.238,
    "mm200": 6.21,
    "prom_anio": 6.161,
    "max52": 6.804,
@@ -134,7 +134,7 @@
     5.504,
     5.589,
     5.618,
-    5.578
+    5.655
    ]
   },
   "oro": {
@@ -277,12 +277,12 @@
    "nombre": "Plata",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 45.68,
+   "valor": 46.12,
    "anterior": 45.93,
-   "var_pct": -0.53,
-   "mm50": 52.5,
+   "var_pct": 0.43,
+   "mm50": 52.51,
    "mm200": 65.93,
-   "prom_anio": 68.75,
+   "prom_anio": 68.76,
    "max52": 115.08,
    "min52": 40.05,
    "fecha": "2026-12-04",
@@ -406,7 +406,7 @@
     42.8,
     44.24,
     45.93,
-    45.68
+    46.12
    ]
   },
   "brent": {
@@ -829,10 +829,10 @@
    "nombre": "Maíz (Chicago)",
    "unidad": "US$/tn",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 175.0,
+   "valor": 181.2,
    "anterior": 177.2,
-   "var_pct": -1.22,
-   "mm50": 182.3,
+   "var_pct": 2.28,
+   "mm50": 182.4,
    "mm200": 180.5,
    "prom_anio": 178.9,
    "max52": 213.8,
@@ -958,9 +958,9 @@
     175.6,
     176.8,
     177.2,
-    175.0
+    181.2
    ],
-   "chicago_cents_bu": 444.5,
+   "chicago_cents_bu": 460.25,
    "rosario": {
     "ars_tn": 288000.0,
     "var_pct": 1.89,
@@ -973,11 +973,11 @@
    "nombre": "Trigo (Chicago)",
    "unidad": "US$/tn",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 204.8,
+   "valor": 214.8,
    "anterior": 206.3,
-   "var_pct": -0.71,
-   "mm50": 228.3,
-   "mm200": 231.6,
+   "var_pct": 4.1,
+   "mm50": 228.5,
+   "mm200": 231.7,
    "prom_anio": 226.2,
    "max52": 281.8,
    "min52": 186.0,
@@ -1102,9 +1102,9 @@
     207.4,
     207.4,
     206.3,
-    204.8
+    214.8
    ],
-   "chicago_cents_bu": 557.5,
+   "chicago_cents_bu": 584.5,
    "rosario": {
     "ars_tn": 318600.0,
     "var_pct": 1.73,
@@ -3496,8 +3496,9 @@
    "prom_anio": 19.25,
    "max52": 19.25,
    "min52": 19.25,
-   "fecha": "2026-12-05",
+   "fecha": "2026-12-06",
    "serie": [
+    19.25,
     19.25,
     19.25,
     19.25,
