@@ -355,7 +355,7 @@
     if (venc.length) out.push({ n: "a", t: "Revisión trimestral pendiente", o: 6 });
     return out.sort((a, b) => a.o - b.o);
   }
-  const tagsHTML = av => av.map(x => `<span class="tag ${x.n}">${esc(x.t)}</span>`).join("");
+  const tagsHTML = av => av.map(x => `<span class="tag ${x.n}">${esc(x.t)}</span>`).join(" ");
 
   // ------------------------------------------------------------------ evaluación
   function evalCalc(x) {

@@ -105,6 +105,13 @@ table.t tr.tot td { background: var(--sunken); font-weight: 700; }
 .tag.v { color: var(--up); border-color: currentColor; }
 .tag.i { color: var(--accent); border-color: currentColor; }
 .tags { white-space: normal; min-width: 180px; max-width: 360px; font-family: var(--f-body); }
+table.t td.tags { white-space: normal; text-align: left; }
+.tags .tag { white-space: normal; max-width: 100%; }
+/* Inicio: columnas más angostas para que «Situación» entre completa */
+#tbl th { white-space: normal; line-height: 1.25; }
+#tbl th, #tbl td { padding: 6px; }
+#tbl .tk small { max-width: 150px; }
+#tbl td.tags { min-width: 220px; max-width: none; }
 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: middle; margin-right: 4px; background: var(--line); }
 .dot.verde { background: var(--verde); } .dot.amarilla { background: var(--amarilla); } .dot.roja { background: var(--roja); }
 .pbar { position: relative; height: 8px; background: var(--sunken); border-radius: 4px; min-width: 70px; margin-top: 3px; }
