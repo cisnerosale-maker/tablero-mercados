@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-08T02:49-03:00",
- "fund_actualizado": "2026-12-07T23:37-03:00",
+ "actualizado": "2026-12-08T04:43-03:00",
+ "fund_actualizado": "2026-12-08T04:43-03:00",
  "dolar": {
   "mep": 1662.9,
   "ccl": 1749.1,
@@ -124,14 +124,9 @@
   },
   "US:GOOGL": {
    "moneda": "USD",
-   "precio": 287.75,
-   "fecha": "2026-12-07",
-   "ant": 285.390015,
-   "p30": 284.779999,
-   "f30": "2026-11-06",
-   "panio": 313.0,
-   "fanio": "2025-12-31",
-   "fuente": "Yahoo Finance"
+   "panio": 273.100006,
+   "fanio": "2026-11-26",
+   "base_propia": true
   },
   "US:META": {
    "moneda": "USD",
@@ -686,7 +681,7 @@
  "fundamentos": {
   "ADBE": {
    "fuente": "Yahoo Finance",
-   "fecha": "2026-12-07",
+   "fecha": "2026-12-08",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -702,14 +697,14 @@
    "roe": 61.9,
    "yahoo_pe_ltm": 12.0,
    "yahoo_ev_ebitda": 8.55,
-   "eps_ntm": 24.546,
-   "pe_ntm": 8.76,
+   "eps_ntm": 24.5542,
+   "pe_ntm": 8.75,
    "div_yield": 0.0,
    "prox_balance": "2026-12-09"
   },
   "AMD": {
    "fuente": "Yahoo Finance",
-   "fecha": "2026-12-07",
+   "fecha": "2026-12-08",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -725,14 +720,14 @@
    "roe": 11.1,
    "yahoo_pe_ltm": 91.6,
    "yahoo_ev_ebitda": 62.51,
-   "eps_ntm": 17.0845,
-   "pe_ntm": 25.09,
+   "eps_ntm": 17.1106,
+   "pe_ntm": 25.05,
    "div_yield": 0.0,
    "prox_balance": "2027-02-02"
   },
   "AMZN": {
    "fuente": "Yahoo Finance",
-   "fecha": "2026-12-07",
+   "fecha": "2026-12-08",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -748,14 +743,14 @@
    "roe": 15.2,
    "yahoo_pe_ltm": 20.64,
    "yahoo_ev_ebitda": 16.06,
-   "eps_ntm": 10.812,
-   "pe_ntm": 23.61,
+   "eps_ntm": 10.8247,
+   "pe_ntm": 23.58,
    "div_yield": 0.0,
    "prox_balance": "2027-02-04"
   },
   "AXP": {
    "fuente": "Yahoo Finance",
-   "fecha": "2026-12-07",
+   "fecha": "2026-12-08",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -770,14 +765,14 @@
    "roe": 33.8,
    "yahoo_pe_ltm": 17.38,
    "yahoo_ev_ebitda": null,
-   "eps_ntm": 20.0404,
+   "eps_ntm": 20.0453,
    "pe_ntm": 15.39,
    "div_yield": 1.19,
    "prox_balance": "2027-01-29"
   },
   "BABA": {
    "fuente": "Yahoo Finance",
-   "fecha": "2026-12-07",
+   "fecha": "2026-12-08",
    "avisos": [
     "P/E NTM: el consenso de Yahoo viene en CNY; se convirtió"
    ],
@@ -787,22 +782,22 @@
    "ebitda_metodo": "resultado operativo + amortizaciones (4 trimestres)",
    "base_ltm": "LTM (4 trimestres)",
    "mcap_metodo": "Yahoo",
-   "mcap_balance": 1435839725770.2266,
-   "fx_balance": 6.672299861907959,
+   "mcap_balance": 1435882823043.1953,
+   "fx_balance": 6.672500133514404,
    "pe_ltm": 12.29,
    "ev_ebitda": 18.4,
    "pvl": 1.22,
    "roe": 9.9,
    "yahoo_pe_ltm": 12.84,
    "yahoo_ev_ebitda": 0.86,
-   "eps_ntm": 55.6527,
-   "pe_ntm": 10.36,
+   "eps_ntm": 55.7003,
+   "pe_ntm": 10.35,
    "div_yield": 1.21,
    "prox_balance": "2027-02-17"
   },
   "BBD": {
    "fuente": "Yahoo Finance",
-   "fecha": "2026-12-07",
+   "fecha": "2026-12-08",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "BRL",
@@ -818,13 +813,13 @@
    "yahoo_pe_ltm": 5.42,
    "yahoo_ev_ebitda": null,
    "eps_ntm": 0.4875,
-   "pe_ntm": 5.01,
+   "pe_ntm": 5.0,
    "div_yield": 9.84,
    "prox_balance": "2027-02-04"
   },
   "BMA": {
    "fuente": "Yahoo Finance",
-   "fecha": "2026-12-07",
+   "fecha": "2026-12-08",
    "avisos": [
     "P/E NTM: el consenso de Yahoo viene en ARS; se convirtió"
    ],
@@ -843,14 +838,14 @@
    "roe": 7.8,
    "yahoo_pe_ltm": 10.44,
    "yahoo_ev_ebitda": null,
-   "eps_ntm": 15632.0118,
+   "eps_ntm": 15645.6242,
    "pe_ntm": 5.71,
    "div_yield": 6.17,
    "prox_balance": "2027-02-24"
   },
   "BRK-B": {
    "fuente": "Yahoo Finance",
-   "fecha": "2026-12-07",
+   "fecha": "2026-12-08",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -866,14 +861,14 @@
    "roe": 10.1,
    "yahoo_pe_ltm": 16.13,
    "yahoo_ev_ebitda": -2.04,
-   "eps_ntm": 22.8106,
+   "eps_ntm": 22.8109,
    "pe_ntm": 25.26,
    "div_yield": 0.0,
    "prox_balance": "2027-03-01"
   },
   "CRESY": {
    "fuente": "Yahoo Finance",
-   "fecha": "2026-12-07",
+   "fecha": "2026-12-08",
    "avisos": [
     "P/E NTM sin dato confiable en Yahoo: verificar en TIKR"
    ],
@@ -893,14 +888,14 @@
    "roe": 10.1,
    "yahoo_pe_ltm": 6.04,
    "yahoo_ev_ebitda": 12.51,
-   "eps_ntm": 0.1624,
+   "eps_ntm": 0.1625,
    "pe_ntm": null,
    "div_yield": 9.06,
    "prox_balance": "2027-02-10"
   },
   "FINV": {
    "fuente": "Yahoo Finance",
-   "fecha": "2026-12-07",
+   "fecha": "2026-12-08",
    "avisos": [
     "P/E NTM: el consenso de Yahoo viene en CNY; se convirtió"
    ],
@@ -910,21 +905,21 @@
    "ebitda_metodo": "EBITDA de Yahoo",
    "base_ltm": "LTM (4 trimestres)",
    "mcap_metodo": "Yahoo",
-   "mcap_balance": 4662858505.761597,
-   "fx_balance": 6.672299861907959,
+   "mcap_balance": 4662998463.224976,
+   "fx_balance": 6.672500133514404,
    "pe_ltm": 2.45,
    "pvl": 0.28,
    "roe": 11.5,
    "yahoo_pe_ltm": 3.44,
    "yahoo_ev_ebitda": -1.13,
-   "eps_ntm": 4.2113,
+   "eps_ntm": 4.2081,
    "pe_ntm": 4.69,
    "div_yield": 10.34,
    "prox_balance": "2027-03-22"
   },
   "GGAL": {
    "fuente": "Yahoo Finance",
-   "fecha": "2026-12-07",
+   "fecha": "2026-12-08",
    "avisos": [
     "P/E NTM: el consenso de Yahoo viene en USD por acción ordinaria; se convirtió"
    ],
@@ -943,14 +938,14 @@
    "roe": 2.2,
    "yahoo_pe_ltm": 13.98,
    "yahoo_ev_ebitda": null,
-   "eps_ntm": 6.6206,
-   "pe_ntm": 40.33,
+   "eps_ntm": 6.6289,
+   "pe_ntm": 40.28,
    "div_yield": 5.75,
    "prox_balance": "2027-03-03"
   },
   "GOOGL": {
    "fuente": "Yahoo Finance",
-   "fecha": "2026-12-07",
+   "fecha": "2026-12-08",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -966,14 +961,14 @@
    "roe": 35.7,
    "yahoo_pe_ltm": 15.03,
    "yahoo_ev_ebitda": 18.55,
-   "eps_ntm": 15.1977,
-   "pe_ntm": 18.93,
+   "eps_ntm": 15.185,
+   "pe_ntm": 18.95,
    "div_yield": 0.38,
    "prox_balance": "2027-02-03"
   },
   "IRS": {
    "fuente": "Yahoo Finance",
-   "fecha": "2026-12-07",
+   "fecha": "2026-12-08",
    "avisos": [
     "P/E NTM sin dato confiable en Yahoo: verificar en TIKR"
    ],
@@ -993,14 +988,14 @@
    "roe": 8.1,
    "yahoo_pe_ltm": 6.53,
    "yahoo_ev_ebitda": 3.17,
-   "eps_ntm": 0.1815,
+   "eps_ntm": 0.1819,
    "pe_ntm": null,
    "div_yield": 0.0,
    "prox_balance": "2027-02-03"
   },
   "MELI": {
    "fuente": "Yahoo Finance",
-   "fecha": "2026-12-07",
+   "fecha": "2026-12-08",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -1016,14 +1011,14 @@
    "roe": 23.0,
    "yahoo_pe_ltm": 39.35,
    "yahoo_ev_ebitda": 21.1,
-   "eps_ntm": 50.6867,
-   "pe_ntm": 28.94,
+   "eps_ntm": 50.728,
+   "pe_ntm": 28.92,
    "div_yield": 0.0,
    "prox_balance": "2027-02-25"
   },
   "META": {
    "fuente": "Yahoo Finance",
-   "fecha": "2026-12-07",
+   "fecha": "2026-12-08",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -1039,14 +1034,14 @@
    "roe": 27.6,
    "yahoo_pe_ltm": 21.46,
    "yahoo_ev_ebitda": 14.59,
-   "eps_ntm": 33.4816,
-   "pe_ntm": 19.43,
+   "eps_ntm": 33.4947,
+   "pe_ntm": 19.42,
    "div_yield": 0.32,
    "prox_balance": "2027-01-27"
   },
   "MSFT": {
    "fuente": "Yahoo Finance",
-   "fecha": "2026-12-07",
+   "fecha": "2026-12-08",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -1062,14 +1057,14 @@
    "roe": 30.3,
    "yahoo_pe_ltm": 23.93,
    "yahoo_ev_ebitda": 16.89,
-   "eps_ntm": 21.9162,
-   "pe_ntm": 20.92,
+   "eps_ntm": 21.9276,
+   "pe_ntm": 20.91,
    "div_yield": 0.81,
    "prox_balance": "2027-01-27"
   },
   "NVDA": {
    "fuente": "Yahoo Finance",
-   "fecha": "2026-12-07",
+   "fecha": "2026-12-08",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -1085,14 +1080,14 @@
    "roe": 84.2,
    "yahoo_pe_ltm": 14.06,
    "yahoo_ev_ebitda": 12.72,
-   "eps_ntm": 15.6716,
-   "pe_ntm": 8.35,
+   "eps_ntm": 15.6906,
+   "pe_ntm": 8.34,
    "div_yield": 0.58,
    "prox_balance": "2027-02-24"
   },
   "ONON": {
    "fuente": "Yahoo Finance",
-   "fecha": "2026-12-07",
+   "fecha": "2026-12-08",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "CHF",
@@ -1100,22 +1095,22 @@
    "ebitda_metodo": "resultado operativo + amortizaciones (4 trimestres)",
    "base_ltm": "LTM (4 trimestres)",
    "mcap_metodo": "Yahoo",
-   "mcap_balance": 8790620594.596863,
-   "fx_balance": 0.8531799912452698,
-   "pe_ltm": 19.97,
-   "ev_ebitda": 12.16,
+   "mcap_balance": 8796905581.703186,
+   "fx_balance": 0.8537899851799011,
+   "pe_ltm": 19.98,
+   "ev_ebitda": 12.17,
    "pvl": 4.04,
    "roe": 20.2,
    "yahoo_pe_ltm": 18.78,
    "yahoo_ev_ebitda": 32.18,
-   "eps_ntm": 1.6934,
-   "pe_ntm": 18.19,
+   "eps_ntm": 1.6939,
+   "pe_ntm": 18.18,
    "div_yield": 0.0,
    "prox_balance": "2027-03-02"
   },
   "PAM": {
    "fuente": "Yahoo Finance",
-   "fecha": "2026-12-07",
+   "fecha": "2026-12-08",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -1132,14 +1127,14 @@
    "roe": 16.4,
    "yahoo_pe_ltm": 4.86,
    "yahoo_ev_ebitda": 5.21,
-   "eps_ntm": 11.9021,
+   "eps_ntm": 11.9018,
    "pe_ntm": 5.11,
    "div_yield": 0.0,
    "prox_balance": "2027-02-24"
   },
   "RIO": {
    "fuente": "Yahoo Finance",
-   "fecha": "2026-12-07",
+   "fecha": "2026-12-08",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -1155,14 +1150,14 @@
    "roe": 18.5,
    "yahoo_pe_ltm": 10.83,
    "yahoo_ev_ebitda": 6.53,
-   "eps_ntm": 7.9993,
+   "eps_ntm": 7.9986,
    "pe_ntm": 9.99,
    "div_yield": 5.82,
    "prox_balance": "2027-02-18"
   },
   "SFM": {
    "fuente": "Yahoo Finance",
-   "fecha": "2026-12-07",
+   "fecha": "2026-12-08",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -1178,14 +1173,14 @@
    "roe": 32.4,
    "yahoo_pe_ltm": 9.88,
    "yahoo_ev_ebitda": 8.02,
-   "eps_ntm": 4.213,
-   "pe_ntm": 12.27,
+   "eps_ntm": 4.211,
+   "pe_ntm": 12.28,
    "div_yield": 0.0,
    "prox_balance": "2027-02-17"
   },
   "T": {
    "fuente": "Yahoo Finance",
-   "fecha": "2026-12-07",
+   "fecha": "2026-12-08",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -1201,14 +1196,14 @@
    "roe": 12.2,
    "yahoo_pe_ltm": 12.29,
    "yahoo_ev_ebitda": 7.46,
-   "eps_ntm": 2.5849,
+   "eps_ntm": 2.5855,
    "pe_ntm": 8.89,
    "div_yield": 4.84,
    "prox_balance": "2027-01-27"
   },
   "TGNO4.BA": {
    "fuente": "Yahoo Finance",
-   "fecha": "2026-12-07",
+   "fecha": "2026-12-08",
    "avisos": [
     "estimaciones: 'avg'"
    ],
@@ -1230,7 +1225,7 @@
   },
   "TSM": {
    "fuente": "Yahoo Finance",
-   "fecha": "2026-12-07",
+   "fecha": "2026-12-08",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "TWD",
@@ -1238,22 +1233,22 @@
    "ebitda_metodo": "resultado operativo + amortizaciones (4 trimestres)",
    "base_ltm": "LTM (4 trimestres)",
    "mcap_metodo": "Yahoo",
-   "mcap_balance": 58325615528304.0,
-   "fx_balance": 32.99800109863281,
-   "pe_ltm": 23.08,
-   "ev_ebitda": 15.32,
+   "mcap_balance": 58269051286452.0,
+   "fx_balance": 32.965999603271484,
+   "pe_ltm": 23.05,
+   "ev_ebitda": 15.3,
    "pvl": 8.33,
    "roe": 36.1,
    "yahoo_pe_ltm": 22.09,
    "yahoo_ev_ebitda": 3.12,
-   "eps_ntm": 23.0266,
-   "pe_ntm": 14.8,
+   "eps_ntm": 23.0428,
+   "pe_ntm": 14.79,
    "div_yield": 1.13,
    "prox_balance": "2027-01-14"
   },
   "V": {
    "fuente": "Yahoo Finance",
-   "fecha": "2026-12-07",
+   "fecha": "2026-12-08",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -1269,14 +1264,14 @@
    "roe": 65.2,
    "yahoo_pe_ltm": 35.19,
    "yahoo_ev_ebitda": 25.23,
-   "eps_ntm": 15.4232,
-   "pe_ntm": 28.11,
+   "eps_ntm": 15.429,
+   "pe_ntm": 28.1,
    "div_yield": 0.64,
    "prox_balance": "2027-01-26"
   },
   "VIST": {
    "fuente": "Yahoo Finance",
-   "fecha": "2026-12-07",
+   "fecha": "2026-12-08",
    "avisos": [
     "P/E NTM: el consenso de Yahoo viene en MXN; se convirtió"
    ],
@@ -1294,14 +1289,14 @@
    "roe": 23.1,
    "yahoo_pe_ltm": 6.95,
    "yahoo_ev_ebitda": 3.38,
-   "eps_ntm": 213.6579,
+   "eps_ntm": 213.7287,
    "pe_ntm": 4.57,
    "div_yield": 0.0,
    "prox_balance": "2027-03-03"
   },
   "YPF": {
    "fuente": "Yahoo Finance",
-   "fecha": "2026-12-07",
+   "fecha": "2026-12-08",
    "avisos": [
     "ratio del ADR: la cotización indica 1 ADR = 10 acciones (cargado 1); se usa 10",
     "Yahoo informa el balance en ARS pero las cifras están en USD: se corrige"
@@ -1322,8 +1317,8 @@
    "roe": 15.5,
    "yahoo_pe_ltm": 5.99,
    "yahoo_ev_ebitda": 1.0,
-   "eps_ntm": 6.1199,
-   "pe_ntm": 5.32,
+   "eps_ntm": 6.1119,
+   "pe_ntm": 5.33,
    "div_yield": 0.0,
    "prox_balance": "2027-02-11"
   },
@@ -1336,76 +1331,72 @@
   }
  },
  "betas": {
-  "VIST": {
-   "beta": 0.75,
+  "META": {
+   "beta": 1.25,
    "meses": 59
   },
-  "V": {
-   "beta": 0.78,
-   "meses": 59
-  },
-  "NVDA": {
-   "beta": 2.38,
-   "meses": 59
-  },
-  "SFM": {
-   "beta": 0.72,
+  "ADBE": {
+   "beta": 1.47,
    "meses": 59
   },
   "BRK-B": {
    "beta": 0.58,
    "meses": 59
   },
-  "T": {
-   "beta": 0.27,
-   "meses": 59
-  },
-  "GOOGL": {
-   "beta": 1.2,
+  "MSFT": {
+   "beta": 1.07,
    "meses": 59
   },
   "RIO": {
    "beta": 0.69,
    "meses": 59
   },
-  "GGAL": {
-   "beta": 1.4,
-   "meses": 59
-  },
   "BMA": {
    "beta": 1.58,
+   "meses": 59
+  },
+  "V": {
+   "beta": 0.78,
    "meses": 59
   },
   "BBD": {
    "beta": 0.8,
    "meses": 59
   },
-  "FINV": {
-   "beta": 0.28,
-   "meses": 59
-  },
-  "TSM": {
-   "beta": 1.54,
-   "meses": 59
-  },
-  "AMZN": {
-   "beta": 1.48,
-   "meses": 59
-  },
-  "IRS": {
-   "beta": 1.39,
+  "GOOGL": {
+   "beta": 1.2,
    "meses": 59
   },
   "BABA": {
    "beta": 0.52,
    "meses": 59
   },
-  "ONON": {
-   "beta": 2.02,
+  "SFM": {
+   "beta": 0.72,
    "meses": 59
   },
-  "MELI": {
-   "beta": 1.33,
+  "TSM": {
+   "beta": 1.54,
+   "meses": 59
+  },
+  "AXP": {
+   "beta": 1.15,
+   "meses": 59
+  },
+  "AMD": {
+   "beta": 2.58,
+   "meses": 59
+  },
+  "T": {
+   "beta": 0.27,
+   "meses": 59
+  },
+  "AMZN": {
+   "beta": 1.48,
+   "meses": 59
+  },
+  "ONON": {
+   "beta": 2.02,
    "meses": 59
   },
   "YPF": {
@@ -1416,28 +1407,32 @@
    "beta": 0.78,
    "meses": 59
   },
-  "AXP": {
-   "beta": 1.15,
-   "meses": 59
-  },
-  "ADBE": {
-   "beta": 1.47,
-   "meses": 59
-  },
-  "AMD": {
-   "beta": 2.58,
-   "meses": 59
-  },
-  "META": {
-   "beta": 1.25,
-   "meses": 59
-  },
-  "MSFT": {
-   "beta": 1.07,
+  "GGAL": {
+   "beta": 1.4,
    "meses": 59
   },
   "PAM": {
    "beta": 0.91,
+   "meses": 59
+  },
+  "MELI": {
+   "beta": 1.33,
+   "meses": 59
+  },
+  "IRS": {
+   "beta": 1.39,
+   "meses": 59
+  },
+  "FINV": {
+   "beta": 0.28,
+   "meses": 59
+  },
+  "NVDA": {
+   "beta": 2.38,
+   "meses": 59
+  },
+  "VIST": {
+   "beta": 0.75,
    "meses": 59
   }
  },
@@ -1681,7 +1676,9 @@
   }
  },
  "manual": {},
- "avisos": [],
+ "avisos": [
+  "GOOGL: sin cotización"
+ ],
  "diagnostico": {
   "fci_iol_n": 23,
   "fci_cafci": "Expecting value: line 1 column 1 (char 0)"
