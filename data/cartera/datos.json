@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-08T01:31-03:00",
+ "actualizado": "2026-12-08T02:49-03:00",
  "fund_actualizado": "2026-12-07T23:37-03:00",
  "dolar": {
   "mep": 1662.9,
@@ -83,12 +83,6 @@
    "var_dia": -2.57,
    "fecha": "2026-12-08",
    "fuente": "data912 (BYMA)",
-   "ajustes": [
-    {
-     "fecha": "2026-08-03",
-     "factor": 0.1
-    }
-   ],
    "p30": 6460.0,
    "f30": "2026-11-06",
    "panio": 5475.0,
@@ -334,7 +328,6 @@
    "var_dia": -5.78,
    "fecha": "2026-12-08",
    "fuente": "data912 (BYMA)",
-   "hist_fuente": "Yahoo (.BA)",
    "p30": 17500.0,
    "f30": "2026-11-06",
    "panio": 15400.0,
@@ -347,12 +340,6 @@
    "var_dia": -1.54,
    "fecha": "2026-12-08",
    "fuente": "data912 (BYMA)",
-   "ajustes": [
-    {
-     "fecha": "2026-05-29",
-     "factor": 0.3333
-    }
-   ],
    "p30": 20540.0,
    "f30": "2026-11-06",
    "panio": 17433.333333,
@@ -365,7 +352,6 @@
    "var_dia": -5.11,
    "fecha": "2026-12-08",
    "fuente": "data912 (BYMA)",
-   "hist_fuente": "Yahoo (.BA)",
    "p30": 69575.0,
    "f30": "2026-11-06",
    "panio": 50850.0,
@@ -1697,16 +1683,6 @@
  "manual": {},
  "avisos": [],
  "diagnostico": {
-  "formato_historia": {
-   "date": "2026-12-07",
-   "o": "9100.0",
-   "h": "9310.0",
-   "l": "8940.0",
-   "c": "8970.0",
-   "v": "64693.0",
-   "dr": "-0.0143",
-   "sa": "0.4712"
-  },
   "fci_iol_n": 23,
   "fci_cafci": "Expecting value: line 1 column 1 (char 0)"
  }
