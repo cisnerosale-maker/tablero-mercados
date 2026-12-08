@@ -1,13 +1,13 @@
 {
- "actualizado": "2026-12-08T02:49-03:00",
+ "actualizado": "2026-12-08T03:49-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
    "unidad": "US$/lb",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 5.629,
+   "valor": 5.624,
    "anterior": 5.469,
-   "var_pct": 2.93,
+   "var_pct": 2.84,
    "mm50": 6.193,
    "mm200": 6.207,
    "prom_anio": 6.156,
@@ -134,19 +134,19 @@
     5.618,
     5.578,
     5.469,
-    5.629
+    5.624
    ]
   },
   "oro": {
    "nombre": "Oro",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 3802.1,
+   "valor": 3811.1,
    "anterior": 3784.8,
-   "var_pct": 0.46,
-   "mm50": 3965.7,
+   "var_pct": 0.69,
+   "mm50": 3965.8,
    "mm200": 4370.2,
-   "prom_anio": 4441.1,
+   "prom_anio": 4441.2,
    "max52": 5318.4,
    "min52": 3515.4,
    "fecha": "2026-12-08",
@@ -270,16 +270,16 @@
     3770.9,
     3783.3,
     3784.8,
-    3802.1
+    3811.1
    ]
   },
   "plata": {
    "nombre": "Plata",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 45.98,
+   "valor": 46.04,
    "anterior": 44.63,
-   "var_pct": 3.02,
+   "var_pct": 3.15,
    "mm50": 51.81,
    "mm200": 65.54,
    "prom_anio": 68.56,
@@ -406,16 +406,16 @@
     45.93,
     45.68,
     44.63,
-    45.98
+    46.04
    ]
   },
   "brent": {
    "nombre": "Petróleo Brent",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 89.83,
+   "valor": 89.75,
    "anterior": 89.89,
-   "var_pct": -0.07,
+   "var_pct": -0.16,
    "mm50": 100.81,
    "mm200": 95.89,
    "prom_anio": 91.52,
@@ -542,17 +542,17 @@
     92.94,
     91.63,
     89.89,
-    89.83
+    89.75
    ]
   },
   "wti": {
    "nombre": "Petróleo WTI",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 81.43,
+   "valor": 81.35,
    "anterior": 81.59,
-   "var_pct": -0.2,
-   "mm50": 90.98,
+   "var_pct": -0.29,
+   "mm50": 90.97,
    "mm200": 89.33,
    "prom_anio": 85.25,
    "max52": 112.95,
@@ -678,19 +678,19 @@
     84.36,
     83.15,
     81.59,
-    81.43
+    81.35
    ]
   },
   "soja": {
    "nombre": "Soja (Chicago)",
    "unidad": "US$/tn",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 462.6,
+   "valor": 461.9,
    "anterior": 461.0,
-   "var_pct": 0.34,
+   "var_pct": 0.18,
    "mm50": 458.3,
    "mm200": 443.0,
-   "prom_anio": 436.2,
+   "prom_anio": 436.1,
    "max52": 488.0,
    "min52": 376.0,
    "fecha": "2026-12-08",
@@ -814,9 +814,9 @@
     463.7,
     462.2,
     461.0,
-    462.6
+    461.9
    ],
-   "chicago_cents_bu": 1259.0,
+   "chicago_cents_bu": 1257.0,
    "rosario": {
     "ars_tn": 575000.0,
     "var_pct": 0.0,
@@ -829,9 +829,9 @@
    "nombre": "Maíz (Chicago)",
    "unidad": "US$/tn",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 180.8,
+   "valor": 180.6,
    "anterior": 174.5,
-   "var_pct": 3.61,
+   "var_pct": 3.5,
    "mm50": 181.1,
    "mm200": 180.6,
    "prom_anio": 178.9,
@@ -958,9 +958,9 @@
     177.2,
     175.0,
     174.5,
-    180.8
+    180.6
    ],
-   "chicago_cents_bu": 459.25,
+   "chicago_cents_bu": 458.75,
    "rosario": {
     "ars_tn": 288000.0,
     "var_pct": 1.89,
@@ -973,9 +973,9 @@
    "nombre": "Trigo (Chicago)",
    "unidad": "US$/tn",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 214.6,
+   "valor": 214.1,
    "anterior": 203.1,
-   "var_pct": 5.65,
+   "var_pct": 5.43,
    "mm50": 226.4,
    "mm200": 231.6,
    "prom_anio": 226.0,
@@ -1102,9 +1102,9 @@
     206.3,
     204.8,
     203.1,
-    214.6
+    214.1
    ],
-   "chicago_cents_bu": 584.0,
+   "chicago_cents_bu": 582.75,
    "rosario": {
     "ars_tn": 318600.0,
     "var_pct": 1.73,
@@ -1983,9 +1983,9 @@
    "nombre": "Índice dólar (DXY)",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 104.71,
+   "valor": 104.68,
    "anterior": 104.64,
-   "var_pct": 0.06,
+   "var_pct": 0.04,
    "mm50": 102.76,
    "mm200": 100.4,
    "prom_anio": 100.02,
@@ -2112,7 +2112,7 @@
     105.04,
     104.9,
     104.64,
-    104.71
+    104.68
    ]
   },
   "ust10": {
