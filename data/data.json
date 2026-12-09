@@ -1,13 +1,13 @@
 {
- "actualizado": "2026-12-08T23:56-03:00",
+ "actualizado": "2026-12-09T01:55-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
    "unidad": "US$/lb",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 5.574,
+   "valor": 5.609,
    "anterior": 5.469,
-   "var_pct": 1.91,
+   "var_pct": 2.55,
    "mm50": 6.192,
    "mm200": 6.207,
    "prom_anio": 6.155,
@@ -134,19 +134,19 @@
     5.618,
     5.578,
     5.469,
-    5.574
+    5.609
    ]
   },
   "oro": {
    "nombre": "Oro",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 3763.2,
+   "valor": 3807.2,
    "anterior": 3784.8,
-   "var_pct": -0.57,
-   "mm50": 3964.9,
-   "mm200": 4370.0,
-   "prom_anio": 4441.0,
+   "var_pct": 0.59,
+   "mm50": 3965.8,
+   "mm200": 4370.2,
+   "prom_anio": 4441.2,
    "max52": 5318.4,
    "min52": 3515.4,
    "fecha": "2026-12-08",
@@ -270,18 +270,18 @@
     3770.9,
     3783.3,
     3784.8,
-    3763.2
+    3807.2
    ]
   },
   "plata": {
    "nombre": "Plata",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 44.72,
+   "valor": 45.62,
    "anterior": 44.63,
-   "var_pct": 0.18,
-   "mm50": 51.78,
-   "mm200": 65.53,
+   "var_pct": 2.2,
+   "mm50": 51.8,
+   "mm200": 65.54,
    "prom_anio": 68.55,
    "max52": 115.08,
    "min52": 40.05,
@@ -406,19 +406,19 @@
     45.93,
     45.68,
     44.63,
-    44.72
+    45.62
    ]
   },
   "brent": {
    "nombre": "Petróleo Brent",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 90.66,
+   "valor": 88.48,
    "anterior": 89.89,
-   "var_pct": 0.86,
-   "mm50": 100.83,
-   "mm200": 95.89,
-   "prom_anio": 91.52,
+   "var_pct": -1.57,
+   "mm50": 100.78,
+   "mm200": 95.88,
+   "prom_anio": 91.51,
    "max52": 118.35,
    "min52": 58.92,
    "fecha": "2026-12-08",
@@ -542,16 +542,16 @@
     92.94,
     91.63,
     89.89,
-    90.66
+    88.48
    ]
   },
   "wti": {
    "nombre": "Petróleo WTI",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 82.14,
+   "valor": 82.38,
    "anterior": 81.59,
-   "var_pct": 0.67,
+   "var_pct": 0.97,
    "mm50": 90.99,
    "mm200": 89.33,
    "prom_anio": 85.25,
@@ -678,16 +678,16 @@
     84.36,
     83.15,
     81.59,
-    82.14
+    82.38
    ]
   },
   "soja": {
    "nombre": "Soja (Chicago)",
    "unidad": "US$/tn",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 465.5,
+   "valor": 465.8,
    "anterior": 461.0,
-   "var_pct": 0.96,
+   "var_pct": 1.04,
    "mm50": 458.4,
    "mm200": 443.0,
    "prom_anio": 436.2,
@@ -814,9 +814,9 @@
     463.7,
     462.2,
     461.0,
-    465.5
+    465.8
    ],
-   "chicago_cents_bu": 1266.75,
+   "chicago_cents_bu": 1267.75,
    "rosario": {
     "ars_tn": 575000.0,
     "var_pct": 0.0,
@@ -829,9 +829,9 @@
    "nombre": "Maíz (Chicago)",
    "unidad": "US$/tn",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 178.0,
+   "valor": 178.2,
    "anterior": 174.5,
-   "var_pct": 2.03,
+   "var_pct": 2.14,
    "mm50": 181.1,
    "mm200": 180.6,
    "prom_anio": 178.9,
@@ -958,9 +958,9 @@
     177.2,
     175.0,
     174.5,
-    178.0
+    178.2
    ],
-   "chicago_cents_bu": 452.25,
+   "chicago_cents_bu": 452.75,
    "rosario": {
     "ars_tn": 288000.0,
     "var_pct": 1.89,
@@ -1983,9 +1983,9 @@
    "nombre": "Índice dólar (DXY)",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 104.74,
+   "valor": 104.73,
    "anterior": 104.64,
-   "var_pct": 0.09,
+   "var_pct": 0.08,
    "mm50": 102.76,
    "mm200": 100.4,
    "prom_anio": 100.02,
@@ -2112,7 +2112,7 @@
     105.04,
     104.9,
     104.64,
-    104.74
+    104.73
    ]
   },
   "ust10": {
@@ -3497,8 +3497,9 @@
    "prom_anio": 19.25,
    "max52": 19.25,
    "min52": 19.25,
-   "fecha": "2026-12-08",
+   "fecha": "2026-12-09",
    "serie": [
+    19.25,
     19.25,
     19.25,
     19.25,
