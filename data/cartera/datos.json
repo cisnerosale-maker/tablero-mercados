@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-10T00:43-03:00",
+ "actualizado": "2026-12-10T02:50-03:00",
  "fund_actualizado": "2026-12-10T00:43-03:00",
  "dolar": {
   "mep": 1674.4,
@@ -83,12 +83,6 @@
    "var_dia": 2.9,
    "fecha": "2026-12-10",
    "fuente": "data912 (BYMA)",
-   "ajustes": [
-    {
-     "fecha": "2026-08-03",
-     "factor": 0.1
-    }
-   ],
    "p30": 6460.0,
    "f30": "2026-11-06",
    "panio": 5475.0,
@@ -130,9 +124,14 @@
   },
   "US:GOOGL": {
    "moneda": "USD",
-   "panio": 273.100006,
-   "fanio": "2026-11-26",
-   "base_propia": true
+   "precio": 282.540009,
+   "fecha": "2026-12-09",
+   "ant": 284.549988,
+   "p30": 287.380005,
+   "f30": "2026-11-10",
+   "panio": 313.0,
+   "fanio": "2025-12-31",
+   "fuente": "Yahoo Finance"
   },
   "US:META": {
    "moneda": "USD",
@@ -329,7 +328,6 @@
    "var_dia": 3.07,
    "fecha": "2026-12-10",
    "fuente": "data912 (BYMA)",
-   "hist_fuente": "Yahoo (.BA)",
    "p30": 17500.0,
    "f30": "2026-11-10",
    "panio": 15400.0,
@@ -342,12 +340,6 @@
    "var_dia": 0.76,
    "fecha": "2026-12-10",
    "fuente": "data912 (BYMA)",
-   "ajustes": [
-    {
-     "fecha": "2026-05-29",
-     "factor": 0.3333
-    }
-   ],
    "p30": 20540.0,
    "f30": "2026-11-06",
    "panio": 17433.333333,
@@ -360,7 +352,6 @@
    "var_dia": -2.79,
    "fecha": "2026-12-10",
    "fuente": "data912 (BYMA)",
-   "hist_fuente": "Yahoo (.BA)",
    "p30": 69575.0,
    "f30": "2026-11-10",
    "panio": 50850.0,
@@ -1690,20 +1681,8 @@
   }
  },
  "manual": {},
- "avisos": [
-  "GOOGL: sin cotización"
- ],
+ "avisos": [],
  "diagnostico": {
-  "formato_historia": {
-   "date": "2026-12-09",
-   "o": "9000.0",
-   "h": "9430.0",
-   "l": "9000.0",
-   "c": "9280.0",
-   "v": "840057.0",
-   "dr": "0.0346",
-   "sa": "0.4719"
-  },
   "fci_iol_n": 23,
   "fci_cafci": "Expecting value: line 1 column 1 (char 0)"
  }
