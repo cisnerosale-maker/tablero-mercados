@@ -13,6 +13,7 @@
   {"fecha": "2026-10-16", "pe_fwd": 19.0, "eps_fwd": null, "precio": 7744.06, "fecha_precio": null, "fuente": "EarningsInsight_101626.pdf"},
   {"fecha": "2026-10-30", "pe_fwd": 18.7, "eps_fwd": null, "precio": 7720.39, "fecha_precio": null, "fuente": "EarningsInsight_103026.pdf"},
   {"fecha": "2026-11-13", "pe_fwd": 18.3, "eps_fwd": null, "precio": 7592.40, "fecha_precio": null, "fuente": "EarningsInsight_111326.pdf"},
-  {"fecha": "2026-11-20", "pe_fwd": 17.1, "eps_fwd": null, "precio": 7175.83, "fecha_precio": null, "fuente": "EarningsInsight_112026.pdf"}
+  {"fecha": "2026-11-20", "pe_fwd": 17.1, "eps_fwd": null, "precio": 7175.83, "fecha_precio": null, "fuente": "EarningsInsight_112026.pdf"},
+  {"fecha": "2026-12-04", "pe_fwd": 17.5, "eps_fwd": null, "precio": 7405.98, "fecha_precio": null, "fuente": "EarningsInsight_120426.pdf"}
  ]
 }
