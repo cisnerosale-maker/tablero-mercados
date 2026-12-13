@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-12T07:38-03:00",
+ "actualizado": "2026-12-12T23:52-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
@@ -2939,7 +2939,7 @@
     1665.4
    ],
    "compra": 1650.8,
-   "actualizado": "2026-12-12T05:44:00.000Z"
+   "actualizado": "2026-12-12T21:05:00.000Z"
   },
   "ccl": {
    "nombre": "Dólar CCL",
@@ -3077,7 +3077,7 @@
     1761.2
    ],
    "compra": 1758.9,
-   "actualizado": "2026-12-12T05:44:00.000Z"
+   "actualizado": "2026-12-12T21:05:00.000Z"
   },
   "mayorista": {
    "nombre": "Dólar mayorista",
