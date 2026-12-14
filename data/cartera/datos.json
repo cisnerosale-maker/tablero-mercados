@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-14T18:34-03:00",
+ "actualizado": "2026-12-14T18:50-03:00",
  "fund_actualizado": "2026-12-14T17:17-03:00",
  "dolar": {
   "mep": 1672.0,
@@ -677,10 +677,10 @@
    "ant": 1.63272,
    "p30": null,
    "f30": null,
-   "panio": 1.690462,
+   "panio": 1.705698,
    "fanio": "2025-12-31",
    "fuente": "argentinadatos.com (CAFCI)",
-   "anio_por_ytd": -3.72
+   "anio_por_ytd": -4.58
   }
  },
  "fundamentos": {
