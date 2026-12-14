@@ -1,13 +1,13 @@
 {
- "actualizado": "2026-12-14T18:11-03:00",
+ "actualizado": "2026-12-14T18:26-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
    "unidad": "US$/lb",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 5.303,
+   "valor": 5.307,
    "anterior": 5.389,
-   "var_pct": -1.6,
+   "var_pct": -1.52,
    "mm50": 6.104,
    "mm200": 6.196,
    "prom_anio": 6.143,
@@ -134,17 +134,17 @@
     5.578,
     5.475,
     5.389,
-    5.303
+    5.307
    ]
   },
   "oro": {
    "nombre": "Oro",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 3683.2,
+   "valor": 3685.0,
    "anterior": 3743.7,
-   "var_pct": -1.62,
-   "mm50": 3930.4,
+   "var_pct": -1.57,
+   "mm50": 3930.5,
    "mm200": 4340.8,
    "prom_anio": 4429.4,
    "max52": 5318.4,
@@ -270,16 +270,16 @@
     3801.8,
     3745.8,
     3743.7,
-    3683.2
+    3685.0
    ]
   },
   "plata": {
    "nombre": "Plata",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 41.94,
+   "valor": 42.03,
    "anterior": 43.29,
-   "var_pct": -3.11,
+   "var_pct": -2.93,
    "mm50": 50.45,
    "mm200": 64.62,
    "prom_anio": 68.13,
@@ -406,17 +406,17 @@
     45.47,
     43.9,
     43.29,
-    41.94
+    42.03
    ]
   },
   "brent": {
    "nombre": "Petróleo Brent",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 84.67,
+   "valor": 84.84,
    "anterior": 84.77,
-   "var_pct": -0.12,
-   "mm50": 99.6,
+   "var_pct": 0.08,
+   "mm50": 99.61,
    "mm200": 96.21,
    "prom_anio": 91.45,
    "max52": 118.35,
@@ -542,16 +542,16 @@
     89.7,
     90.18,
     84.77,
-    84.67
+    84.84
    ]
   },
   "wti": {
    "nombre": "Petróleo WTI",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 77.41,
+   "valor": 77.6,
    "anterior": 77.2,
-   "var_pct": 0.27,
+   "var_pct": 0.52,
    "mm50": 90.09,
    "mm200": 89.61,
    "prom_anio": 85.16,
@@ -678,7 +678,7 @@
     82.01,
     81.91,
     77.2,
-    77.41
+    77.6
    ]
   },
   "soja": {
@@ -1525,7 +1525,7 @@
    "nombre": "Merval",
    "unidad": "puntos (MSCI, base 100.000)",
    "fuente": "Rava (MSCI Merval) + historia S&P reescalada",
-   "valor": 87050.0,
+   "valor": 87051.0,
    "anterior": 85534.0,
    "var_pct": 1.77,
    "mm50": null,
@@ -1572,19 +1572,19 @@
     83701.0,
     84849.0,
     85534.0,
-    87050.0
+    87051.0
    ]
   },
   "bovespa": {
    "nombre": "Ibovespa",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 163743.0,
+   "valor": 163550.0,
    "anterior": 165174.0,
-   "var_pct": -0.87,
-   "mm50": 180785.0,
-   "mm200": 179783.0,
-   "prom_anio": 179354.0,
+   "var_pct": -0.98,
+   "mm50": 180781.0,
+   "mm200": 179782.0,
+   "prom_anio": 179353.0,
    "max52": 209067.0,
    "min52": 157327.0,
    "fecha": "2026-12-14",
@@ -1708,16 +1708,16 @@
     168112.0,
     165566.0,
     165174.0,
-    163743.0
+    163550.0
    ]
   },
   "ipsa": {
    "nombre": "Chile: ETF ECH (en US$)",
    "unidad": "US$",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 34.74,
+   "valor": 34.83,
    "anterior": 35.0,
-   "var_pct": -0.73,
+   "var_pct": -0.47,
    "mm50": 35.73,
    "mm200": 39.16,
    "prom_anio": 40.04,
@@ -1844,17 +1844,17 @@
     35.41,
     34.11,
     35.0,
-    34.74
+    34.83
    ]
   },
   "vix": {
    "nombre": "VIX",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 24.26,
+   "valor": 24.52,
    "anterior": 23.25,
-   "var_pct": 4.34,
-   "mm50": 20.8,
+   "var_pct": 5.46,
+   "mm50": 20.81,
    "mm200": 18.92,
    "prom_anio": 18.75,
    "max52": 35.89,
@@ -1980,20 +1980,20 @@
     20.73,
     26.23,
     23.25,
-    24.26
+    24.52
    ]
   },
   "dxy": {
    "nombre": "Índice dólar (DXY)",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 105.91,
+   "valor": 105.92,
    "anterior": 105.51,
-   "var_pct": 0.38,
+   "var_pct": 0.39,
    "mm50": 103.06,
    "mm200": 100.56,
    "prom_anio": 100.11,
-   "max52": 105.91,
+   "max52": 105.92,
    "min52": 96.22,
    "fecha": "2026-12-14",
    "serie": [
@@ -2116,7 +2116,7 @@
     104.65,
     105.67,
     105.51,
-    105.91
+    105.92
    ]
   },
   "ust10": {
