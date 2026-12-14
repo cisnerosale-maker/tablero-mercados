@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-14T17:17-03:00",
+ "actualizado": "2026-12-14T17:32-03:00",
  "fund_actualizado": "2026-12-14T17:17-03:00",
  "dolar": {
   "mep": 1672.0,
@@ -18,9 +18,9 @@
  "precios": {
   "AR:BMA": {
    "moneda": "ARS",
-   "precio": 9690.0,
-   "ant": 9685.157421,
-   "var_dia": 0.05,
+   "precio": 9700.0,
+   "ant": 9685.471792,
+   "var_dia": 0.15,
    "fecha": "2026-12-14",
    "fuente": "data912 (BYMA)",
    "p30": 9505.0,
@@ -30,9 +30,9 @@
   },
   "AR:CRES": {
    "moneda": "ARS",
-   "precio": 1476.0,
-   "ant": 1457.058243,
-   "var_dia": 1.3,
+   "precio": 1490.0,
+   "ant": 1457.070213,
+   "var_dia": 2.26,
    "fecha": "2026-12-14",
    "fuente": "data912 (BYMA)",
    "p30": 1631.0,
@@ -42,9 +42,9 @@
   },
   "AR:GGAL": {
    "moneda": "ARS",
-   "precio": 4985.0,
-   "ant": 4932.71324,
-   "var_dia": 1.06,
+   "precio": 4975.0,
+   "ant": 4932.579814,
+   "var_dia": 0.86,
    "fecha": "2026-12-14",
    "fuente": "data912 (BYMA)",
    "p30": 5005.0,
@@ -54,9 +54,9 @@
   },
   "AR:IRSA": {
    "moneda": "ARS",
-   "precio": 2065.0,
-   "ant": 2015.027322,
-   "var_dia": 2.48,
+   "precio": 2070.0,
+   "ant": 2015.186916,
+   "var_dia": 2.72,
    "fecha": "2026-12-14",
    "fuente": "data912 (BYMA)",
    "p30": 2090.0,
@@ -66,9 +66,9 @@
   },
   "AR:PAMP": {
    "moneda": "ARS",
-   "precio": 4627.5,
-   "ant": 4450.375072,
-   "var_dia": 3.98,
+   "precio": 4622.5,
+   "ant": 4450.274381,
+   "var_dia": 3.87,
    "fecha": "2026-12-14",
    "fuente": "data912 (BYMA)",
    "p30": 4375.0,
@@ -78,17 +78,11 @@
   },
   "AR:YPFD": {
    "moneda": "ARS",
-   "precio": 6040.0,
-   "ant": 5810.48581,
-   "var_dia": 3.95,
+   "precio": 6070.0,
+   "ant": 5810.280463,
+   "var_dia": 4.47,
    "fecha": "2026-12-14",
    "fuente": "data912 (BYMA)",
-   "ajustes": [
-    {
-     "fecha": "2026-08-03",
-     "factor": 0.1
-    }
-   ],
    "p30": 6330.0,
    "f30": "2026-11-13",
    "panio": 5475.0,
@@ -96,9 +90,9 @@
   },
   "AR:TGNO4": {
    "moneda": "ARS",
-   "precio": 2800.0,
-   "ant": 2740.262282,
-   "var_dia": 2.18,
+   "precio": 2787.5,
+   "ant": 2740.096333,
+   "var_dia": 1.73,
    "fecha": "2026-12-14",
    "fuente": "data912 (BYMA)",
    "p30": 2580.0,
@@ -108,7 +102,7 @@
   },
   "US:BABA": {
    "moneda": "USD",
-   "precio": 85.339996,
+   "precio": 85.525002,
    "fecha": "2026-12-14",
    "ant": 87.220001,
    "p30": 94.379997,
@@ -119,7 +113,7 @@
   },
   "US:FINV": {
    "moneda": "USD",
-   "precio": 3.26,
+   "precio": 3.265,
    "fecha": "2026-12-14",
    "ant": 3.0,
    "p30": 2.85,
@@ -130,7 +124,7 @@
   },
   "US:GOOGL": {
    "moneda": "USD",
-   "precio": 268.25,
+   "precio": 267.959991,
    "fecha": "2026-12-14",
    "ant": 268.850006,
    "p30": 295.769989,
@@ -141,7 +135,7 @@
   },
   "US:META": {
    "moneda": "USD",
-   "precio": 661.52002,
+   "precio": 662.179993,
    "fecha": "2026-12-14",
    "ant": 687.340027,
    "p30": 641.690002,
@@ -152,7 +146,7 @@
   },
   "US:ONON": {
    "moneda": "USD",
-   "precio": 28.809999,
+   "precio": 28.955,
    "fecha": "2026-12-14",
    "ant": 29.459999,
    "p30": 33.630001,
@@ -163,7 +157,7 @@
   },
   "US:SFM": {
    "moneda": "USD",
-   "precio": 48.244999,
+   "precio": 48.57,
    "fecha": "2026-12-14",
    "ant": 49.040001,
    "p30": 52.07,
@@ -174,7 +168,7 @@
   },
   "US:T": {
    "moneda": "USD",
-   "precio": 22.523701,
+   "precio": 22.52,
    "fecha": "2026-12-14",
    "ant": 22.530001,
    "p30": 22.18,
@@ -185,9 +179,9 @@
   },
   "CE:ADBE": {
    "moneda": "ARS",
-   "precio": 8205.0,
-   "ant": 8279.515641,
-   "var_dia": -0.9,
+   "precio": 8190.0,
+   "ant": 8279.417711,
+   "var_dia": -1.08,
    "fecha": "2026-12-14",
    "fuente": "data912 (BYMA)",
    "p30": 9220.0,
@@ -197,9 +191,9 @@
   },
   "CE:AMD": {
    "moneda": "ARS",
-   "precio": 72875.0,
-   "ant": 73999.796913,
-   "var_dia": -1.52,
+   "precio": 73000.0,
+   "ant": 73998.986315,
+   "var_dia": -1.35,
    "fecha": "2026-12-14",
    "fuente": "data912 (BYMA)",
    "p30": 89475.0,
@@ -209,9 +203,9 @@
   },
   "CE:AMZN": {
    "moneda": "ARS",
-   "precio": 3100.0,
-   "ant": 3075.091757,
-   "var_dia": 0.81,
+   "precio": 3097.5,
+   "ant": 3075.05212,
+   "var_dia": 0.73,
    "fecha": "2026-12-14",
    "fuente": "data912 (BYMA)",
    "p30": 3095.0,
@@ -233,9 +227,9 @@
   },
   "CE:BABA": {
    "moneda": "ARS",
-   "precio": 16690.0,
-   "ant": 17068.930252,
-   "var_dia": -2.22,
+   "precio": 16730.0,
+   "ant": 17069.686767,
+   "var_dia": -1.99,
    "fecha": "2026-12-14",
    "fuente": "data912 (BYMA)",
    "p30": 17520.0,
@@ -245,9 +239,9 @@
   },
   "CE:BBD": {
    "moneda": "ARS",
-   "precio": 4107.5,
-   "ant": 4212.388473,
-   "var_dia": -2.49,
+   "precio": 4127.5,
+   "ant": 4212.164507,
+   "var_dia": -2.01,
    "fecha": "2026-12-14",
    "fuente": "data912 (BYMA)",
    "p30": 4250.0,
@@ -257,9 +251,9 @@
   },
   "CE:BRKB": {
    "moneda": "ARS",
-   "precio": 45020.0,
-   "ant": 44880.869305,
-   "var_dia": 0.31,
+   "precio": 44980.0,
+   "ant": 44881.261225,
+   "var_dia": 0.22,
    "fecha": "2026-12-14",
    "fuente": "data912 (BYMA)",
    "p30": 45060.0,
@@ -269,9 +263,9 @@
   },
   "CE:GOOGL": {
    "moneda": "ARS",
-   "precio": 8160.0,
-   "ant": 8174.714486,
-   "var_dia": -0.18,
+   "precio": 8165.0,
+   "ant": 8174.809772,
+   "var_dia": -0.12,
    "fecha": "2026-12-14",
    "fuente": "data912 (BYMA)",
    "p30": 8560.0,
@@ -281,9 +275,9 @@
   },
   "CE:MELI": {
    "moneda": "ARS",
-   "precio": 20910.0,
-   "ant": 21319.331158,
-   "var_dia": -1.92,
+   "precio": 20940.0,
+   "ant": 21319.486866,
+   "var_dia": -1.78,
    "fecha": "2026-12-14",
    "fuente": "data912 (BYMA)",
    "p30": 20850.0,
@@ -293,9 +287,9 @@
   },
   "CE:META": {
    "moneda": "ARS",
-   "precio": 48540.0,
-   "ant": 50232.846942,
-   "var_dia": -3.37,
+   "precio": 48620.0,
+   "ant": 50232.462031,
+   "var_dia": -3.21,
    "fecha": "2026-12-14",
    "fuente": "data912 (BYMA)",
    "p30": 44800.0,
@@ -305,9 +299,9 @@
   },
   "CE:MSFT": {
    "moneda": "ARS",
-   "precio": 25200.0,
-   "ant": 25838.20363,
-   "var_dia": -2.47,
+   "precio": 25220.0,
+   "ant": 25837.516648,
+   "var_dia": -2.39,
    "fecha": "2026-12-14",
    "fuente": "data912 (BYMA)",
    "p30": 29180.0,
@@ -317,9 +311,9 @@
   },
   "CE:NVDA": {
    "moneda": "ARS",
-   "precio": 9230.0,
-   "ant": 9399.185336,
-   "var_dia": -1.8,
+   "precio": 9235.0,
+   "ant": 9399.491094,
+   "var_dia": -1.75,
    "fecha": "2026-12-14",
    "fuente": "data912 (BYMA)",
    "p30": 11390.0,
@@ -334,7 +328,6 @@
    "var_dia": -3.91,
    "fecha": "2026-12-14",
    "fuente": "data912 (BYMA)",
-   "hist_fuente": "Yahoo (.BA)",
    "p30": 17360.0,
    "f30": "2026-11-13",
    "panio": 15400.0,
@@ -342,17 +335,11 @@
   },
   "CE:SPY": {
    "moneda": "ARS",
-   "precio": 20610.0,
-   "ant": 20738.579191,
-   "var_dia": -0.62,
+   "precio": 20620.0,
+   "ant": 20738.207784,
+   "var_dia": -0.57,
    "fecha": "2026-12-14",
    "fuente": "data912 (BYMA)",
-   "ajustes": [
-    {
-     "fecha": "2026-05-29",
-     "factor": 0.3333
-    }
-   ],
    "p30": 21050.0,
    "f30": "2026-11-13",
    "panio": 17433.333333,
@@ -360,12 +347,11 @@
   },
   "CE:TSM": {
    "moneda": "ARS",
-   "precio": 63900.0,
-   "ant": 64721.969006,
-   "var_dia": -1.27,
+   "precio": 64050.0,
+   "ant": 64723.120453,
+   "var_dia": -1.04,
    "fecha": "2026-12-14",
    "fuente": "data912 (BYMA)",
-   "hist_fuente": "Yahoo (.BA)",
    "p30": 74400.0,
    "f30": "2026-11-13",
    "panio": 50850.0,
@@ -373,9 +359,9 @@
   },
   "CE:V": {
    "moneda": "ARS",
-   "precio": 42080.0,
-   "ant": 42042.162054,
-   "var_dia": 0.09,
+   "precio": 42160.0,
+   "ant": 42042.281611,
+   "var_dia": 0.28,
    "fecha": "2026-12-14",
    "fuente": "data912 (BYMA)",
    "p30": 39520.0,
@@ -385,9 +371,9 @@
   },
   "CE:VIST": {
    "moneda": "ARS",
-   "precio": 29000.0,
-   "ant": 28962.348946,
-   "var_dia": 0.13,
+   "precio": 29100.0,
+   "ant": 28960.987261,
+   "var_dia": 0.48,
    "fecha": "2026-12-14",
    "fuente": "data912 (BYMA)",
    "hist_fuente": "Yahoo (.BA)",
@@ -1344,7 +1330,7 @@
   "SPY": {
    "fuente": "Yahoo (LTM) y FactSet (NTM)",
    "beta": 1.0,
-   "pe_ltm": 21.26,
+   "pe_ltm": 21.25,
    "pe_ntm": 17.5,
    "fecha_ntm": "2026-12-04"
   }
@@ -1697,16 +1683,6 @@
  "manual": {},
  "avisos": [],
  "diagnostico": {
-  "formato_historia": {
-   "date": "2026-12-11",
-   "o": "9590.0",
-   "h": "9700.0",
-   "l": "9400.0",
-   "c": "9685.0",
-   "v": "430886.0",
-   "dr": "0.0195",
-   "sa": "0.4728"
-  },
   "fci_iol_n": 23,
   "fci_cafci": "Expecting value: line 1 column 1 (char 0)"
  }
