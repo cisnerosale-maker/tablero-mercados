@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-15T07:21-03:00",
+ "actualizado": "2026-12-15T09:07-03:00",
  "fund_actualizado": "2026-12-14T17:17-03:00",
  "dolar": {
   "mep": 1672.0,
@@ -83,12 +83,6 @@
    "var_dia": 4.13,
    "fecha": "2026-12-15",
    "fuente": "data912 (BYMA)",
-   "ajustes": [
-    {
-     "fecha": "2026-08-03",
-     "factor": 0.1
-    }
-   ],
    "p30": 6330.0,
    "f30": "2026-11-13",
    "panio": 5475.0,
@@ -334,7 +328,6 @@
    "var_dia": -3.96,
    "fecha": "2026-12-15",
    "fuente": "data912 (BYMA)",
-   "hist_fuente": "Yahoo (.BA)",
    "p30": 17360.0,
    "f30": "2026-11-13",
    "panio": 15400.0,
@@ -347,12 +340,6 @@
    "var_dia": -0.81,
    "fecha": "2026-12-15",
    "fuente": "data912 (BYMA)",
-   "ajustes": [
-    {
-     "fecha": "2026-05-29",
-     "factor": 0.3333
-    }
-   ],
    "p30": 21050.0,
    "f30": "2026-11-13",
    "panio": 17433.333333,
@@ -365,7 +352,6 @@
    "var_dia": -1.81,
    "fecha": "2026-12-15",
    "fuente": "data912 (BYMA)",
-   "hist_fuente": "Yahoo (.BA)",
    "p30": 74400.0,
    "f30": "2026-11-13",
    "panio": 50850.0,
@@ -636,10 +622,10 @@
   },
   "FC:DEL.AHO.PLUS.A": {
    "moneda": "ARS",
-   "precio": 416.390599,
-   "fecha": "2026-12-11",
+   "precio": 415.625286,
+   "fecha": "2026-12-14",
    "fondo_fuente": "Delta Ahorro Plus - Clase A",
-   "ant": 415.704178,
+   "ant": 416.390599,
    "p30": null,
    "f30": null,
    "panio": 327.197125,
@@ -648,10 +634,10 @@
   },
   "FC:FIMA.CPL.A": {
    "moneda": "ARS",
-   "precio": 102.120995,
-   "fecha": "2026-12-11",
+   "precio": 101.917939,
+   "fecha": "2026-12-14",
    "fondo_fuente": "Fima Capital Plus - Clase A",
-   "ant": 102.060485,
+   "ant": 102.120995,
    "p30": null,
    "f30": null,
    "panio": 89.024796,
@@ -660,10 +646,10 @@
   },
   "FC:TT.RT.A": {
    "moneda": "ARS",
-   "precio": 57.541613,
-   "fecha": "2026-12-11",
+   "precio": 57.550105,
+   "fecha": "2026-12-14",
    "fondo_fuente": "Toronto Trust Retorno Total - Clase A",
-   "ant": 57.484806,
+   "ant": 57.541613,
    "p30": null,
    "f30": null,
    "panio": 44.384997,
@@ -672,26 +658,26 @@
   },
   "FC:IOLDOLD": {
    "moneda": "USD",
-   "precio": 1.104713,
-   "fecha": "2026-12-11",
+   "precio": 1.104753,
+   "fecha": "2026-12-14",
    "fondo_fuente": "IOL Dólar Ahorro Plus - Clase C",
-   "ant": 1.103685,
+   "ant": 1.104713,
    "p30": null,
    "f30": null,
-   "panio": 1.060491,
+   "panio": 1.060529,
    "fanio": "2025-12-31",
    "fuente": "argentinadatos.com (CAFCI)",
    "anio_por_ytd": 4.17
   },
   "FC:PRPEDOB": {
    "moneda": "USD",
-   "precio": 1.627577,
-   "fecha": "2026-12-11",
+   "precio": 1.613142,
+   "fecha": "2026-12-14",
    "fondo_fuente": "Premier Performance Dólares - Clase B",
-   "ant": 1.63272,
+   "ant": 1.627577,
    "p30": null,
    "f30": null,
-   "panio": 1.705698,
+   "panio": 1.69057,
    "fanio": "2025-12-31",
    "fuente": "argentinadatos.com (CAFCI)",
    "anio_por_ytd": -4.58
@@ -1697,16 +1683,6 @@
  "manual": {},
  "avisos": [],
  "diagnostico": {
-  "formato_historia": {
-   "date": "2026-12-14",
-   "o": "9540.0",
-   "h": "9860.0",
-   "l": "9400.0",
-   "c": "9680.0",
-   "v": "288110.0",
-   "dr": "-0.0005",
-   "sa": "0.4728"
-  },
   "fci_iol_n": 23,
   "fci_cafci": "Expecting value: line 1 column 1 (char 0)"
  }
