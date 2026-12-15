@@ -1,13 +1,13 @@
 {
- "actualizado": "2026-12-15T11:04-03:00",
+ "actualizado": "2026-12-15T11:20-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
    "unidad": "US$/lb",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 5.264,
+   "valor": 5.261,
    "anterior": 5.235,
-   "var_pct": 0.54,
+   "var_pct": 0.51,
    "mm50": 6.076,
    "mm200": 6.193,
    "prom_anio": 6.139,
@@ -134,19 +134,19 @@
     5.475,
     5.389,
     5.235,
-    5.264
+    5.261
    ]
   },
   "oro": {
    "nombre": "Oro",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 3707.0,
+   "valor": 3702.5,
    "anterior": 3689.6,
-   "var_pct": 0.47,
-   "mm50": 3921.6,
+   "var_pct": 0.35,
+   "mm50": 3921.5,
    "mm200": 4332.8,
-   "prom_anio": 4426.5,
+   "prom_anio": 4426.4,
    "max52": 5318.4,
    "min52": 3515.4,
    "fecha": "2026-12-15",
@@ -270,16 +270,16 @@
     3745.8,
     3743.7,
     3689.6,
-    3707.0
+    3702.5
    ]
   },
   "plata": {
    "nombre": "Plata",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 42.78,
+   "valor": 42.76,
    "anterior": 41.73,
-   "var_pct": 2.5,
+   "var_pct": 2.47,
    "mm50": 50.08,
    "mm200": 64.39,
    "prom_anio": 68.03,
@@ -406,16 +406,16 @@
     43.9,
     43.29,
     41.73,
-    42.78
+    42.76
    ]
   },
   "brent": {
    "nombre": "Petróleo Brent",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 82.6,
+   "valor": 82.63,
    "anterior": 84.78,
-   "var_pct": -2.57,
+   "var_pct": -2.54,
    "mm50": 99.25,
    "mm200": 96.24,
    "prom_anio": 91.41,
@@ -542,16 +542,16 @@
     90.18,
     84.77,
     84.78,
-    82.6
+    82.63
    ]
   },
   "wti": {
    "nombre": "Petróleo WTI",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 76.85,
+   "valor": 76.81,
    "anterior": 77.52,
-   "var_pct": -0.86,
+   "var_pct": -0.92,
    "mm50": 89.84,
    "mm200": 89.63,
    "prom_anio": 85.12,
@@ -678,7 +678,7 @@
     81.91,
     77.2,
     77.52,
-    76.85
+    76.81
    ]
   },
   "soja": {
@@ -1525,12 +1525,12 @@
    "nombre": "Merval",
    "unidad": "puntos (MSCI, base 100.000)",
    "fuente": "Rava (MSCI Merval) + historia S&P reescalada",
-   "valor": 87645.0,
+   "valor": 87707.0,
    "anterior": 87051.0,
-   "var_pct": 0.68,
+   "var_pct": 0.75,
    "mm50": null,
    "mm200": null,
-   "prom_anio": 87910.0,
+   "prom_anio": 87911.0,
    "max52": 102278.0,
    "min52": 81146.0,
    "fecha": "2026-12-15",
@@ -1573,19 +1573,19 @@
     84849.0,
     85534.0,
     87051.0,
-    87645.0
+    87707.0
    ]
   },
   "bovespa": {
    "nombre": "Ibovespa",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 163667.0,
+   "valor": 163252.0,
    "anterior": 163550.0,
-   "var_pct": 0.07,
-   "mm50": 180311.0,
-   "mm200": 179645.0,
-   "prom_anio": 179287.0,
+   "var_pct": -0.18,
+   "mm50": 180302.0,
+   "mm200": 179643.0,
+   "prom_anio": 179285.0,
    "max52": 209067.0,
    "min52": 157327.0,
    "fecha": "2026-12-15",
@@ -1709,7 +1709,7 @@
     165566.0,
     165174.0,
     163550.0,
-    163667.0
+    163252.0
    ]
   },
   "ipsa": {
@@ -1852,9 +1852,9 @@
    "nombre": "VIX",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 23.57,
+   "valor": 23.7,
    "anterior": 24.61,
-   "var_pct": -4.23,
+   "var_pct": -3.7,
    "mm50": 20.98,
    "mm200": 18.92,
    "prom_anio": 18.77,
@@ -1981,20 +1981,20 @@
     26.23,
     23.25,
     24.61,
-    23.57
+    23.7
    ]
   },
   "dxy": {
    "nombre": "Índice dólar (DXY)",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 106.03,
+   "valor": 106.0,
    "anterior": 105.92,
-   "var_pct": 0.1,
+   "var_pct": 0.08,
    "mm50": 103.13,
    "mm200": 100.6,
    "prom_anio": 100.14,
-   "max52": 106.03,
+   "max52": 106.0,
    "min52": 96.22,
    "fecha": "2026-12-15",
    "serie": [
@@ -2117,7 +2117,7 @@
     105.67,
     105.51,
     105.92,
-    106.03
+    106.0
    ]
   },
   "ust10": {
@@ -2126,7 +2126,7 @@
    "fuente": "Yahoo Finance (demora ~15 min)",
    "valor": 4.87,
    "anterior": 4.86,
-   "var_pct": 0.25,
+   "var_pct": 0.16,
    "mm50": 5.02,
    "mm200": 4.67,
    "prom_anio": 4.59,
@@ -2803,18 +2803,18 @@
     1655.0
    ],
    "compra": 1605.0,
-   "actualizado": "2026-12-15T10:05:00.000Z"
+   "actualizado": "2026-12-15T11:05:00.000Z"
   },
   "mep": {
    "nombre": "Dólar MEP",
    "unidad": "$ por US$",
    "fuente": "dolarapi.com / argentinadatos.com",
-   "valor": 1672.0,
+   "valor": 1665.7,
    "anterior": 1665.4,
-   "var_pct": 0.4,
-   "mm50": 1608.5,
-   "mm200": 1515.04,
-   "prom_anio": 1503.05,
+   "var_pct": 0.02,
+   "mm50": 1608.37,
+   "mm200": 1515.01,
+   "prom_anio": 1503.03,
    "max52": 1743.1,
    "min52": 1396.5,
    "fecha": "2026-12-15",
@@ -2938,19 +2938,19 @@
     1674.4,
     1659.1,
     1665.4,
-    1672.0
+    1665.7
    ],
-   "compra": 1658.9,
-   "actualizado": "2026-12-15T13:01:00.000Z"
+   "compra": 1665.7,
+   "actualizado": "2026-12-15T14:01:00.000Z"
   },
   "ccl": {
    "nombre": "Dólar CCL",
    "unidad": "$ por US$",
    "fuente": "dolarapi.com / argentinadatos.com",
-   "valor": 1764.0,
+   "valor": 1762.6,
    "anterior": 1761.2,
-   "var_pct": 0.16,
-   "mm50": 1693.45,
+   "var_pct": 0.08,
+   "mm50": 1693.42,
    "mm200": 1575.11,
    "prom_anio": 1559.12,
    "max52": 1806.2,
@@ -3076,10 +3076,10 @@
     1755.2,
     1756.3,
     1761.2,
-    1764.0
+    1762.6
    ],
-   "compra": 1759.2,
-   "actualizado": "2026-12-15T13:01:00.000Z"
+   "compra": 1762.6,
+   "actualizado": "2026-12-15T14:01:00.000Z"
   },
   "mayorista": {
    "nombre": "Dólar mayorista",
@@ -3223,9 +3223,9 @@
    "nombre": "Brecha CCL / oficial",
    "unidad": "%",
    "fuente": "Cálculo propio",
-   "valor": 6.6,
+   "valor": 6.5,
    "anterior": 6.4,
-   "var_pct": 2.64,
+   "var_pct": 1.32,
    "mm50": 6.8,
    "mm200": 4.9,
    "prom_anio": 4.6,
@@ -3352,7 +3352,7 @@
     6.4,
     6.1,
     6.4,
-    6.6
+    6.5
    ]
   },
   "inflacion": {
@@ -3595,9 +3595,9 @@
    "nombre": "Riesgo país Argentina",
    "unidad": "puntos básicos",
    "fuente": "EMBI JP Morgan vía argentinadatos + Rava + dato en curso",
-   "valor": 971.0,
+   "valor": 963.0,
    "anterior": 971.0,
-   "var_pct": 0.0,
+   "var_pct": -0.82,
    "mm50": 837.0,
    "mm200": 590.0,
    "prom_anio": 580.0,
@@ -3724,16 +3724,16 @@
     923.0,
     940.0,
     971.0,
-    971.0
+    963.0
    ]
   },
   "merval_usd": {
    "nombre": "Merval en dólares",
    "unidad": "puntos US$ (CCL)",
    "fuente": "Cálculo propio: Merval / CCL",
-   "valor": 49.69,
+   "valor": 49.76,
    "anterior": 48.57,
-   "var_pct": 2.31,
+   "var_pct": 2.46,
    "mm50": null,
    "mm200": null,
    "prom_anio": 51.63,
@@ -3778,7 +3778,7 @@
     47.69,
     48.31,
     48.57,
-    49.69
+    49.76
    ]
   },
   "riesgo_br": {
