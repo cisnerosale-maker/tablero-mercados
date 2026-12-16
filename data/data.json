@@ -1,14 +1,14 @@
 {
- "actualizado": "2026-12-16T19:40-03:00",
+ "actualizado": "2026-12-16T20:37-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
    "unidad": "US$/lb",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 5.337,
+   "valor": 5.346,
    "anterior": 5.244,
-   "var_pct": 1.78,
-   "mm50": 6.05,
+   "var_pct": 1.96,
+   "mm50": 6.051,
    "mm200": 6.19,
    "prom_anio": 6.136,
    "max52": 6.804,
@@ -134,18 +134,18 @@
     5.389,
     5.235,
     5.244,
-    5.337
+    5.346
    ]
   },
   "oro": {
    "nombre": "Oro",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 3676.5,
+   "valor": 3690.2,
    "anterior": 3738.1,
-   "var_pct": -1.65,
-   "mm50": 3912.0,
-   "mm200": 4325.7,
+   "var_pct": -1.28,
+   "mm50": 3912.2,
+   "mm200": 4325.8,
    "prom_anio": 4423.5,
    "max52": 5318.4,
    "min52": 3515.4,
@@ -270,17 +270,17 @@
     3743.7,
     3689.6,
     3738.1,
-    3676.5
+    3690.2
    ]
   },
   "plata": {
    "nombre": "Plata",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 42.55,
+   "valor": 42.84,
    "anterior": 42.94,
-   "var_pct": -0.9,
-   "mm50": 49.71,
+   "var_pct": -0.23,
+   "mm50": 49.72,
    "mm200": 64.19,
    "prom_anio": 67.92,
    "max52": 115.08,
@@ -406,16 +406,16 @@
     43.29,
     41.73,
     42.94,
-    42.55
+    42.84
    ]
   },
   "brent": {
    "nombre": "Petróleo Brent",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 84.89,
+   "valor": 84.98,
    "anterior": 83.17,
-   "var_pct": 2.07,
+   "var_pct": 2.18,
    "mm50": 98.95,
    "mm200": 96.26,
    "prom_anio": 91.39,
@@ -542,16 +542,16 @@
     84.77,
     84.78,
     83.17,
-    84.89
+    84.98
    ]
   },
   "wti": {
    "nombre": "Petróleo WTI",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 78.72,
+   "valor": 78.74,
    "anterior": 76.08,
-   "var_pct": 3.47,
+   "var_pct": 3.5,
    "mm50": 89.61,
    "mm200": 89.65,
    "prom_anio": 85.09,
@@ -678,7 +678,7 @@
     77.2,
     77.52,
     76.08,
-    78.72
+    78.74
    ]
   },
   "soja": {
@@ -1989,13 +1989,13 @@
    "nombre": "Índice dólar (DXY)",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 106.55,
+   "valor": 106.59,
    "anterior": 105.72,
-   "var_pct": 0.79,
+   "var_pct": 0.82,
    "mm50": 103.22,
    "mm200": 100.63,
    "prom_anio": 100.16,
-   "max52": 106.55,
+   "max52": 106.59,
    "min52": 96.22,
    "fecha": "2026-12-16",
    "serie": [
@@ -2118,7 +2118,7 @@
     105.51,
     105.92,
     105.72,
-    106.55
+    106.59
    ]
   },
   "ust10": {
@@ -2398,17 +2398,16 @@
    "nombre": "Peso chileno",
    "unidad": "CLP por US$",
    "fuente": "Banco Central de Chile (dólar observado)",
-   "valor": 1023.86,
-   "anterior": 1030.7,
-   "var_pct": -0.66,
-   "mm50": 999.83,
-   "mm200": 937.39,
-   "prom_anio": 926.48,
+   "valor": 1009.79,
+   "anterior": 1023.86,
+   "var_pct": -1.37,
+   "mm50": 1000.48,
+   "mm200": 938.08,
+   "prom_anio": 926.82,
    "max52": 1044.08,
    "min52": 854.25,
-   "fecha": "2026-12-16",
+   "fecha": "2026-12-17",
    "serie": [
-    921.42,
     916.97,
     922.34,
     922.21,
@@ -2527,9 +2526,10 @@
     1029.09,
     1031.2,
     1030.7,
-    1023.86
+    1023.86,
+    1009.79
    ],
-   "en_pesos": 1.5803
+   "en_pesos": 1.6023
   },
   "eurusd": {
    "nombre": "Euro",
@@ -4140,12 +4140,12 @@
    "unidad": "% anual",
    "fuente": "Banco Central de Chile (TPM)",
    "valor": 4.75,
-   "anterior": 4.5,
-   "var_pct": 5.56,
+   "anterior": 4.75,
+   "var_pct": 0.0,
    "prom_anio": 4.5,
    "max52": 4.75,
    "min52": 4.5,
-   "fecha": "2026-12-16",
+   "fecha": "2026-12-17",
    "serie": [
     4.5,
     4.5,
@@ -4265,7 +4265,7 @@
     4.5,
     4.5,
     4.5,
-    4.5,
+    4.75,
     4.75
    ]
   },
