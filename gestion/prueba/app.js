@@ -620,7 +620,7 @@
     finally { btn.disabled = false; }
   }
   $("btnGuardar").addEventListener("click", guardar);
-  window.addEventListener("beforeunload", e => { if (dirty && ls.get(LK.gh)) { e.preventDefault(); e.returnValue = ""; } });
+  window.addEventListener("beforeunload", e => { if (dirty && !PRUEBA && ls.get(LK.gh)) { e.preventDefault(); e.returnValue = ""; } });
 
   // ------------------------------------------------------------------ exportación
   const xn = (v, z) => ok(v) ? (z ? { v: Math.round(v * 1e6) / 1e6, t: "n", z } : Math.round(v * 1e6) / 1e6) : null;
