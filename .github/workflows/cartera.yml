@@ -31,8 +31,10 @@ on:
 permissions:
   contents: write
 
+# Las ejecuciones en ciclo esperan su turno entre sí; las de una sola vuelta (botón, cambios de archivos, ratios
+# después del cierre) van por separado para correr en el momento (ciclo.sh resuelve los choques al guardar).
 concurrency:
-  group: cartera
+  group: cartera-${{ ((github.event_name == 'schedule' && github.event.schedule != '15 22 * * 1-5') || inputs.ciclo == true) && 'ciclo' || 'una-vez' }}
   cancel-in-progress: false
 
 jobs:
@@ -50,13 +52,15 @@ jobs:
       - name: Instalar dependencias
         run: pip install -r requirements.txt
 
-      - name: Buscar precios, ratios y bonos
+      - name: Buscar precios, ratios y bonos (Cartera) y precios de Gestión
         run: |
-          RUTAS="data/cartera/datos.json data/cartera/fundamentos.json data/cartera/historial.json"
+          # Gestión se actualiza en la misma vuelta que la Cartera (cada 15 minutos en horario de mercado).
+          RUTAS="data/cartera/datos.json data/cartera/fundamentos.json data/cartera/historial.json data/cartera/yahoo_ultimos.json data/gestion/mercado.json data/gestion/yahoo_ultimos.json"
+          GES="python scripts/update_gestion.py || echo '::warning::Falló la actualización de Gestión'"
           if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.fund }}" = "true" ] || [ "${{ github.event.schedule }}" = "15 22 * * 1-5" ]; then
-            UNA_VEZ=1 bash scripts/ciclo.sh "python scripts/update_cartera.py --fund" "Cartera" $RUTAS
+            UNA_VEZ=1 bash scripts/ciclo.sh "python scripts/update_cartera.py --fund; $GES" "Cartera" $RUTAS
           elif [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.ciclo }}" = "true" ]; then
-            bash scripts/ciclo.sh "python scripts/update_cartera.py" "Cartera" $RUTAS
+            bash scripts/ciclo.sh "python scripts/update_cartera.py; $GES" "Cartera" $RUTAS
           else
-            UNA_VEZ=1 bash scripts/ciclo.sh "python scripts/update_cartera.py" "Cartera" $RUTAS
+            UNA_VEZ=1 bash scripts/ciclo.sh "python scripts/update_cartera.py; $GES" "Cartera" $RUTAS
           fi

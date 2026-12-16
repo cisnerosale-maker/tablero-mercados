@@ -2,7 +2,8 @@ name: Gestion
 
 on:
   schedule:
-    # Después del cierre de EE.UU.: 19:35 hora argentina, de lunes a viernes
+    # Durante la rueda Gestión se actualiza junto con la Cartera (cada 15 minutos).
+    # Además, después del cierre de EE.UU.: 19:35 hora argentina, de lunes a viernes
     - cron: "35 22 * * 1-5"
   push:
     paths:
@@ -35,4 +36,4 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Precios, media de 200 ruedas y ratios
-        run: UNA_VEZ=1 bash scripts/ciclo.sh "python scripts/update_gestion.py" "Gestion" data/gestion/mercado.json
+        run: UNA_VEZ=1 bash scripts/ciclo.sh "python scripts/update_gestion.py" "Gestion" data/gestion/mercado.json data/gestion/yahoo_ultimos.json

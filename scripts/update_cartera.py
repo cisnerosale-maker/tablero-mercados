@@ -366,6 +366,18 @@ def tir_bono(flujos, precio, settle: dt.date):
 
 
 # ---------------------------------------------------------------- Yahoo
+_GUARDIA = None
+
+
+def guardia():
+    """Guardia de Yahoo (ver yahoo_guard.py): ningún precio vuelve a una rueda anterior a la ya mostrada."""
+    global _GUARDIA
+    if _GUARDIA is None:
+        from yahoo_guard import Guardia
+        _GUARDIA = Guardia(DIR / "yahoo_ultimos.json")
+    return _GUARDIA
+
+
 def yahoo_historia(tickers, avisos, start):
     import yfinance as yf
     out = {}
@@ -381,6 +393,20 @@ def yahoo_historia(tickers, avisos, start):
             out[t] = [(i.date().isoformat(), float(v)) for i, v in s.items()]
     except Exception as e:  # noqa: BLE001
         avisos.append(f"Yahoo historia: {e}")
+    # Yahoo a veces saltea algún símbolo en la descarga conjunta: segundo intento de a uno
+    for t in sorted(set(tickers)):
+        if len(out.get(t) or []) < 2:
+            try:
+                h = yf.Ticker(t).history(start=start, interval="1d", auto_adjust=False)["Close"].dropna()
+                if len(h):
+                    out[t] = [(i.date().isoformat(), float(v)) for i, v in h.items()]
+            except Exception:  # noqa: BLE001
+                pass
+    g = guardia()
+    for t in list(out):
+        if t.endswith(".BA"):
+            continue  # los precios locales los da data912; la historia .BA es solo de respaldo
+        out[t] = g.completar(t, out[t])
     return out
 
 
@@ -866,6 +892,10 @@ def main():
         spy["pe_ntm"], spy["fecha_ntm"] = ult.get("pe_fwd"), ult.get("fecha")
     fund_cache.setdefault("empresas", {})["SPY"] = {**fund_cache.get("empresas", {}).get("SPY", {}), **spy}
 
+    if _GUARDIA is not None:
+        _GUARDIA.guardar()
+        if _GUARDIA.aviso():
+            avisos.append(_GUARDIA.aviso())
     out = {
         "actualizado": ahora().isoformat(timespec="minutes"),
         "fund_actualizado": fund_cache.get("actualizado"),

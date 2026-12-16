@@ -127,16 +127,16 @@ button.btn:disabled { opacity: .55; cursor: default; }
   "use strict";
   const SECCIONES = [
     { t: "Tipo de cambio", ids: ["oficial", "mep", "ccl", "brecha", "mayorista", "eurusd", "usdbrl", "usdclp"] },
-    { t: "Riesgo país y tasas", ids: ["riesgo_ar", "pf_bna", "inflacion", "ust10"] },
+    { t: "Riesgo país y tasas", ids: ["riesgo_ar", "riesgo_br", "riesgo_cl", "pf_bna", "inflacion", "selic", "tpm_cl", "ust10"] },
     { t: "Bolsas", ids: ["merval", "merval_usd", "spx", "nasdaq", "dji", "bovespa", "ipsa", "vix", "dxy"] },
     { t: "Metales y energía", ids: ["cobre", "oro", "plata", "brent", "wti"] },
     { t: "Granos", ids: ["soja", "maiz", "trigo"] }
   ];
   const DEC = { oficial: 2, mep: 2, ccl: 2, mayorista: 2, brecha: 1, usdbrl: 4, usdclp: 2, eurusd: 4, riesgo_ar: 0, riesgo_br: 0, riesgo_cl: 0,
-    pf_bna: 2, inflacion: 1, selic: 2, ust10: 2, merval: 0, merval_usd: 2, spx: 2, nasdaq: 2, dji: 2, bovespa: 0, ipsa: 2,
+    pf_bna: 2, inflacion: 1, selic: 2, tpm_cl: 2, ust10: 2, merval: 0, merval_usd: 2, spx: 2, nasdaq: 2, dji: 2, bovespa: 0, ipsa: 2,
     vix: 2, dxy: 2, cobre: 3, oro: 1, plata: 2, brent: 2, wti: 2, soja: 1, maiz: 1, trigo: 1 };
   const PREFIX = { oficial: "$ ", mep: "$ ", ccl: "$ ", mayorista: "$ ", cobre: "US$ ", oro: "US$ ", plata: "US$ ", brent: "US$ ", wti: "US$ ", soja: "US$ ", maiz: "US$ ", trigo: "US$ " };
-  const SUFFIX = { brecha: "%", pf_bna: "%", inflacion: "%", selic: "%", ust10: "%" };
+  const SUFFIX = { brecha: "%", pf_bna: "%", inflacion: "%", selic: "%", tpm_cl: "%", ust10: "%" };
   // Para tasas e índices de riesgo, subir no es "bueno": la variación se pinta al revés.
   const INVERT = { riesgo_ar: 1, riesgo_br: 1, riesgo_cl: 1, vix: 1, brecha: 1, inflacion: 1 };
 
@@ -148,6 +148,8 @@ button.btn:disabled { opacity: .55; cursor: default; }
     usdbrl: "https://www.bcb.gov.br/estabilidadefinanceira/historicocotacoes", usdclp: "https://mindicador.cl/",
     eurusd: "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-usd.en.html",
     riesgo_ar: "https://www.rava.com/cotizaciones/historico/riesgo-pais/hoy/",
+    riesgo_br: "https://www.bancentral.gov.do/a/d/2585-entorno-internacional", riesgo_cl: "https://www.bancentral.gov.do/a/d/2585-entorno-internacional",
+    selic: "https://www.bcb.gov.br/controleinflacao/taxaselic", tpm_cl: "https://www.bcentral.cl/web/banco-central/politica-monetaria",
     pf_bna: "https://www.bcra.gob.ar/BCRAyVos/Plazos_fijos_online.asp",
     inflacion: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-5-31",
     merval: "https://www.rava.com/perfil/MERVAL", merval_usd: "https://www.rava.com/perfil/MERVAL%20USD",

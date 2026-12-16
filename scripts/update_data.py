@@ -11,7 +11,9 @@ Fuentes:
   - dolarapi.com: dólar oficial, MEP, CCL y mayorista al momento.
   - argentinadatos.com: historia de dólares, riesgo país, plazos fijos, inflación.
   - Bolsa de Comercio de Rosario (Cámara Arbitral): precios de pizarra.
-  - data/manual.json: valores que cargás a mano (riesgo Brasil y Chile, Selic).
+  - Banco Central de la República Dominicana: EMBI de Brasil y Chile (JP Morgan).
+  - Banco Central de Brasil (Selic) y Banco Central de Chile vía mindicador.cl (TPM).
+  - data/manual.json: respaldo manual para riesgo Brasil y Chile y Selic (solo si falla la fuente).
 """
 from __future__ import annotations
 
@@ -132,8 +134,15 @@ def item(nombre: str, unidad: str, fuente: str, **extra) -> dict:
 
 
 # ----------------------------------------------------------------- Yahoo Finance
-def fetch_yahoo(items: dict, errors: list):
+def fetch_yahoo(items: dict, errors: list, previous: dict | None = None):
     import yfinance as yf
+    from yahoo_guard import Guardia
+
+    guardia = Guardia(DATA_DIR / "yahoo_ultimos.json")
+    # Primera vez: la guardia arranca con la última rueda que ya se mostraba en la página.
+    for key, it in (previous or {}).items():
+        if key in YAHOO and key not in guardia.datos and it.get("fecha") and it.get("valor") is not None:
+            guardia.datos[key] = [[it["fecha"], it["valor"]]]
 
     tickers = [t for t, *_ in YAHOO.values()] + IPSA_CODIGOS
     df = None
@@ -161,6 +170,7 @@ def fetch_yahoo(items: dict, errors: list):
             pts = [(idx.strftime("%Y-%m-%d"), float(v) * factor) for idx, v in close.items() if idx.weekday() < 5]
             if not pts:
                 raise ValueError("sin datos")
+            pts = guardia.completar(key, pts)  # si Yahoo no trajo la última rueda, se repone la guardada
             raw[key] = pts
             st = series_stats(pts, dec)
             it = item(nombre, unidad, "Yahoo Finance (demora ~15 min)", **st)
@@ -186,6 +196,9 @@ def fetch_yahoo(items: dict, errors: list):
             continue
     else:
         errors.append("IPSA: Yahoo no tiene el índice actualizado con ningún código conocido; se muestra el ETF ECH (en US$)")
+    guardia.guardar()
+    if guardia.aviso():
+        errors.append(guardia.aviso())
     return raw
 
 
@@ -612,12 +625,109 @@ def fetch_rosario(items: dict, errors: list, history: dict):
 
 
 # ----------------------------------------------------------------- Manuales
+PAISES_ACTUAL = DATA_DIR / "paises" / "actual.json"
+HORAS_EMBI = 3  # el archivo del BCRD se actualiza una vez por día: se consulta cada 3 horas como mucho
+
+
+def _paises_actual() -> dict:
+    """Datos de la página Países (EMBI del BCRD y tasas del BIS), de respaldo si falla la fuente directa."""
+    try:
+        return {p["id"]: p for p in load_json(PAISES_ACTUAL, {}).get("paises", [])}
+    except Exception:
+        return {}
+
+
+def fetch_riesgo_region(items: dict, errors: list, history: dict):
+    """
+    Riesgo país de Brasil y Chile: EMBI Global Diversified de JP Morgan, del archivo diario que publica el
+    Banco Central de la República Dominicana (la misma fuente que la página Países). Se guarda la historia.
+    """
+    import update_paises  # mismo lector del archivo del BCRD que usa la página Países
+
+    ult = history.get("_embi_consulta")
+    viejo = True
+    if ult:
+        try:
+            viejo = (now_ar() - dt.datetime.fromisoformat(ult)).total_seconds() > HORAS_EMBI * 3600
+        except ValueError:
+            pass
+    if viejo:
+        try:
+            embi = update_paises.bcrd_embi(desde=(now_ar().date() - dt.timedelta(days=430)).isoformat())
+            for key, col in (("riesgo_br", "Brasil"), ("riesgo_cl", "Chile")):
+                h = history.setdefault(key, {})
+                for f, v in embi.get(col, []):
+                    h[f] = v
+            history["_embi_consulta"] = now_ar().isoformat(timespec="minutes")
+        except Exception as e:
+            errors.append(f"EMBI Brasil/Chile (BCRD): {e}")
+    paises = _paises_actual()
+    for key, iso, nombre in (("riesgo_br", "BR", "Riesgo país Brasil"), ("riesgo_cl", "CL", "Riesgo país Chile")):
+        h = history.setdefault(key, {})
+        r = (paises.get(iso) or {}).get("riesgo") or {}
+        if r.get("valor") is not None and r.get("fecha") and r["fecha"] not in h:
+            h[r["fecha"]] = r["valor"]
+        lim = (now_ar().date() - dt.timedelta(days=430)).isoformat()
+        for f in [f for f in h if f < lim]:
+            del h[f]
+        if h:
+            items[key] = item(nombre, "puntos básicos", "EMBI Global Diversified de JP Morgan, vía Banco Central de la República Dominicana",
+                              **series_stats(sorted(h.items()), 0))
+
+
+def fetch_tasas_region(items: dict, errors: list, history: dict):
+    """
+    Tasas de política monetaria:
+      - Selic meta (Brasil): Banco Central de Brasil, serie 432 del SGS.
+      - TPM (Chile): Banco Central de Chile, vía mindicador.cl.
+    Si una falla, se usa el último dato del BIS que trae la página Países. Se guarda la historia.
+    """
+    hoy = now_ar().date()
+    desde = hoy - dt.timedelta(days=430)
+    try:
+        rows = get_json("https://api.bcb.gov.br/dados/serie/bcdata.sgs.432/dados?formato=json"
+                        f"&dataInicial={desde:%d/%m/%Y}&dataFinal={hoy:%d/%m/%Y}", timeout=40)
+        h = history.setdefault("selic", {})
+        for x in rows:
+            d, m, a = x["data"].split("/")
+            h[f"{a}-{m}-{d}"] = float(x["valor"])
+    except Exception as e:
+        errors.append(f"Selic (Banco Central de Brasil): {e}; se usa el BIS")
+    try:
+        h = history.setdefault("tpm_cl", {})
+        for anio in sorted({desde.year, hoy.year}):
+            j = get_json(f"https://mindicador.cl/api/tpm/{anio}", timeout=60)
+            for x in j.get("serie", []):
+                f = (dt.datetime.fromisoformat(x["fecha"].replace("Z", "+00:00")).astimezone(TZ_AR)).strftime("%Y-%m-%d")
+                h[f] = float(x["valor"])
+    except Exception as e:
+        errors.append(f"TPM Chile (mindicador): {e}; se usa el BIS")
+    paises = _paises_actual()
+    for key, iso, nombre, fuente in (("selic", "BR", "Tasa Selic (Brasil)", "Banco Central de Brasil (Selic meta)"),
+                                     ("tpm_cl", "CL", "Tasa de política monetaria (Chile)", "Banco Central de Chile (TPM)")):
+        h = history.setdefault(key, {})
+        t = (paises.get(iso) or {}).get("tasa") or {}
+        if t.get("valor") is not None and t.get("fecha") and (not h or t["fecha"] > max(h)):
+            h[t["fecha"]] = t["valor"]
+            fuente = "BIS (Banco de Pagos Internacionales)"
+        if h:
+            # Recorte: se guardan 430 días
+            for f in [f for f in h if f < desde.isoformat()]:
+                del h[f]
+            it = item(nombre, "% anual", fuente, **series_stats(sorted(h.items()), 2))
+            it.pop("mm50", None); it.pop("mm200", None)  # en una tasa de política no aportan
+            items[key] = it
+
+
 def apply_manual(items: dict, errors: list):
+    """Carga manual (data/manual.json): solo se usa si la fuente automática no trajo el dato."""
     manual = load_json(MANUAL_FILE, {})
     for key, nombre, unidad in (("riesgo_br", "Riesgo país Brasil", "puntos básicos"),
                                 ("riesgo_cl", "Riesgo país Chile", "puntos básicos"),
                                 ("selic", "Tasa Selic (Brasil)", "% anual")):
         m = manual.get(key) or {}
+        if key in items or m.get("valor") is None:
+            continue
         items[key] = item(nombre, unidad, "Carga manual (data/manual.json)",
                           valor=clean(m.get("valor")), fecha=m.get("fecha"),
                           nota=m.get("nota"), manual=True)
@@ -633,7 +743,7 @@ def main():
 
     raw_yahoo = {}
     try:
-        raw_yahoo = fetch_yahoo(items, errors) or {}
+        raw_yahoo = fetch_yahoo(items, errors, previous) or {}
     except Exception:
         errors.append("Yahoo: " + traceback.format_exc(limit=1))
     dolares = {}
@@ -654,7 +764,7 @@ def main():
             fn(items, errors)
         except Exception:
             errors.append(f"{fn.__name__}: " + traceback.format_exc(limit=1))
-    for fn in (fetch_plazo_fijo, fetch_rosario, fetch_riesgo_pais):
+    for fn in (fetch_plazo_fijo, fetch_rosario, fetch_riesgo_pais, fetch_riesgo_region, fetch_tasas_region):
         try:
             fn(items, errors, history)
         except Exception:

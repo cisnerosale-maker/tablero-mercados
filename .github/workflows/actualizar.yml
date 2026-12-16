@@ -20,8 +20,10 @@ on:
 permissions:
   contents: write
 
+# Las ejecuciones en ciclo esperan su turno entre sí; las de una sola vuelta (botón «Actualizar») van por
+# separado para que corran en el momento aunque haya un ciclo activo (ciclo.sh resuelve los choques al guardar).
 concurrency:
-  group: actualizar-datos
+  group: actualizar-datos-${{ (github.event_name == 'schedule' || inputs.ciclo == true) && 'ciclo' || 'una-vez' }}
   cancel-in-progress: false
 
 jobs:

@@ -33,14 +33,20 @@ jobs:
           H=$(TZ=America/Argentina/Buenos_Aires date +%H); D=$(TZ=America/Argentina/Buenos_Aires date +%u)
           if [ "$D" -le 5 ] && [ "$H" -ge 10 ] && [ "$H" -lt 18 ]; then CICLO=true; else CICLO=false; fi
           echo "Ciclo hasta el cierre: $CICLO"
+          # Si ya hay un ciclo corriendo, igual se lanza una vuelta inmediata (va por separado y no espera al ciclo).
+          # Si no hay ninguno y es horario de rueda, se lanza un ciclo que queda actualizando hasta el cierre.
           lanzar () {
-            local wf=$1; shift
+            local wf=$1 extra=$2
             local activos
-            activos=$(gh api "repos/$REPO/actions/workflows/$wf/runs?status=in_progress&per_page=1" --jq '.total_count')
-            if [ "$activos" != "0" ]; then echo "$wf ya está corriendo: no hace falta lanzarlo."; return; fi
-            gh api -X POST "repos/$REPO/actions/workflows/$wf/dispatches" -f ref=main "$@" && echo "$wf lanzado."
+            activos=$(gh api "repos/$REPO/actions/workflows/$wf/runs?status=in_progress&per_page=1" --jq '.total_count' || echo 0)
+            if [ "$extra" = "ciclo" ]; then
+              if [ "$activos" != "0" ] || [ "$CICLO" != "true" ]; then C=false; else C=true; fi
+              gh api -X POST "repos/$REPO/actions/workflows/$wf/dispatches" -f ref=main -f "inputs[ciclo]=$C" && echo "$wf lanzado (ciclo=$C)."
+            else
+              gh api -X POST "repos/$REPO/actions/workflows/$wf/dispatches" -f ref=main && echo "$wf lanzado."
+            fi
           }
-          lanzar actualizar.yml -f "inputs[ciclo]=$CICLO"
+          lanzar actualizar.yml ciclo
           if [ "$DESDE" = "Mercados" ] || [ "$DESDE" = "Países" ]; then echo "Pedido de $DESDE: Cartera y Gestión no se lanzan."; exit 0; fi
-          lanzar cartera.yml -f "inputs[ciclo]=$CICLO"
-          lanzar gestion.yml
+          # La Cartera ya actualiza también los precios de Gestión.
+          lanzar cartera.yml ciclo

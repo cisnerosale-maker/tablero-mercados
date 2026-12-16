@@ -1,5 +1,5 @@
 {
- "_instrucciones": "Estos valores no tienen fuente gratuita y se cargan a mano. Editá 'valor' y 'fecha' (AAAA-MM-DD) desde GitHub y guardá. Dejá valor en null si no lo querés mostrar.",
+ "_instrucciones": "Desde el 16/12/2026 estos datos se actualizan solos (EMBI del BCRD, Selic del Banco Central de Brasil). Esto es solo un respaldo: se usa únicamente si la fuente automática falla. Editá 'valor' y 'fecha' (AAAA-MM-DD) desde GitHub; dejá valor en null si no hace falta.",
  "riesgo_br": {
   "valor": null,
   "fecha": null,
