@@ -1,13 +1,13 @@
 {
- "actualizado": "2026-12-16T18:41-03:00",
+ "actualizado": "2026-12-16T19:40-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
    "unidad": "US$/lb",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 5.339,
+   "valor": 5.337,
    "anterior": 5.244,
-   "var_pct": 1.82,
+   "var_pct": 1.78,
    "mm50": 6.05,
    "mm200": 6.19,
    "prom_anio": 6.136,
@@ -134,16 +134,16 @@
     5.389,
     5.235,
     5.244,
-    5.339
+    5.337
    ]
   },
   "oro": {
    "nombre": "Oro",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 3678.8,
+   "valor": 3676.5,
    "anterior": 3738.1,
-   "var_pct": -1.59,
+   "var_pct": -1.65,
    "mm50": 3912.0,
    "mm200": 4325.7,
    "prom_anio": 4423.5,
@@ -270,16 +270,16 @@
     3743.7,
     3689.6,
     3738.1,
-    3678.8
+    3676.5
    ]
   },
   "plata": {
    "nombre": "Plata",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 42.56,
+   "valor": 42.55,
    "anterior": 42.94,
-   "var_pct": -0.87,
+   "var_pct": -0.9,
    "mm50": 49.71,
    "mm200": 64.19,
    "prom_anio": 67.92,
@@ -406,16 +406,16 @@
     43.29,
     41.73,
     42.94,
-    42.56
+    42.55
    ]
   },
   "brent": {
    "nombre": "Petróleo Brent",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 84.99,
+   "valor": 84.89,
    "anterior": 83.17,
-   "var_pct": 2.19,
+   "var_pct": 2.07,
    "mm50": 98.95,
    "mm200": 96.26,
    "prom_anio": 91.39,
@@ -542,16 +542,16 @@
     84.77,
     84.78,
     83.17,
-    84.99
+    84.89
    ]
   },
   "wti": {
    "nombre": "Petróleo WTI",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 78.81,
+   "valor": 78.72,
    "anterior": 76.08,
-   "var_pct": 3.59,
+   "var_pct": 3.47,
    "mm50": 89.61,
    "mm200": 89.65,
    "prom_anio": 85.09,
@@ -678,7 +678,7 @@
     77.2,
     77.52,
     76.08,
-    78.81
+    78.72
    ]
   },
   "soja": {
@@ -1989,13 +1989,13 @@
    "nombre": "Índice dólar (DXY)",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 106.58,
+   "valor": 106.55,
    "anterior": 105.72,
-   "var_pct": 0.82,
+   "var_pct": 0.79,
    "mm50": 103.22,
    "mm200": 100.63,
    "prom_anio": 100.16,
-   "max52": 106.58,
+   "max52": 106.55,
    "min52": 96.22,
    "fecha": "2026-12-16",
    "serie": [
@@ -2118,7 +2118,7 @@
     105.51,
     105.92,
     105.72,
-    106.58
+    106.55
    ]
   },
   "ust10": {
