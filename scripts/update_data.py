@@ -696,7 +696,15 @@ def fetch_tasas_region(items: dict, errors: list, history: dict):
     try:
         h = history.setdefault("tpm_cl", {})
         for anio in sorted({desde.year, hoy.year}):
-            j = get_json(f"https://mindicador.cl/api/tpm/{anio}", timeout=60)
+            j = None
+            for intento in range(3):  # mindicador a veces tarda en responder
+                try:
+                    j = get_json(f"https://mindicador.cl/api/tpm/{anio}", timeout=60)
+                    break
+                except Exception:
+                    if intento == 2:
+                        raise
+                    time.sleep(5)
             for x in j.get("serie", []):
                 f = (dt.datetime.fromisoformat(x["fecha"].replace("Z", "+00:00")).astimezone(TZ_AR)).strftime("%Y-%m-%d")
                 h[f] = float(x["valor"])
