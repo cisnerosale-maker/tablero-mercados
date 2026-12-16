@@ -385,7 +385,7 @@
     return out.sort((a, b) => a.o - b.o);
   }
   const BASES = { total: "Total de la cartera", rv: "Renta variable", rf: "Renta fija" };
-  const ESTADOS_REGLA = { ok: "Cumple", plan: "A reacomodar (plan)", empeoro: "Empeoró desde el inicio del plan", estancado: "Sin avance en 6 meses", plazo: "Vence el plazo del plan", no: "No cumple" };
+  const ESTADOS_REGLA = { aviso: "Excedido (solo aviso)", ok: "Cumple", plan: "A reacomodar (plan)", empeoro: "Empeoró desde el inicio del plan", estancado: "Sin avance en 6 meses", plazo: "Vence el plazo del plan", no: "No cumple" };
   const tagsHTML = av => av.map(x => `<span class="tag ${x.n}">${esc(x.t)}</span>`).join(" ");
 
   // ------------------------------------------------------------------ evaluación
@@ -494,6 +494,8 @@
   function estadoRegla(r) {
     if (r.ok) return { e: "ok" };
     const aa = G.params.aa, pb = aa.plan_base, b = pb && pb.vals ? pb.vals[r.id] : null, dv = desvio(r);
+    // Cantidad de posiciones: solo aviso, sin plazo ni límite; alerta si la cantidad sube respecto del inicio
+    if (r.aviso) return dv > (b || 0) + 1e-9 && b != null ? { e: "empeoro", base: b } : { e: "aviso", base: b };
     if (!(b > 0)) return { e: "no" };
     if (hoy() > aa.plan_fecha) return { e: "no", vencido: true, base: b };
     if (dv > b * 1.10 + (r.cuenta ? 0 : 0.25)) return { e: "empeoro", base: b };
@@ -517,7 +519,7 @@
     Object.entries(sec).forEach(([s_, w]) => add({ id: "sec:" + s_, grupo: "Sector", base: "rv", nombre: s_, actual: w, tope: aa.sector_rv, max: true }));
     (G.params.temas || []).forEach(t => { const w = pos.filter(P => t.tickers.includes(P.key)).reduce((s_, P) => s_ + P.wr * 100, 0); add({ id: "tema:" + t.nombre, grupo: "Tesis temática", base: "rv", nombre: t.nombre, actual: w, tope: aa.temas_rv, max: true }); });
     add({ id: "china", grupo: "RV otros", base: "rv", nombre: "China (acciones y CEDEARs)", actual: pos.filter(P => P.pais === "China").reduce((s_, P) => s_ + P.wr * 100, 0), tope: aa.china_rv, max: true });
-    add({ id: "posiciones", grupo: "RV otros", base: "rv", nombre: "Posiciones de renta variable", actual: pos.length, tope: gl.posiciones, max: true, cuenta: true });
+    add({ id: "posiciones", grupo: "RV otros", base: "rv", nombre: "Posiciones de renta variable", actual: pos.length, tope: gl.posiciones, max: true, cuenta: true, aviso: true });
     // 4. Renta fija sobre la renta fija
     const rfR = c.rows.filter(r => r.clase === "rf" && r.vU > 0), rfU = rfR.reduce((s_, r) => s_ + r.vU, 0), prf = f => rfU ? rfR.filter(f).reduce((s_, r) => s_ + r.vU, 0) / rfU * 100 : 0;
     add({ id: "rf:soberanos", grupo: "Renta fija", base: "rf", nombre: "Bonos soberanos", actual: prf(r => r.a.soberano), tope: aa.rf.soberanos, max: true });
@@ -553,7 +555,7 @@
       G.params.topes = { "ÍNDICE": [30, 37], "CORE": [15, 18], "CERCA DE CORE": [10, 13], "CÍCLICAS": [7, 9], "RIESGO": [7, 9], "TURNAROUND": [7, 9], "ARGENTINA": [7, 9], "APUESTA": [4, 5] };
       const ta = {}; Object.entries(G.params.topes_activo || {}).forEach(([k, v]) => { ta[k] = v[0] === 7 && v[1] === 9 ? [10, 13] : v.map(x => Math.round(x * 1.5 * 2) / 2); });
       G.params.topes_activo = ta;
-      if (!(G.params.globales.posiciones >= 28)) G.params.globales.posiciones = 40;
+      G.params.globales.posiciones = 20;
       aa.topes_rv = true; c_ = true;
     }
     if (!aa.plan_base) {
@@ -694,19 +696,19 @@
     att.sort((a, b) => orden[a.n] - orden[b.n]);
     let html = `<div class="kpis">
       ${kpi("Cartera total", usd(c.total), "dólar MEP " + fmt(c.mep, 1))}
-      ${kpi("Posiciones RV", held.length + " / " + G.params.globales.posiciones, held.length > G.params.globales.posiciones ? '<span class="warn">sobre la meta</span>' : "dentro de la meta")}
+      ${kpi("Posiciones RV", held.length + " / " + G.params.globales.posiciones, held.length > G.params.globales.posiciones ? `<span class="warn">${held.length - G.params.globales.posiciones} de más (solo aviso)</span>` : "dentro del máximo")}
       ${kpi("Reglas cumplidas", pc(A.pctReglas, 0), A.cumplidas + " de " + A.total)}
       ${kpi("Renta variable", fmt(c.total ? c.rvU / c.total * 100 : 0, 1) + "%", "objetivo " + fmt(G.params.aa.clases.rv[0], 0) + "% · " + usd(c.rvU))}
       ${kpi("Plan al " + dmy(G.params.aa.plan_fecha), A.nPlan + " a reacomodar", A.nAlerta ? `<span class="warn">${A.nAlerta} fuera del plan</span>` : "sin alertas")}
       ${kpi("Tesis cargadas", (held.length - sinT) + " / " + held.length, sinT ? "faltan " + sinT : "completas")}
       ${kpi("Controles", venc.length ? `<span class="down">${venc.length} vencidos</span>` : "al día", prox.length + " en los próximos 7 días")}
     </div>`;
-    const nR = att.filter(a => a.n === "r").length, nA = att.filter(a => a.n === "a").length + (chicas.length ? 1 : 0) + (sinT ? 1 : 0) + (sinS.length ? 1 : 0), nV = att.filter(a => a.n === "v").length;
+    const nR = att.filter(a => a.n === "r").length, nA = att.filter(a => a.n === "a").length + (held.length > G.params.globales.posiciones ? 1 : 0) + (chicas.length ? 1 : 0) + (sinT ? 1 : 0) + (sinS.length ? 1 : 0), nV = att.filter(a => a.n === "v").length;
     const abiertoAt = ls.get("gestion.atencion") === "1";
     html += `<details class="box" id="atencion" ${abiertoAt ? "open" : ""}><summary><span style="font-family:var(--f-display);font-size:19px;font-weight:700">Requiere atención</span> <span class="note">— ${[venc.length ? `<span class="down">${venc.length} ${venc.length === 1 ? "control vencido" : "controles vencidos"}</span>` : "", nR ? `<span class="down">${nR} ${nR === 1 ? "roja" : "rojas"}</span>` : "", nA ? `<span class="warn">${nA} ${nA === 1 ? "amarilla" : "amarillas"}</span>` : "", nV ? `<span class="up">${nV} en nivel de compra</span>` : "", ideasAv.length ? `<span class="warn">${ideasAv.length} de ideas</span>` : ""].filter(Boolean).join(" · ") || "nada pendiente"}</span></summary>
       <p class="note" style="margin:8px 0">Señales, no órdenes: la decisión es tuya y se registra con su motivo.</p>`;
-    if (venc.length || att.length || chicas.length || sinT || sinS.length || ideasAv.length) {
-      html += `<ul class="al">${ideasAv.map(a => `<li class="${a.n}"><a href="#ideas/${a.x.lista}"><b>${esc(a.x.ticker || LISTAS[a.x.lista].corto)}</b> — ${esc(LISTAS[a.x.lista].corto)}: ${esc((a.x.titulo || "").slice(0, 80))} · ${esc(a.t)}</a></li>`).join("")}${venc.slice(0, 6).map(t => `<li class="a"><a href="#controles">Control vencido (${dmy(t.fecha)}): ${esc(t.titulo)}</a></li>`).join("")}${chicas.length ? `<li class="a">Posiciones chicas (menos de ${G.params.globales.chica}%): subirlas o venderlas — ${chicas.map(k => `<a href="#ficha/${encodeURIComponent(k)}"><b>${esc(k)}</b></a>`).join(", ")}</li>` : ""}${A.nPlan ? `<li class="p"><a href="#asignacion">Plan de reacomodamiento: ${A.nPlan} ${A.nPlan === 1 ? "punto" : "puntos"} a corregir antes del ${dmy(G.params.aa.plan_fecha)} (sin urgencia)</a></li>` : ""}${sinT ? `<li class="a">Tesis de Saldo inicio pendientes: ${sinT} posiciones (plazo: próxima revisión trimestral)</li>` : ""}${sinS.length ? `<li class="a"><a href="#salidas">Posiciones sin plan de salida (${sinS.length}): ${sinS.slice(0, 12).map(esc).join(", ")}${sinS.length > 12 ? "…" : ""}</a></li>` : ""}${att.slice(0, 30).map(a => `<li class="${a.n === "i" ? "" : a.n}"><a href="#ficha/${encodeURIComponent(a.k)}"><b>${esc(a.k)}</b> — ${esc(a.t)}</a></li>`).join("")}</ul>`;
+    if (venc.length || att.length || chicas.length || sinT || sinS.length || ideasAv.length || A.nPlan || held.length > G.params.globales.posiciones) {
+      html += `<ul class="al">${ideasAv.map(a => `<li class="${a.n}"><a href="#ideas/${a.x.lista}"><b>${esc(a.x.ticker || LISTAS[a.x.lista].corto)}</b> — ${esc(LISTAS[a.x.lista].corto)}: ${esc((a.x.titulo || "").slice(0, 80))} · ${esc(a.t)}</a></li>`).join("")}${venc.slice(0, 6).map(t => `<li class="a"><a href="#controles">Control vencido (${dmy(t.fecha)}): ${esc(t.titulo)}</a></li>`).join("")}${chicas.length ? `<li class="a">Posiciones chicas (menos de ${G.params.globales.chica}%): subirlas o venderlas — ${chicas.map(k => `<a href="#ficha/${encodeURIComponent(k)}"><b>${esc(k)}</b></a>`).join(", ")}</li>` : ""}${held.length > G.params.globales.posiciones ? `<li class="a"><a href="#asignacion">Tenés ${held.length} posiciones de renta variable: ${held.length - G.params.globales.posiciones} más que el máximo de ${G.params.globales.posiciones}. No limita compras; conviene ir consolidando.</a></li>` : ""}${A.nPlan ? `<li class="p"><a href="#asignacion">Plan de reacomodamiento: ${A.nPlan} ${A.nPlan === 1 ? "punto" : "puntos"} a corregir antes del ${dmy(G.params.aa.plan_fecha)} (sin urgencia)</a></li>` : ""}${sinT ? `<li class="a">Tesis de Saldo inicio pendientes: ${sinT} posiciones (plazo: próxima revisión trimestral)</li>` : ""}${sinS.length ? `<li class="a"><a href="#salidas">Posiciones sin plan de salida (${sinS.length}): ${sinS.slice(0, 12).map(esc).join(", ")}${sinS.length > 12 ? "…" : ""}</a></li>` : ""}${att.slice(0, 30).map(a => `<li class="${a.n === "i" ? "" : a.n}"><a href="#ficha/${encodeURIComponent(a.k)}"><b>${esc(a.k)}</b> — ${esc(a.t)}</a></li>`).join("")}</ul>`;
       if (att.length > 30) html += `<p class="note">y ${att.length - 30} más en las tablas.</p>`;
     } else html += `<p class="muted">Nada pendiente. Si todo está en orden, no se opera.</p>`;
     html += `</details>`;
@@ -1072,7 +1074,9 @@
         mult: { p: d.precio || null, l: d.l || null, n: d.n || null, e: d.e || null, b: d.b || null }, nota: "", descartar: false };
     }
     const keys = Array.from(new Set(Object.keys(G.activos).concat(Object.keys(c.pos)))).sort();
+    const nHeld = Object.values(c.pos).filter(P => P.held).length, maxP = G.params.globales.posiciones, esNueva = EV.key && !(c.pos[EV.key] && c.pos[EV.key].held);
     let html = `<section class="card"><div class="row between"><h2>Evaluar entrada</h2><span class="note">Pilar 1 del reglamento. Los resultados se calculan mientras cargás.</span></div>
+      ${esNueva && nHeld >= maxP ? `<p class="banner" style="display:block">Ya tenés ${nHeld} posiciones de renta variable (máximo ${maxP}). Si entrás en ${esc(EV.key)} serían ${nHeld + 1}: no se bloquea, pero conviene cerrar o consolidar otra.</p>` : ""}
       <div class="form">
         <label class="f">Activo (ticker)<input class="in" id="eK" list="eKl" value="${esc(EV.key)}" placeholder="ej. ADBE" autocapitalize="characters"><datalist id="eKl">${keys.map(x => `<option value="${esc(x)}">`).join("")}</datalist></label>
         <label class="f">Fecha<input class="in" type="date" id="eF" value="${EV.fecha}"></label>
@@ -1257,6 +1261,8 @@
       const e = r.st.e, base = ok(r.st.base) ? ` <span class="muted">(al inicio: ${r.cuenta ? fmt(r.st.base, 0) : "+" + fmt(r.st.base, 1) + " pp"})</span>` : "";
       if (e === "ok") return `<span class="ok">${r.compra && r.actual > r.compra ? '<span class="warn">Entre topes: no ampliar</span>' : r.tipo === "banda" ? "En banda" : "Cumple"}</span>`;
       if (e === "plan") return `<span class="tag p">A reacomodar al ${dmy(aa.plan_fecha)}</span>${base}`;
+      if (e === "aviso") return `<span class="warn">${fmt(r.actual - r.tope, 0)} de más (máximo ${fmt(r.tope, 0)}): solo aviso, no limita</span>`;
+      if (r.aviso && e === "empeoro") return `<span class="no">${fmt(r.actual - r.tope, 0)} de más: subió desde el inicio (${fmt(r.tope + r.st.base, 0)})</span>`;
       if (e === "empeoro") return `<span class="no">Empeoró</span>${base}`;
       if (e === "estancado") return `<span class="warn">Sin avance en 6 meses</span>${base}`;
       if (e === "plazo") return `<span class="warn">Vence el plazo</span>${base}`;
