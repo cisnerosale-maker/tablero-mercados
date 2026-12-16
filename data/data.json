@@ -141,9 +141,9 @@
    "nombre": "Oro",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 3677.9,
+   "valor": 3678.8,
    "anterior": 3738.1,
-   "var_pct": -1.61,
+   "var_pct": -1.59,
    "mm50": 3912.0,
    "mm200": 4325.7,
    "prom_anio": 4423.5,
@@ -270,7 +270,7 @@
     3743.7,
     3689.6,
     3738.1,
-    3677.9
+    3678.8
    ]
   },
   "plata": {
@@ -549,9 +549,9 @@
    "nombre": "Petróleo WTI",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 78.82,
+   "valor": 78.81,
    "anterior": 76.08,
-   "var_pct": 3.6,
+   "var_pct": 3.59,
    "mm50": 89.61,
    "mm200": 89.65,
    "prom_anio": 85.09,
@@ -678,7 +678,7 @@
     77.2,
     77.52,
     76.08,
-    78.82
+    78.81
    ]
   },
   "soja": {
