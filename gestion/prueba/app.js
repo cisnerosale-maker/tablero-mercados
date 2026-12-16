@@ -144,7 +144,7 @@
   function migrarSalidas() { let c = false; Object.keys(G.tesis || {}).forEach(k => { if (planDesdeTesis(k)) c = true; }); return c; }
   function cambio(rerender = true) {
     dirty = true; G.actualizado = new Date().toISOString();
-    ls.set(LK.gborr, JSON.stringify({ G, guardado: false }));
+    if (!PRUEBA) ls.set(LK.gborr, JSON.stringify({ G, guardado: false }));
     $("barGuardar").hidden = false;
     $("barTxt").textContent = PRUEBA ? "Copia de prueba: los cambios no se guardan." : ls.get(LK.gh) ? "Hay cambios sin guardar." : "Hay cambios guardados solo en este aparato (falta la clave de GitHub en Ajustes).";
     if (rerender) render();
@@ -180,7 +180,7 @@
     }
     G = normalizarG(g);
     try {
-      const gb = JSON.parse(ls.get(LK.gborr) || "null");
+      const gb = PRUEBA ? null : JSON.parse(ls.get(LK.gborr) || "null");
       if (gb && gb.G && (gb.G.actualizado || "") > (G.actualizado || "")) {
         G = normalizarG(gb.G);
         if (!gb.guardado) dirty = true;
