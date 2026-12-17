@@ -1,13 +1,13 @@
 {
- "actualizado": "2026-12-17T18:48-03:00",
+ "actualizado": "2026-12-17T20:42-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
    "unidad": "US$/lb",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 5.484,
+   "valor": 5.48,
    "anterior": 5.222,
-   "var_pct": 5.02,
+   "var_pct": 4.93,
    "mm50": 6.026,
    "mm200": 6.188,
    "prom_anio": 6.132,
@@ -134,17 +134,17 @@
     5.235,
     5.244,
     5.222,
-    5.484
+    5.48
    ]
   },
   "oro": {
    "nombre": "Oro",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 3713.9,
+   "valor": 3710.2,
    "anterior": 3638.8,
-   "var_pct": 2.06,
-   "mm50": 3902.7,
+   "var_pct": 1.96,
+   "mm50": 3902.6,
    "mm200": 4318.4,
    "prom_anio": 4420.4,
    "max52": 5318.4,
@@ -270,18 +270,18 @@
     3689.6,
     3738.1,
     3638.8,
-    3713.9
+    3710.2
    ]
   },
   "plata": {
    "nombre": "Plata",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 43.58,
+   "valor": 43.49,
    "anterior": 41.38,
-   "var_pct": 5.33,
+   "var_pct": 5.08,
    "mm50": 49.36,
-   "mm200": 63.99,
+   "mm200": 63.98,
    "prom_anio": 67.82,
    "max52": 115.08,
    "min52": 40.05,
@@ -406,18 +406,18 @@
     41.73,
     42.94,
     41.38,
-    43.58
+    43.49
    ]
   },
   "brent": {
    "nombre": "Petróleo Brent",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 87.44,
+   "valor": 87.21,
    "anterior": 86.18,
-   "var_pct": 1.46,
-   "mm50": 98.72,
-   "mm200": 96.3,
+   "var_pct": 1.2,
+   "mm50": 98.71,
+   "mm200": 96.29,
    "prom_anio": 91.38,
    "max52": 118.35,
    "min52": 59.68,
@@ -542,17 +542,17 @@
     84.78,
     83.17,
     86.18,
-    87.44
+    87.21
    ]
   },
   "wti": {
    "nombre": "Petróleo WTI",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 80.59,
+   "valor": 80.44,
    "anterior": 78.34,
-   "var_pct": 2.87,
-   "mm50": 89.45,
+   "var_pct": 2.68,
+   "mm50": 89.44,
    "mm200": 89.68,
    "prom_anio": 85.07,
    "max52": 112.95,
@@ -678,7 +678,7 @@
     77.52,
     76.08,
     78.34,
-    80.59
+    80.44
    ]
   },
   "soja": {
@@ -1990,9 +1990,9 @@
    "nombre": "Índice dólar (DXY)",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 106.07,
+   "valor": 106.03,
    "anterior": 106.62,
-   "var_pct": -0.52,
+   "var_pct": -0.55,
    "mm50": 103.3,
    "mm200": 100.67,
    "prom_anio": 100.19,
@@ -2119,7 +2119,7 @@
     105.92,
     105.72,
     106.62,
-    106.07
+    106.03
    ]
   },
   "ust10": {
@@ -2399,17 +2399,16 @@
    "nombre": "Peso chileno",
    "unidad": "CLP por US$",
    "fuente": "Banco Central de Chile (dólar observado)",
-   "valor": 1009.79,
-   "anterior": 1023.86,
-   "var_pct": -1.37,
-   "mm50": 1000.48,
-   "mm200": 938.08,
-   "prom_anio": 926.82,
+   "valor": 1012.7,
+   "anterior": 1009.79,
+   "var_pct": 0.29,
+   "mm50": 1001.38,
+   "mm200": 938.72,
+   "prom_anio": 927.17,
    "max52": 1044.08,
    "min52": 854.25,
-   "fecha": "2026-12-17",
+   "fecha": "2026-12-18",
    "serie": [
-    916.97,
     922.34,
     922.21,
     927.35,
@@ -2528,9 +2527,10 @@
     1031.2,
     1030.7,
     1023.86,
-    1009.79
+    1009.79,
+    1012.7
    ],
-   "en_pesos": 1.6033
+   "en_pesos": 1.5987
   },
   "eurusd": {
    "nombre": "Euro",
@@ -2805,7 +2805,7 @@
     1645.0
    ],
    "compra": 1595.0,
-   "actualizado": "2026-12-17T18:05:00.000Z"
+   "actualizado": "2026-12-17T18:55:00.000Z"
   },
   "mep": {
    "nombre": "Dólar MEP",
@@ -2943,7 +2943,7 @@
     1678.5
    ],
    "compra": 1638.7,
-   "actualizado": "2026-12-17T21:05:00.000Z"
+   "actualizado": "2026-12-17T21:55:00.000Z"
   },
   "ccl": {
    "nombre": "Dólar CCL",
@@ -3081,7 +3081,7 @@
     1746.7
    ],
    "compra": 1742.6,
-   "actualizado": "2026-12-17T21:05:00.000Z"
+   "actualizado": "2026-12-17T21:55:00.000Z"
   },
   "mayorista": {
    "nombre": "Dólar mayorista",
@@ -4147,7 +4147,7 @@
    "prom_anio": 4.5,
    "max52": 4.75,
    "min52": 4.5,
-   "fecha": "2026-12-17",
+   "fecha": "2026-12-18",
    "serie": [
     4.5,
     4.5,
@@ -4266,7 +4266,7 @@
     4.5,
     4.5,
     4.5,
-    4.5,
+    4.75,
     4.75,
     4.75
    ]
