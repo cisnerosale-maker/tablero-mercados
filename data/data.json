@@ -1,13 +1,13 @@
 {
- "actualizado": "2026-12-17T18:25-03:00",
+ "actualizado": "2026-12-17T18:47-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
    "unidad": "US$/lb",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 5.489,
+   "valor": 5.484,
    "anterior": 5.222,
-   "var_pct": 5.1,
+   "var_pct": 5.02,
    "mm50": 6.026,
    "mm200": 6.188,
    "prom_anio": 6.132,
@@ -134,18 +134,18 @@
     5.235,
     5.244,
     5.222,
-    5.489
+    5.484
    ]
   },
   "oro": {
    "nombre": "Oro",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 3719.0,
+   "valor": 3715.4,
    "anterior": 3638.8,
-   "var_pct": 2.2,
-   "mm50": 3902.8,
-   "mm200": 4318.5,
+   "var_pct": 2.11,
+   "mm50": 3902.7,
+   "mm200": 4318.4,
    "prom_anio": 4420.4,
    "max52": 5318.4,
    "min52": 3515.4,
@@ -270,16 +270,16 @@
     3689.6,
     3738.1,
     3638.8,
-    3719.0
+    3715.4
    ]
   },
   "plata": {
    "nombre": "Plata",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 43.69,
+   "valor": 43.62,
    "anterior": 41.38,
-   "var_pct": 5.58,
+   "var_pct": 5.42,
    "mm50": 49.36,
    "mm200": 63.99,
    "prom_anio": 67.82,
@@ -406,16 +406,16 @@
     41.73,
     42.94,
     41.38,
-    43.69
+    43.62
    ]
   },
   "brent": {
    "nombre": "Petróleo Brent",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 87.5,
+   "valor": 87.44,
    "anterior": 86.18,
-   "var_pct": 1.53,
+   "var_pct": 1.46,
    "mm50": 98.72,
    "mm200": 96.3,
    "prom_anio": 91.38,
@@ -542,16 +542,16 @@
     84.78,
     83.17,
     86.18,
-    87.5
+    87.44
    ]
   },
   "wti": {
    "nombre": "Petróleo WTI",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 80.65,
+   "valor": 80.59,
    "anterior": 78.34,
-   "var_pct": 2.95,
+   "var_pct": 2.87,
    "mm50": 89.45,
    "mm200": 89.68,
    "prom_anio": 85.07,
@@ -678,7 +678,7 @@
     77.52,
     76.08,
     78.34,
-    80.65
+    80.59
    ]
   },
   "soja": {
@@ -1854,9 +1854,9 @@
    "nombre": "VIX",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 20.3,
+   "valor": 20.38,
    "anterior": 23.77,
-   "var_pct": -14.6,
+   "var_pct": -14.26,
    "mm50": 21.29,
    "mm200": 18.87,
    "prom_anio": 18.8,
@@ -1983,16 +1983,16 @@
     24.61,
     25.4,
     23.77,
-    20.3
+    20.38
    ]
   },
   "dxy": {
    "nombre": "Índice dólar (DXY)",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 106.05,
+   "valor": 106.07,
    "anterior": 106.62,
-   "var_pct": -0.54,
+   "var_pct": -0.52,
    "mm50": 103.3,
    "mm200": 100.67,
    "prom_anio": 100.19,
@@ -2119,7 +2119,7 @@
     105.92,
     105.72,
     106.62,
-    106.05
+    106.07
    ]
   },
   "ust10": {
@@ -3599,9 +3599,9 @@
    "nombre": "Riesgo país Argentina",
    "unidad": "puntos básicos",
    "fuente": "EMBI JP Morgan vía argentinadatos + Rava",
-   "valor": 832.0,
+   "valor": 816.0,
    "anterior": 877.0,
-   "var_pct": -5.13,
+   "var_pct": -6.96,
    "mm50": 847.0,
    "mm200": 593.0,
    "prom_anio": 582.0,
@@ -3728,7 +3728,7 @@
     971.0,
     947.0,
     877.0,
-    832.0
+    816.0
    ]
   },
   "riesgo_br": {
