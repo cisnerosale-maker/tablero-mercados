@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17T18:28-03:00",
+ "actualizado": "2026-12-17T18:43-03:00",
  "fund_actualizado": "2026-12-16T23:24-03:00",
  "dolar": {
   "mep": 1678.5,
@@ -677,10 +677,10 @@
    "ant": 1.632472,
    "p30": null,
    "f30": null,
-   "panio": 1.690475,
+   "panio": 1.659545,
    "fanio": "2025-12-31",
    "fuente": "argentinadatos.com (CAFCI)",
-   "anio_por_ytd": -2.35
+   "anio_por_ytd": -0.53
   }
  },
  "fundamentos": {
@@ -1332,7 +1332,7 @@
   "SPY": {
    "fuente": "Yahoo (LTM) y FactSet (NTM)",
    "beta": 1.0,
-   "pe_ltm": 21.81,
+   "pe_ltm": 21.82,
    "pe_ntm": 17.5,
    "fecha_ntm": "2026-12-04"
   }
