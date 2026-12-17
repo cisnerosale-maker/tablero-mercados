@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17T17:54-03:00",
+ "actualizado": "2026-12-17T18:10-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
@@ -7,7 +7,7 @@
    "fuente": "Yahoo Finance (demora ~15 min)",
    "valor": 5.491,
    "anterior": 5.222,
-   "var_pct": 5.14,
+   "var_pct": 5.15,
    "mm50": 6.026,
    "mm200": 6.188,
    "prom_anio": 6.132,
@@ -141,10 +141,10 @@
    "nombre": "Oro",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 3730.4,
+   "valor": 3724.4,
    "anterior": 3638.8,
-   "var_pct": 2.52,
-   "mm50": 3903.0,
+   "var_pct": 2.35,
+   "mm50": 3902.9,
    "mm200": 4318.5,
    "prom_anio": 4420.4,
    "max52": 5318.4,
@@ -270,16 +270,16 @@
     3689.6,
     3738.1,
     3638.8,
-    3730.4
+    3724.4
    ]
   },
   "plata": {
    "nombre": "Plata",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 43.83,
+   "valor": 43.75,
    "anterior": 41.38,
-   "var_pct": 5.91,
+   "var_pct": 5.72,
    "mm50": 49.37,
    "mm200": 63.99,
    "prom_anio": 67.82,
@@ -406,7 +406,7 @@
     41.73,
     42.94,
     41.38,
-    43.83
+    43.75
    ]
   },
   "brent": {
@@ -549,9 +549,9 @@
    "nombre": "Petróleo WTI",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 80.6,
+   "valor": 80.59,
    "anterior": 78.34,
-   "var_pct": 2.88,
+   "var_pct": 2.87,
    "mm50": 89.45,
    "mm200": 89.68,
    "prom_anio": 85.07,
@@ -678,7 +678,7 @@
     77.52,
     76.08,
     78.34,
-    80.6
+    80.59
    ]
   },
   "soja": {
@@ -1117,12 +1117,12 @@
    "nombre": "S&P 500",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 7179.22,
+   "valor": 7196.6,
    "anterior": 6974.08,
-   "var_pct": 2.94,
-   "mm50": 7447.96,
-   "mm200": 7376.97,
-   "prom_anio": 7295.57,
+   "var_pct": 3.19,
+   "mm50": 7448.3,
+   "mm200": 7377.06,
+   "prom_anio": 7295.64,
    "max52": 7818.93,
    "min52": 6343.72,
    "fecha": "2026-12-17",
@@ -1246,19 +1246,19 @@
     6984.58,
     6893.46,
     6974.08,
-    7179.22
+    7196.6
    ]
   },
   "nasdaq": {
    "nombre": "Nasdaq Composite",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 24360.19,
+   "valor": 24420.18,
    "anterior": 23448.5,
-   "var_pct": 3.89,
-   "mm50": 25072.9,
-   "mm200": 25261.37,
-   "prom_anio": 24899.7,
+   "var_pct": 4.14,
+   "mm50": 25074.1,
+   "mm200": 25261.67,
+   "prom_anio": 24899.95,
    "max52": 27599.79,
    "min52": 20794.64,
    "fecha": "2026-12-17",
@@ -1382,19 +1382,19 @@
     23308.75,
     23106.43,
     23448.5,
-    24360.19
+    24420.18
    ]
   },
   "dji": {
    "nombre": "Dow Jones",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 48879.89,
+   "valor": 48973.79,
    "anterior": 47916.42,
-   "var_pct": 2.01,
-   "mm50": 51119.76,
-   "mm200": 50820.1,
-   "prom_anio": 50552.31,
+   "var_pct": 2.21,
+   "mm50": 51121.64,
+   "mm200": 50820.57,
+   "prom_anio": 50552.7,
    "max52": 54349.12,
    "min52": 45166.64,
    "fecha": "2026-12-17",
@@ -1518,19 +1518,19 @@
     48499.55,
     47713.51,
     47916.42,
-    48879.89
+    48973.79
    ]
   },
   "merval": {
    "nombre": "Merval",
    "unidad": "puntos (MSCI, base 100.000)",
    "fuente": "Rava (MSCI Merval) + historia S&P reescalada",
-   "valor": 90973.0,
+   "valor": 91119.0,
    "anterior": 87880.0,
-   "var_pct": 3.52,
+   "var_pct": 3.69,
    "mm50": null,
    "mm200": null,
-   "prom_anio": 88023.0,
+   "prom_anio": 88026.0,
    "max52": 102278.0,
    "min52": 81146.0,
    "fecha": "2026-12-17",
@@ -1575,18 +1575,18 @@
     87051.0,
     89235.0,
     87880.0,
-    90973.0
+    91119.0
    ]
   },
   "bovespa": {
    "nombre": "Ibovespa",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 165126.0,
+   "valor": 164965.0,
    "anterior": 163610.0,
-   "var_pct": 0.93,
-   "mm50": 178881.0,
-   "mm200": 179392.0,
+   "var_pct": 0.83,
+   "mm50": 178877.0,
+   "mm200": 179391.0,
    "prom_anio": 179157.0,
    "max52": 209067.0,
    "min52": 157327.0,
@@ -1711,16 +1711,16 @@
     163550.0,
     162466.0,
     163610.0,
-    165126.0
+    164965.0
    ]
   },
   "ipsa": {
    "nombre": "Chile: ETF ECH (en US$)",
    "unidad": "US$",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 34.88,
+   "valor": 34.91,
    "anterior": 34.79,
-   "var_pct": 0.27,
+   "var_pct": 0.34,
    "mm50": 35.55,
    "mm200": 39.08,
    "prom_anio": 39.98,
@@ -1847,16 +1847,16 @@
     34.84,
     34.93,
     34.79,
-    34.88
+    34.91
    ]
   },
   "vix": {
    "nombre": "VIX",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 20.23,
+   "valor": 20.35,
    "anterior": 23.77,
-   "var_pct": -14.89,
+   "var_pct": -14.39,
    "mm50": 21.29,
    "mm200": 18.87,
    "prom_anio": 18.8,
@@ -1983,16 +1983,16 @@
     24.61,
     25.4,
     23.77,
-    20.23
+    20.35
    ]
   },
   "dxy": {
    "nombre": "Índice dólar (DXY)",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 106.03,
+   "valor": 106.04,
    "anterior": 106.62,
-   "var_pct": -0.55,
+   "var_pct": -0.54,
    "mm50": 103.3,
    "mm200": 100.67,
    "prom_anio": 100.19,
@@ -2119,7 +2119,7 @@
     105.92,
     105.72,
     106.62,
-    106.03
+    106.04
    ]
   },
   "ust10": {
@@ -2805,7 +2805,7 @@
     1645.0
    ],
    "compra": 1595.0,
-   "actualizado": "2026-12-17T17:05:00.000Z"
+   "actualizado": "2026-12-17T18:05:00.000Z"
   },
   "mep": {
    "nombre": "Dólar MEP",
@@ -2943,7 +2943,7 @@
     1678.5
    ],
    "compra": 1638.7,
-   "actualizado": "2026-12-17T20:02:00.000Z"
+   "actualizado": "2026-12-17T21:05:00.000Z"
   },
   "ccl": {
    "nombre": "Dólar CCL",
@@ -3081,7 +3081,7 @@
     1746.7
    ],
    "compra": 1742.6,
-   "actualizado": "2026-12-17T20:02:00.000Z"
+   "actualizado": "2026-12-17T21:05:00.000Z"
   },
   "mayorista": {
    "nombre": "Dólar mayorista",
@@ -3491,6 +3491,83 @@
     1.5
    ],
    "interanual": 31.9
+  },
+  "pf_bna": {
+   "nombre": "Plazo fijo BNA 30 días",
+   "unidad": "% TNA",
+   "fuente": "argentinadatos.com (BCRA)",
+   "valor": 20.25,
+   "anterior": 20.25,
+   "var_pct": 0.0,
+   "mm50": 19.31,
+   "mm200": null,
+   "prom_anio": 19.3,
+   "max52": 20.25,
+   "min52": 19.25,
+   "fecha": "2026-12-17",
+   "serie": [
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    19.25,
+    20.25,
+    20.25,
+    20.25
+   ],
+   "tem": 1.69,
+   "tea": 22.24
   },
   "girasol": {
    "nombre": "Girasol",
@@ -4198,12 +4275,12 @@
    "nombre": "Merval en dólares",
    "unidad": "puntos US$ (CCL)",
    "fuente": "Cálculo propio: Merval / CCL",
-   "valor": 52.08,
+   "valor": 52.17,
    "anterior": 51.1,
-   "var_pct": 1.92,
+   "var_pct": 2.09,
    "mm50": null,
    "mm200": null,
-   "prom_anio": 51.62,
+   "prom_anio": 51.63,
    "max52": 61.52,
    "min52": 44.93,
    "fecha": "2026-12-17",
@@ -4247,91 +4324,12 @@
     48.57,
     49.41,
     51.1,
-    52.08
+    52.17
    ]
-  },
-  "pf_bna": {
-   "nombre": "Plazo fijo BNA 30 días",
-   "unidad": "% TNA",
-   "fuente": "argentinadatos.com (BCRA)",
-   "valor": 20.25,
-   "anterior": 20.25,
-   "var_pct": 0.0,
-   "mm50": 19.31,
-   "mm200": null,
-   "prom_anio": 19.3,
-   "max52": 20.25,
-   "min52": 19.25,
-   "fecha": "2026-12-17",
-   "serie": [
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    19.25,
-    20.25,
-    20.25,
-    20.25
-   ],
-   "tem": 1.69,
-   "tea": 22.24,
-   "desactualizado": true
   }
  },
  "errores": [
   "IPSA: Yahoo no tiene el índice actualizado con ningún código conocido; se muestra el ETF ECH (en US$)",
-  "Yahoo no trajo la rueda del 15/12 para merval: se usa el último precio guardado de esa rueda",
-  "Plazo fijo BNA: 503 Server Error: Service Unavailable for url: https://api.argentinadatos.com/v1/finanzas/tasas/plazoFijo"
+  "Yahoo no trajo la rueda del 15/12 para merval: se usa el último precio guardado de esa rueda"
  ]
 }
