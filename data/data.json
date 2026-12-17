@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17T18:47-03:00",
+ "actualizado": "2026-12-17T18:48-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
@@ -141,9 +141,9 @@
    "nombre": "Oro",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 3715.4,
+   "valor": 3713.9,
    "anterior": 3638.8,
-   "var_pct": 2.11,
+   "var_pct": 2.06,
    "mm50": 3902.7,
    "mm200": 4318.4,
    "prom_anio": 4420.4,
@@ -270,16 +270,16 @@
     3689.6,
     3738.1,
     3638.8,
-    3715.4
+    3713.9
    ]
   },
   "plata": {
    "nombre": "Plata",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 43.62,
+   "valor": 43.58,
    "anterior": 41.38,
-   "var_pct": 5.42,
+   "var_pct": 5.33,
    "mm50": 49.36,
    "mm200": 63.99,
    "prom_anio": 67.82,
@@ -406,7 +406,7 @@
     41.73,
     42.94,
     41.38,
-    43.62
+    43.58
    ]
   },
   "brent": {
