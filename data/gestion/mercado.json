@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-18T18:27-03:00",
+ "actualizado": "2026-12-18T18:44-03:00",
  "fuente": "Yahoo Finance",
  "tickers": {
   "AAPL": {
@@ -424,11 +424,11 @@
    "ratios_fecha": "2026-12-18"
   },
   "EQX": {
-   "precio": 9.29,
+   "precio": 9.25,
    "fecha": "2026-12-18",
-   "var_dia": -0.11,
+   "var_dia": -0.54,
    "ma200": 11.7,
-   "dist_ma200": -20.6,
+   "dist_ma200": -20.9,
    "max52": 18.76,
    "min52": 8.39,
    "pe_ltm": 21.8,
