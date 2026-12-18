@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-18T18:12-03:00",
+ "actualizado": "2026-12-18T18:27-03:00",
  "fund_actualizado": "2026-12-17T22:31-03:00",
  "dolar": {
   "mep": 1661.3,
@@ -102,7 +102,7 @@
   },
   "US:BABA": {
    "moneda": "USD",
-   "precio": 83.620003,
+   "precio": 83.639999,
    "fecha": "2026-12-18",
    "ant": 83.580002,
    "p30": 84.370003,
@@ -146,7 +146,7 @@
   },
   "US:ONON": {
    "moneda": "USD",
-   "precio": 28.52,
+   "precio": 28.5,
    "fecha": "2026-12-18",
    "ant": 28.67,
    "p30": 32.43,
@@ -168,7 +168,7 @@
   },
   "US:T": {
    "moneda": "USD",
-   "precio": 23.610001,
+   "precio": 23.620001,
    "fecha": "2026-12-18",
    "ant": 22.76,
    "p30": 21.950001,
@@ -1330,7 +1330,7 @@
   "SPY": {
    "fuente": "Yahoo (LTM) y FactSet (NTM)",
    "beta": 1.0,
-   "pe_ltm": 22.06,
+   "pe_ltm": 22.07,
    "pe_ntm": 16.6,
    "fecha_ntm": "2026-12-11"
   }
