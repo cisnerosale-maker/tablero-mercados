@@ -1,334 +1,268 @@
 {
- "actualizado": "2026-12-18T01:37:52+00:00",
+ "actualizado": "2026-12-18T19:46:07+00:00",
  "acciones": {
   "META": {
-   "precio": 703.8,
-   "fecha": "2026-12-17"
+   "precio": 713.83,
+   "fecha": "2026-12-18"
   },
   "MSFT": {
-   "precio": 439.2,
-   "fecha": "2026-12-17"
+   "precio": 451.87,
+   "fecha": "2026-12-18"
   },
   "NVDA": {
-   "precio": 137.77,
-   "fecha": "2026-12-17"
+   "precio": 139.335,
+   "fecha": "2026-12-18"
   },
   "ADBE": {
-   "precio": 202.45,
-   "fecha": "2026-12-17"
+   "precio": 204.1553,
+   "fecha": "2026-12-18"
   },
   "SFM": {
-   "precio": 47.36,
-   "fecha": "2026-12-17"
+   "precio": 47.68,
+   "fecha": "2026-12-18"
   },
   "AAPL": {
-   "precio": 328.73,
-   "fecha": "2026-12-17"
+   "precio": 338.06,
+   "fecha": "2026-12-18"
   },
   "ADP": {
-   "precio": 306.51,
-   "fecha": "2026-12-17"
+   "precio": 312.6979,
+   "fecha": "2026-12-18"
   },
   "AMAT": {
-   "precio": 326.57,
-   "fecha": "2026-12-17"
+   "precio": 325.165,
+   "fecha": "2026-12-18"
   },
   "AMD": {
-   "precio": 507.18,
-   "fecha": "2026-12-17"
+   "precio": 513.3827,
+   "fecha": "2026-12-18"
   },
   "AMZN": {
-   "precio": 259.43,
-   "fecha": "2026-12-17"
+   "precio": 266.23,
+   "fecha": "2026-12-18"
   },
   "ASML": {
-   "precio": 1396.2,
-   "fecha": "2026-12-17"
+   "precio": 1435.47,
+   "fecha": "2026-12-18"
   },
   "AXP": {
-   "precio": 298.12,
-   "fecha": "2026-12-17"
+   "precio": 303.27,
+   "fecha": "2026-12-18"
   },
   "BABA": {
-   "precio": 83.58,
-   "fecha": "2026-12-17"
+   "precio": 83.895,
+   "fecha": "2026-12-18"
   },
   "BAC": {
-   "precio": 46.11,
-   "fecha": "2026-12-17"
+   "precio": 46.7458,
+   "fecha": "2026-12-18"
   },
   "BBD": {
-   "precio": 2.47,
-   "fecha": "2026-12-17"
+   "precio": 2.5,
+   "fecha": "2026-12-18"
   },
   "BMA": {
-   "precio": 58.4,
-   "fecha": "2026-12-17"
+   "precio": 60.955,
+   "fecha": "2026-12-18"
   },
   "BN": {
-   "precio": 40.94,
-   "fecha": "2026-12-17"
+   "precio": 41.54,
+   "fecha": "2026-12-18"
   },
   "BRK.B": {
-   "precio": 566.62,
-   "fecha": "2026-12-17"
+   "precio": 575.0,
+   "fecha": "2026-12-18"
   },
   "C": {
-   "precio": 108.27,
-   "fecha": "2026-12-17"
+   "precio": 110.695,
+   "fecha": "2026-12-18"
   },
   "CAT": {
-   "precio": 569.64,
-   "fecha": "2026-12-17"
+   "precio": 573.42,
+   "fecha": "2026-12-18"
   },
   "CB": {
-   "precio": 352.82,
-   "fecha": "2026-12-17"
+   "precio": 355.64,
+   "fecha": "2026-12-18"
   },
   "COST": {
-   "precio": 1019.7,
-   "fecha": "2026-12-17"
+   "precio": 1039.0,
+   "fecha": "2026-12-18"
   },
   "CRM": {
-   "precio": 159.24,
-   "fecha": "2026-12-17"
+   "precio": 158.12,
+   "fecha": "2026-12-18"
   },
   "DECK": {
-   "precio": 74.42,
-   "fecha": "2026-12-17"
+   "precio": 76.26,
+   "fecha": "2026-12-18"
   },
   "DIS": {
-   "precio": 126.37,
-   "fecha": "2026-12-17"
+   "precio": 129.2,
+   "fecha": "2026-12-18"
   },
   "GGAL": {
-   "precio": 30.8,
-   "fecha": "2026-12-17"
+   "precio": 32.17,
+   "fecha": "2026-12-18"
   },
   "GLOB": {
-   "precio": 39.14,
-   "fecha": "2026-12-17"
+   "precio": 40.02,
+   "fecha": "2026-12-18"
   },
   "GOOGL": {
-   "precio": 279.92,
-   "fecha": "2026-12-17"
+   "precio": 282.73,
+   "fecha": "2026-12-18"
   },
   "INTU": {
-   "precio": 274.02,
-   "fecha": "2026-12-17"
+   "precio": 277.4,
+   "fecha": "2026-12-18"
   },
   "ITUB": {
-   "precio": 6.71,
-   "fecha": "2026-12-17"
+   "precio": 6.7901,
+   "fecha": "2026-12-18"
   },
   "JNJ": {
-   "precio": 252.92,
-   "fecha": "2026-12-17"
+   "precio": 255.145,
+   "fecha": "2026-12-18"
   },
   "JPM": {
-   "precio": 300.9,
-   "fecha": "2026-12-17"
+   "precio": 305.02,
+   "fecha": "2026-12-18"
   },
   "KO": {
-   "precio": 92.79,
-   "fecha": "2026-12-17"
+   "precio": 93.335,
+   "fecha": "2026-12-18"
   },
   "MA": {
-   "precio": 645.77,
-   "fecha": "2026-12-17"
+   "precio": 656.7313,
+   "fecha": "2026-12-18"
   },
   "MCD": {
-   "precio": 279.68,
-   "fecha": "2026-12-17"
+   "precio": 283.6,
+   "fecha": "2026-12-18"
   },
   "MCO": {
-   "precio": 465.82,
-   "fecha": "2026-12-17"
+   "precio": 472.41,
+   "fecha": "2026-12-18"
   },
   "MELI": {
-   "precio": 1445.3199,
-   "fecha": "2026-12-17"
+   "precio": 1456.28,
+   "fecha": "2026-12-18"
   },
   "MU": {
-   "precio": 859.81,
-   "fecha": "2026-12-17"
+   "precio": 803.7099,
+   "fecha": "2026-12-18"
   },
   "NFLX": {
-   "precio": 60.48,
-   "fecha": "2026-12-17"
+   "precio": 61.795,
+   "fecha": "2026-12-18"
   },
   "NKE": {
-   "precio": 34.01,
-   "fecha": "2026-12-17"
+   "precio": 32.285,
+   "fecha": "2026-12-18"
   },
   "NU": {
-   "precio": 12.64,
-   "fecha": "2026-12-17"
+   "precio": 12.775,
+   "fecha": "2026-12-18"
   },
   "NVO": {
-   "precio": 40.21,
-   "fecha": "2026-12-17"
+   "precio": 38.69,
+   "fecha": "2026-12-18"
   },
   "ONON": {
-   "precio": 28.67,
-   "fecha": "2026-12-17"
+   "precio": 28.585,
+   "fecha": "2026-12-18"
   },
   "PAM": {
-   "precio": 69.05,
-   "fecha": "2026-12-17"
+   "precio": 70.275,
+   "fecha": "2026-12-18"
   },
   "PEP": {
-   "precio": 136.47,
-   "fecha": "2026-12-17"
+   "precio": 139.16,
+   "fecha": "2026-12-18"
   },
   "PFE": {
-   "precio": 26.01,
-   "fecha": "2026-12-17"
+   "precio": 25.8933,
+   "fecha": "2026-12-18"
   },
   "PG": {
-   "precio": 171.9,
-   "fecha": "2026-12-17"
+   "precio": 174.385,
+   "fecha": "2026-12-18"
   },
   "PM": {
-   "precio": 178.92,
-   "fecha": "2026-12-17"
+   "precio": 180.71,
+   "fecha": "2026-12-18"
   },
   "PYPL": {
-   "precio": 54.24,
-   "fecha": "2026-12-17"
+   "precio": 55.33,
+   "fecha": "2026-12-18"
   },
   "RIO": {
-   "precio": 76.74,
-   "fecha": "2026-12-17"
+   "precio": 77.05,
+   "fecha": "2026-12-18"
   },
   "SNY": {
-   "precio": 51.72,
-   "fecha": "2026-12-17"
+   "precio": 51.94,
+   "fecha": "2026-12-18"
   },
   "SPGI": {
-   "precio": 453.98,
-   "fecha": "2026-12-17"
+   "precio": 460.32,
+   "fecha": "2026-12-18"
   },
   "TSLA": {
-   "precio": 376.03,
-   "fecha": "2026-12-17"
+   "precio": 388.905,
+   "fecha": "2026-12-18"
   },
   "TSM": {
-   "precio": 357.07,
-   "fecha": "2026-12-17"
+   "precio": 356.88,
+   "fecha": "2026-12-18"
   },
   "UBER": {
-   "precio": 58.93,
-   "fecha": "2026-12-17"
+   "precio": 59.915,
+   "fecha": "2026-12-18"
   },
   "UNH": {
-   "precio": 349.16,
-   "fecha": "2026-12-17"
+   "precio": 347.5,
+   "fecha": "2026-12-18"
   },
   "UNP": {
-   "precio": 278.78,
-   "fecha": "2026-12-17"
+   "precio": 282.2,
+   "fecha": "2026-12-18"
   },
   "V": {
-   "precio": 423.64,
-   "fecha": "2026-12-17"
+   "precio": 429.17,
+   "fecha": "2026-12-18"
   },
   "VIST": {
-   "precio": 51.31,
-   "fecha": "2026-12-17"
+   "precio": 50.5306,
+   "fecha": "2026-12-18"
   },
   "WMT": {
-   "precio": 120.12,
-   "fecha": "2026-12-17"
+   "precio": 121.69,
+   "fecha": "2026-12-18"
   },
   "XOM": {
-   "precio": 150.13,
-   "fecha": "2026-12-17"
+   "precio": 153.41,
+   "fecha": "2026-12-18"
   },
   "YPF": {
-   "precio": 36.02,
-   "fecha": "2026-12-17"
+   "precio": 36.29,
+   "fecha": "2026-12-18"
   }
  },
  "avisos": [
-  "ASML: trimestre 2025-09-30 cargado 6.43 (stockmcp), Yahoo da 5.48. Se deja el cargado.",
-  "ASML: trimestre 2025-12-31 cargado 8.6215 (stockmcp), Yahoo da 7.34. Se deja el cargado.",
-  "ASML: trimestre 2026-03-31 cargado 8.2605 (stockmcp), Yahoo da 7.15. Se deja el cargado.",
-  "ASML: trimestre 2026-06-30 cargado 8.6577 (stockmcp), Yahoo da 7.58. Se deja el cargado.",
-  "ASML: trimestre 2026-09-30 cargado 14.649 (stockmcp), Yahoo da 12.93. Se deja el cargado.",
-  "ASML: ejercicio 2022-12-31 cargado 15.1183 (stockmcp), Yahoo da 14.13. Se deja el cargado.",
-  "ASML: ejercicio 2023-12-31 cargado 21.9536 (stockmcp), Yahoo da 19.89. Se deja el cargado.",
-  "ASML: ejercicio 2024-12-31 cargado 19.9228 (stockmcp), Yahoo da 19.24. Se deja el cargado.",
-  "ASML: ejercicio 2025-12-31 cargado 29.0241 (stockmcp), Yahoo da 24.71. Se deja el cargado.",
-  "BABA: trimestre 2025-09-30 cargado 1.2245 (stockmcp), Yahoo da 8.72. Se deja el cargado.",
-  "BABA: trimestre 2025-12-31 cargado 0.9493 (stockmcp), Yahoo da 5.92. Se deja el cargado.",
-  "BABA: trimestre 2026-03-31 cargado 1.5073 (stockmcp), Yahoo da 10.4. Se deja el cargado.",
-  "BABA: trimestre 2026-06-30 cargado 0.5416 (stockmcp), Yahoo da 3.68. Se deja el cargado.",
-  "BABA: ejercicio 2023-03-31 cargado 3.9944 (stockmcp), Yahoo da 27.44. Se deja el cargado.",
-  "BABA: ejercicio 2024-03-31 cargado 4.3415 (stockmcp), Yahoo da 31.28. Se deja el cargado.",
-  "BABA: ejercicio 2025-03-31 cargado 7.3839 (stockmcp), Yahoo da 53.6. Se deja el cargado.",
-  "BABA: ejercicio 2026-03-31 cargado 6.3769 (stockmcp), Yahoo da 44. Se deja el cargado.",
-  "BABA: Yahoo informa el EPS en otra base que lo cargado. Los períodos nuevos hay que cargarlos con la planilla.",
+  "ASML: Yahoo informa el EPS en EUR y la cotización en USD. Los EPS nuevos hay que cargarlos a mano.",
+  "BABA: Yahoo informa el EPS en CNY y la cotización en USD. Los EPS nuevos hay que cargarlos a mano.",
   "BABA: EPS pendiente. El último trimestre cargado cerró el 2026-06-30 y ya debería estar el siguiente.",
-  "BBD: trimestre 2025-09-30 cargado 0.0976 (stockmcp), Yahoo da 0.49. Se deja el cargado.",
-  "BBD: trimestre 2025-12-31 cargado 0.1111 (stockmcp), Yahoo da 0.59. Se deja el cargado.",
-  "BBD: trimestre 2026-03-31 cargado 0.098 (stockmcp), Yahoo da 0.47. Se deja el cargado.",
-  "BBD: trimestre 2026-06-30 cargado 0.1369 (stockmcp), Yahoo da 0.64. Se deja el cargado.",
-  "BBD: trimestre 2026-09-30 cargado 0.1406 (stockmcp), Yahoo da 0.66. Se deja el cargado.",
-  "BBD: ejercicio 2022-12-31 cargado 0.3561 (stockmcp), Yahoo da 1.89. Se deja el cargado.",
-  "BBD: ejercicio 2023-12-31 cargado 0.2612 (stockmcp), Yahoo da 1.27. Se deja el cargado.",
-  "BBD: ejercicio 2024-12-31 cargado 0.2629 (stockmcp), Yahoo da 1.55. Se deja el cargado.",
-  "BBD: ejercicio 2025-12-31 cargado 0.4079 (stockmcp), Yahoo da 2.13. Se deja el cargado.",
-  "BBD: Yahoo informa el EPS en otra base que lo cargado. Los períodos nuevos hay que cargarlos con la planilla.",
-  "BMA: trimestre 2025-09-30 cargado -0.3747 (stockmcp), Yahoo da -690.258. Se deja el cargado.",
-  "BMA: trimestre 2025-12-31 cargado 1.2396 (stockmcp), Yahoo da 870.983. Se deja el cargado.",
-  "BMA: trimestre 2026-03-31 cargado 1.5858 (stockmcp), Yahoo da 2193.32. Se deja el cargado.",
-  "BMA: trimestre 2026-06-30 cargado 2.1492 (stockmcp), Yahoo da 3224.84. Se deja el cargado.",
-  "BMA: ejercicio 2022-12-31 cargado 4.4505 (stockmcp), Yahoo da 4323.52. Se deja el cargado.",
-  "BMA: ejercicio 2023-12-31 cargado 27.6949 (stockmcp), Yahoo da 26075.9. Se deja el cargado.",
-  "BMA: ejercicio 2024-12-31 cargado 4.9379 (stockmcp), Yahoo da 6696.67. Se deja el cargado.",
-  "BMA: ejercicio 2025-12-31 cargado 3.639 (stockmcp), Yahoo da 4527.53. Se deja el cargado.",
-  "BMA: Yahoo informa el EPS en otra base que lo cargado. Los períodos nuevos hay que cargarlos con la planilla.",
+  "BBD: Yahoo informa el EPS en BRL y la cotización en USD. Los EPS nuevos hay que cargarlos a mano.",
+  "BMA: Yahoo informa el EPS en ARS y la cotización en USD. Los EPS nuevos hay que cargarlos a mano.",
   "BMA: EPS pendiente. El último trimestre cargado cerró el 2026-06-30 y ya debería estar el siguiente.",
-  "GGAL: trimestre 2025-09-30 cargado -0.3954 (stockmcp), Yahoo da -732.039. Se deja el cargado.",
-  "GGAL: trimestre 2025-12-31 cargado -0.0819 (stockmcp), Yahoo da -838.749. Se deja el cargado.",
-  "GGAL: trimestre 2026-03-31 cargado 0.2992 (stockmcp), Yahoo da 413.932. Se deja el cargado.",
-  "GGAL: trimestre 2026-06-30 cargado 1.0822 (stockmcp), Yahoo da 1608.23. Se deja el cargado.",
-  "GGAL: ejercicio 2022-12-31 cargado 5.3952 (stockmcp), Yahoo da 2228.74. Se deja el cargado.",
-  "GGAL: ejercicio 2023-12-31 cargado 6.6867 (stockmcp), Yahoo da 6535.46. Se deja el cargado.",
-  "GGAL: ejercicio 2024-12-31 cargado 11.512 (stockmcp), Yahoo da 14232.9. Se deja el cargado.",
-  "GGAL: ejercicio 2025-12-31 cargado 0.9798 (stockmcp), Yahoo da 1324.8. Se deja el cargado.",
-  "GGAL: Yahoo informa el EPS en otra base que lo cargado. Los períodos nuevos hay que cargarlos con la planilla.",
+  "GGAL: Yahoo informa el EPS en ARS y la cotización en USD. Los EPS nuevos hay que cargarlos a mano.",
   "GGAL: EPS pendiente. El último trimestre cargado cerró el 2026-06-30 y ya debería estar el siguiente.",
-  "ITUB: trimestre 2025-09-30 cargado 0.1896 (stockmcp), Yahoo da 1.01. Se deja el cargado.",
-  "ITUB: trimestre 2025-12-31 cargado 0.1694 (stockmcp), Yahoo da 1.07. Se deja el cargado.",
-  "ITUB: trimestre 2026-03-31 cargado 0.198 (stockmcp), Yahoo da 1.05. Se deja el cargado.",
-  "ITUB: trimestre 2026-06-30 cargado 0.2102 (stockmcp), Yahoo da 1.07. Se deja el cargado.",
-  "ITUB: trimestre 2026-09-30 cargado 0.2119 (stockmcp), Yahoo da 1.1. Se deja el cargado.",
-  "ITUB: ejercicio 2022-12-31 cargado 0.5577 (stockmcp), Yahoo da 2.62136. Se deja el cargado.",
-  "ITUB: ejercicio 2023-12-31 cargado 0.6274 (stockmcp), Yahoo da 2.96. Se deja el cargado.",
-  "ITUB: ejercicio 2024-12-31 cargado 0.6097 (stockmcp), Yahoo da 3.68. Se deja el cargado.",
-  "ITUB: ejercicio 2025-12-31 cargado 0.7157 (stockmcp), Yahoo da 4.01. Se deja el cargado.",
-  "ITUB: Yahoo informa el EPS en otra base que lo cargado. Los períodos nuevos hay que cargarlos con la planilla.",
+  "ITUB: Yahoo informa el EPS en BRL y la cotización en USD. Los EPS nuevos hay que cargarlos a mano.",
   "NU: sin precio de cierre para 2018-12-31, 2019-12-31, 2020-12-31.",
-  "NVO: trimestre 2025-09-30 cargado 0.7056 (stockmcp), Yahoo da 4.5. Se deja el cargado.",
-  "NVO: trimestre 2025-12-31 cargado 0.9477 (stockmcp), Yahoo da 6.04. Se deja el cargado.",
-  "NVO: trimestre 2026-03-31 cargado 1.6823 (stockmcp), Yahoo da 10.91. Se deja el cargado.",
-  "NVO: trimestre 2026-06-30 cargado 0.7224 (stockmcp), Yahoo da 4.74. Se deja el cargado.",
-  "NVO: trimestre 2026-09-30 cargado 0.573 (stockmcp), Yahoo da 3.79. Se deja el cargado.",
-  "NVO: ejercicio 2022-12-31 cargado 1.7536 (stockmcp), Yahoo da 12.22. Se deja el cargado.",
-  "NVO: ejercicio 2023-12-31 cargado 2.7561 (stockmcp), Yahoo da 18.62. Se deja el cargado.",
-  "NVO: ejercicio 2024-12-31 cargado 3.132 (stockmcp), Yahoo da 22.63. Se deja el cargado.",
-  "NVO: ejercicio 2025-12-31 cargado 3.6134 (stockmcp), Yahoo da 23.03. Se deja el cargado.",
-  "NVO: Yahoo informa el EPS en otra base que lo cargado. Los períodos nuevos hay que cargarlos con la planilla.",
-  "ONON: trimestre 2025-09-30 cargado 0.452 (stockmcp), Yahoo da 0.36. Se deja el cargado.",
-  "ONON: trimestre 2025-12-31 cargado 0.2649 (stockmcp), Yahoo da 0.21. Se deja el cargado.",
-  "ONON: trimestre 2026-03-31 cargado 0.3879 (stockmcp), Yahoo da 0.31. Se deja el cargado.",
-  "ONON: trimestre 2026-06-30 cargado 0.3835 (stockmcp), Yahoo da 0.31. Se deja el cargado.",
-  "ONON: trimestre 2026-09-30 cargado 0.634 (stockmcp), Yahoo da 0.48. Se deja el cargado.",
-  "ONON: ejercicio 2023-12-31 cargado 0.2969 (stockmcp), Yahoo da 0.25. Se deja el cargado.",
-  "ONON: ejercicio 2024-12-31 cargado 0.7818 (stockmcp), Yahoo da 0.74. Se deja el cargado.",
-  "ONON: ejercicio 2025-12-31 cargado 0.7695 (stockmcp), Yahoo da 0.61. Se deja el cargado.",
+  "NVO: Yahoo informa el EPS en DKK y la cotización en USD. Los EPS nuevos hay que cargarlos a mano.",
+  "ONON: Yahoo informa el EPS en CHF y la cotización en USD. Los EPS nuevos hay que cargarlos a mano.",
   "ONON: sin precio de cierre para 2019-12-31, 2020-12-31.",
   "PAM: trimestre 2025-09-30 cargado 0.56 (stockmcp), Yahoo da 0.4228. Se deja el cargado.",
   "PAM: trimestre 2025-12-31 cargado 3 (stockmcp), Yahoo da 2.5. Se deja el cargado.",
@@ -337,32 +271,10 @@
   "PAM: ejercicio 2025-12-31 cargado 7.25 (stockmcp), Yahoo da 7. Se deja el cargado.",
   "PAM: Yahoo informa el EPS en otra base que lo cargado. Los períodos nuevos hay que cargarlos con la planilla.",
   "RIO: EPS pendiente. El último trimestre cargado cerró el 2026-06-30 y ya debería estar el siguiente.",
-  "SNY: trimestre 2025-09-30 cargado 1.3376 (stockmcp), Yahoo da 7.06947. Se deja el cargado.",
-  "SNY: trimestre 2025-12-31 cargado -1.7149 (stockmcp), Yahoo da -0.330283. Se deja el cargado.",
-  "SNY: trimestre 2026-03-31 cargado 0.7741 (stockmcp), Yahoo da 0.669999. Se deja el cargado.",
-  "SNY: trimestre 2026-09-30 cargado 1.4275 (stockmcp), Yahoo da 1.25301. Se deja el cargado.",
-  "SNY: ejercicio 2022-12-31 cargado 3.4024 (stockmcp), Yahoo da 20.6798. Se deja el cargado.",
-  "SNY: ejercicio 2023-12-31 cargado 2.3731 (stockmcp), Yahoo da 2.15. Se deja el cargado.",
-  "SNY: ejercicio 2025-12-31 cargado 3.7587 (stockmcp), Yahoo da 3.185. Se deja el cargado.",
-  "SNY: Yahoo informa el EPS en otra base que lo cargado. Los períodos nuevos hay que cargarlos con la planilla.",
-  "TSM: trimestre 2025-09-30 cargado 2.8594 (stockmcp), Yahoo da 87.2. Se deja el cargado.",
-  "TSM: trimestre 2025-12-31 cargado 3.1068 (stockmcp), Yahoo da 93.6. Se deja el cargado.",
-  "TSM: trimestre 2026-03-31 cargado 3.4578 (stockmcp), Yahoo da 110.4. Se deja el cargado.",
-  "TSM: trimestre 2026-06-30 cargado 4.2721 (stockmcp), Yahoo da 136.25. Se deja el cargado.",
-  "TSM: trimestre 2026-09-30 cargado 4.6087 (stockmcp), Yahoo da 147.15. Se deja el cargado.",
-  "TSM: ejercicio 2022-12-31 cargado 6.4785 (stockmcp), Yahoo da 191.45. Se deja el cargado.",
-  "TSM: ejercicio 2023-12-31 cargado 5.2004 (stockmcp), Yahoo da 164.25. Se deja el cargado.",
-  "TSM: ejercicio 2024-12-31 cargado 7.0288 (stockmcp), Yahoo da 223.35. Se deja el cargado.",
-  "TSM: ejercicio 2025-12-31 cargado 10.5553 (stockmcp), Yahoo da 327.35. Se deja el cargado.",
-  "TSM: Yahoo informa el EPS en otra base que lo cargado. Los períodos nuevos hay que cargarlos con la planilla.",
+  "SNY: Yahoo informa el EPS en EUR y la cotización en USD. Los EPS nuevos hay que cargarlos a mano.",
+  "TSM: Yahoo informa el EPS en TWD y la cotización en USD. Los EPS nuevos hay que cargarlos a mano.",
   "UBER: sin precio de cierre para 2016-12-31, 2017-12-31, 2018-12-31.",
   "VIST: sin precio de cierre para 2017-12-31, 2018-12-31.",
-  "YPF: trimestre 2025-09-30 cargado -0.5478 (stockmcp), Yahoo da -0.5. Se deja el cargado.",
-  "YPF: trimestre 2026-03-31 cargado 1.118 (stockmcp), Yahoo da 1.03. Se deja el cargado.",
-  "YPF: trimestre 2026-06-30 cargado 2.9049 (stockmcp), Yahoo da 3.1. Se deja el cargado.",
-  "YPF: ejercicio 2022-12-31 cargado 3.8716 (stockmcp), Yahoo da 5.66774. Se deja el cargado.",
-  "YPF: ejercicio 2023-12-31 cargado -2.973 (stockmcp), Yahoo da -3.35. Se deja el cargado.",
-  "YPF: ejercicio 2024-12-31 cargado 0.0058 (stockmcp), Yahoo da 5.99. Se deja el cargado.",
-  "YPF: Yahoo informa el EPS en otra base que lo cargado. Los períodos nuevos hay que cargarlos con la planilla."
+  "YPF: Yahoo informa el EPS en ARS y la cotización en USD. Los EPS nuevos hay que cargarlos a mano."
  ]
 }
