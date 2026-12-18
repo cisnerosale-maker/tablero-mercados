@@ -7,7 +7,7 @@
    "fuente": "Yahoo Finance (demora ~15 min)",
    "valor": 5.456,
    "anterior": 5.411,
-   "var_pct": 0.81,
+   "var_pct": 0.82,
    "mm50": 6.003,
    "mm200": 6.186,
    "prom_anio": 6.129,
@@ -141,9 +141,9 @@
    "nombre": "Oro",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 3669.3,
+   "valor": 3669.5,
    "anterior": 3734.6,
-   "var_pct": -1.75,
+   "var_pct": -1.74,
    "mm50": 3893.3,
    "mm200": 4311.5,
    "prom_anio": 4417.4,
@@ -270,16 +270,16 @@
     3738.1,
     3638.8,
     3734.6,
-    3669.3
+    3669.5
    ]
   },
   "plata": {
    "nombre": "Plata",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 42.98,
+   "valor": 42.97,
    "anterior": 43.32,
-   "var_pct": -0.79,
+   "var_pct": -0.82,
    "mm50": 49.04,
    "mm200": 63.79,
    "prom_anio": 67.71,
@@ -406,16 +406,16 @@
     42.94,
     41.38,
     43.32,
-    42.98
+    42.97
    ]
   },
   "brent": {
    "nombre": "Petróleo Brent",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 88.13,
+   "valor": 88.15,
    "anterior": 89.66,
-   "var_pct": -1.71,
+   "var_pct": -1.68,
    "mm50": 98.44,
    "mm200": 96.32,
    "prom_anio": 91.37,
@@ -542,17 +542,17 @@
     83.17,
     86.18,
     89.66,
-    88.13
+    88.15
    ]
   },
   "wti": {
    "nombre": "Petróleo WTI",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 80.98,
+   "valor": 81.02,
    "anterior": 81.51,
-   "var_pct": -0.65,
-   "mm50": 89.25,
+   "var_pct": -0.6,
+   "mm50": 89.26,
    "mm200": 89.68,
    "prom_anio": 85.06,
    "max52": 112.95,
@@ -678,7 +678,7 @@
     76.08,
     78.34,
     81.51,
-    80.98
+    81.02
    ]
   },
   "soja": {
