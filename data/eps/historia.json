@@ -6040,6 +6040,13 @@
      "eps_ltm": 20.76,
      "fuente": "stockmcp",
      "cargado": "2026-11-19"
+    },
+    {
+     "fin": "2026-11-30",
+     "eps": 5.66,
+     "eps_ltm": 21.92,
+     "fuente": "Yahoo",
+     "cargado": "2026-12-17"
     }
    ],
    "splits": [],
@@ -6163,6 +6170,11 @@
      "fecha": "2026-05-10",
      "cargado": "2026-11-19",
      "fuente": "stockmcp"
+    },
+    "2026-11-30": {
+     "cierre": 1079.73,
+     "fecha": "2026-11-30",
+     "cargado": "2026-12-17"
     }
    }
   },
@@ -6321,6 +6333,13 @@
      "eps_ltm": 10.97,
      "fuente": "stockmcp",
      "cargado": "2026-11-19"
+    },
+    {
+     "fin": "2026-10-31",
+     "eps": 2.47,
+     "eps_ltm": 11.25,
+     "fuente": "Yahoo",
+     "cargado": "2026-12-17"
     }
    ],
    "splits": [],
@@ -6444,6 +6463,11 @@
      "fecha": "2026-07-31",
      "cargado": "2026-11-19",
      "fuente": "stockmcp"
+    },
+    "2026-10-31": {
+     "cierre": 229.17,
+     "fecha": "2026-10-30",
+     "cargado": "2026-12-17"
     }
    }
   },
