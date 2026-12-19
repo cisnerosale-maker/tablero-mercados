@@ -1,252 +1,252 @@
 {
- "actualizado": "2026-12-18T19:46:07+00:00",
+ "actualizado": "2026-12-19T00:29:56+00:00",
  "acciones": {
   "META": {
-   "precio": 713.83,
+   "precio": 712.46,
    "fecha": "2026-12-18"
   },
   "MSFT": {
-   "precio": 451.87,
+   "precio": 452.15,
    "fecha": "2026-12-18"
   },
   "NVDA": {
-   "precio": 139.335,
+   "precio": 141.22,
    "fecha": "2026-12-18"
   },
   "ADBE": {
-   "precio": 204.1553,
+   "precio": 205.09,
    "fecha": "2026-12-18"
   },
   "SFM": {
-   "precio": 47.68,
+   "precio": 47.43,
    "fecha": "2026-12-18"
   },
   "AAPL": {
-   "precio": 338.06,
+   "precio": 337.76,
    "fecha": "2026-12-18"
   },
   "ADP": {
-   "precio": 312.6979,
+   "precio": 311.02,
    "fecha": "2026-12-18"
   },
   "AMAT": {
-   "precio": 325.165,
+   "precio": 328.26,
    "fecha": "2026-12-18"
   },
   "AMD": {
-   "precio": 513.3827,
+   "precio": 512.84,
    "fecha": "2026-12-18"
   },
   "AMZN": {
-   "precio": 266.23,
+   "precio": 264.38,
    "fecha": "2026-12-18"
   },
   "ASML": {
-   "precio": 1435.47,
+   "precio": 1434.4301,
    "fecha": "2026-12-18"
   },
   "AXP": {
-   "precio": 303.27,
+   "precio": 302.22,
    "fecha": "2026-12-18"
   },
   "BABA": {
-   "precio": 83.895,
+   "precio": 83.64,
    "fecha": "2026-12-18"
   },
   "BAC": {
-   "precio": 46.7458,
+   "precio": 46.56,
    "fecha": "2026-12-18"
   },
   "BBD": {
-   "precio": 2.5,
+   "precio": 2.47,
    "fecha": "2026-12-18"
   },
   "BMA": {
-   "precio": 60.955,
+   "precio": 60.51,
    "fecha": "2026-12-18"
   },
   "BN": {
-   "precio": 41.54,
+   "precio": 41.35,
    "fecha": "2026-12-18"
   },
   "BRK.B": {
-   "precio": 575.0,
+   "precio": 576.17,
    "fecha": "2026-12-18"
   },
   "C": {
-   "precio": 110.695,
+   "precio": 110.44,
    "fecha": "2026-12-18"
   },
   "CAT": {
-   "precio": 573.42,
+   "precio": 571.11,
    "fecha": "2026-12-18"
   },
   "CB": {
-   "precio": 355.64,
+   "precio": 354.56,
    "fecha": "2026-12-18"
   },
   "COST": {
-   "precio": 1039.0,
+   "precio": 1041.02,
    "fecha": "2026-12-18"
   },
   "CRM": {
-   "precio": 158.12,
+   "precio": 157.66,
    "fecha": "2026-12-18"
   },
   "DECK": {
-   "precio": 76.26,
+   "precio": 75.7,
    "fecha": "2026-12-18"
   },
   "DIS": {
-   "precio": 129.2,
+   "precio": 129.12,
    "fecha": "2026-12-18"
   },
   "GGAL": {
-   "precio": 32.17,
+   "precio": 32.0,
    "fecha": "2026-12-18"
   },
   "GLOB": {
-   "precio": 40.02,
+   "precio": 39.99,
    "fecha": "2026-12-18"
   },
   "GOOGL": {
-   "precio": 282.73,
+   "precio": 282.49,
    "fecha": "2026-12-18"
   },
   "INTU": {
-   "precio": 277.4,
+   "precio": 277.76,
    "fecha": "2026-12-18"
   },
   "ITUB": {
-   "precio": 6.7901,
+   "precio": 6.73,
    "fecha": "2026-12-18"
   },
   "JNJ": {
-   "precio": 255.145,
+   "precio": 254.11,
    "fecha": "2026-12-18"
   },
   "JPM": {
-   "precio": 305.02,
+   "precio": 304.23,
    "fecha": "2026-12-18"
   },
   "KO": {
-   "precio": 93.335,
+   "precio": 93.38,
    "fecha": "2026-12-18"
   },
   "MA": {
-   "precio": 656.7313,
+   "precio": 654.8,
    "fecha": "2026-12-18"
   },
   "MCD": {
-   "precio": 283.6,
+   "precio": 282.6,
    "fecha": "2026-12-18"
   },
   "MCO": {
-   "precio": 472.41,
+   "precio": 471.27,
    "fecha": "2026-12-18"
   },
   "MELI": {
-   "precio": 1456.28,
+   "precio": 1456.64,
    "fecha": "2026-12-18"
   },
   "MU": {
-   "precio": 803.7099,
+   "precio": 806.37,
    "fecha": "2026-12-18"
   },
   "NFLX": {
-   "precio": 61.795,
+   "precio": 61.53,
    "fecha": "2026-12-18"
   },
   "NKE": {
-   "precio": 32.285,
+   "precio": 31.75,
    "fecha": "2026-12-18"
   },
   "NU": {
-   "precio": 12.775,
+   "precio": 12.76,
    "fecha": "2026-12-18"
   },
   "NVO": {
-   "precio": 38.69,
+   "precio": 38.49,
    "fecha": "2026-12-18"
   },
   "ONON": {
-   "precio": 28.585,
+   "precio": 28.5,
    "fecha": "2026-12-18"
   },
   "PAM": {
-   "precio": 70.275,
+   "precio": 69.93,
    "fecha": "2026-12-18"
   },
   "PEP": {
-   "precio": 139.16,
+   "precio": 139.37,
    "fecha": "2026-12-18"
   },
   "PFE": {
-   "precio": 25.8933,
+   "precio": 25.79,
    "fecha": "2026-12-18"
   },
   "PG": {
-   "precio": 174.385,
+   "precio": 174.28,
    "fecha": "2026-12-18"
   },
   "PM": {
-   "precio": 180.71,
+   "precio": 180.94,
    "fecha": "2026-12-18"
   },
   "PYPL": {
-   "precio": 55.33,
+   "precio": 55.37,
    "fecha": "2026-12-18"
   },
   "RIO": {
-   "precio": 77.05,
+   "precio": 76.69,
    "fecha": "2026-12-18"
   },
   "SNY": {
-   "precio": 51.94,
+   "precio": 51.56,
    "fecha": "2026-12-18"
   },
   "SPGI": {
-   "precio": 460.32,
+   "precio": 461.33,
    "fecha": "2026-12-18"
   },
   "TSLA": {
-   "precio": 388.905,
+   "precio": 393.33,
    "fecha": "2026-12-18"
   },
   "TSM": {
-   "precio": 356.88,
+   "precio": 355.06,
    "fecha": "2026-12-18"
   },
   "UBER": {
-   "precio": 59.915,
+   "precio": 59.83,
    "fecha": "2026-12-18"
   },
   "UNH": {
-   "precio": 347.5,
+   "precio": 347.28,
    "fecha": "2026-12-18"
   },
   "UNP": {
-   "precio": 282.2,
+   "precio": 281.92,
    "fecha": "2026-12-18"
   },
   "V": {
-   "precio": 429.17,
+   "precio": 428.21,
    "fecha": "2026-12-18"
   },
   "VIST": {
-   "precio": 50.5306,
+   "precio": 50.38,
    "fecha": "2026-12-18"
   },
   "WMT": {
-   "precio": 121.69,
+   "precio": 121.78,
    "fecha": "2026-12-18"
   },
   "XOM": {
-   "precio": 153.41,
+   "precio": 154.31,
    "fecha": "2026-12-18"
   },
   "YPF": {
-   "precio": 36.29,
+   "precio": 36.12,
    "fecha": "2026-12-18"
   }
  },
