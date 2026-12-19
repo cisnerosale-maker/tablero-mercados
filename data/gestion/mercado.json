@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-18T18:45-03:00",
+ "actualizado": "2026-12-18T22:18-03:00",
  "fuente": "Yahoo Finance",
  "tickers": {
   "AAPL": {
@@ -1259,5 +1259,7 @@
    "ratios_fecha": "2026-12-18"
   }
  },
- "avisos": []
+ "avisos": [
+  "Yahoo no trajo la rueda del 18/12 para AAPL, ADBE, ADP, AMAT, AMD, AMZN, ASML, AXP y 75 más: se usa el último precio guardado de esa rueda"
+ ]
 }
