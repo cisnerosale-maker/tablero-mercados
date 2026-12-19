@@ -1,6 +1,6 @@
 {
  "_nota": "Estimaciones de EPS (consenso) por empresa. 'real' = último ejercicio cerrado: EPS ajustado (base del consenso) y contable. 'est' = próximos 3 ejercicios: eps (ajustado, consenso) y eps_gaap (consenso contable). Carga inicial TIKR 26/11/2026; Yahoo actualiza cada semana los dos primeros años. SNY sin estimaciones en TIKR.",
- "actualizado": "2026-12-13T04:41+00:00",
+ "actualizado": "2026-12-19T17:12+00:00",
  "avisos": [
   "ADBE: cerró el ejercicio 2026-11 pero falta el EPS ajustado real comparable: actualizar desde TIKR"
  ],
@@ -21,19 +21,19 @@
    "est": [
     {
      "fin": "2027-01-31",
-     "eps": 9.6555,
+     "eps": 9.6492,
      "eps_gaap": 10.31,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 53,
      "yahoo_ok": true
     },
     {
      "fin": "2028-01-31",
-     "eps": 16.6517,
+     "eps": 16.6224,
      "eps_gaap": 16.41,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 56,
      "yahoo_ok": true
     },
@@ -62,19 +62,19 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 28.9936,
+     "eps": 28.9913,
      "eps_gaap": 29.01,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 56,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 33.73,
+     "eps": 33.7093,
      "eps_gaap": 33.74,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 57,
      "yahoo_ok": true
     },
@@ -107,14 +107,14 @@
      "eps_gaap": 19.54,
      "fuente": "TIKR",
      "fecha": "2026-11-26",
-     "yahoo_distinto": 19.535
+     "yahoo_distinto": 19.5336
     },
     {
      "fin": "2027-12-31",
-     "eps": 14.8878,
+     "eps": 14.8835,
      "eps_gaap": 14.9,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 53,
      "yahoo_ok": true
     },
@@ -146,7 +146,7 @@
      "eps": 12.3652,
      "eps_gaap": 12.36,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 20,
      "yahoo_ok": true
     },
@@ -155,7 +155,7 @@
      "eps": 13.5225,
      "eps_gaap": 13.48,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 19,
      "yahoo_ok": true
     },
@@ -184,20 +184,20 @@
    "est": [
     {
      "fin": "2027-09-30",
-     "eps": 15.0303,
+     "eps": 15.0298,
      "eps_gaap": 14.88,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 40,
      "yahoo_ok": true
     },
     {
      "fin": "2028-09-30",
-     "eps": 17.1486,
+     "eps": 17.1498,
      "eps_gaap": 17.01,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
-     "analistas": 34,
+     "fecha": "2026-12-19",
+     "analistas": 35,
      "yahoo_ok": true
     },
     {
@@ -225,19 +225,19 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 2.5646,
+     "eps": 2.5651,
      "eps_gaap": 2.59,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 37,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 4.3868,
+     "eps": 4.3899,
      "eps_gaap": 4.39,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 39,
      "yahoo_ok": true
     },
@@ -266,19 +266,19 @@
    "est": [
     {
      "fin": "2027-06-30",
-     "eps": 20.0841,
+     "eps": 20.0825,
      "eps_gaap": 19.92,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 33,
      "yahoo_ok": true
     },
     {
      "fin": "2028-06-30",
-     "eps": 24.2636,
+     "eps": 24.2758,
      "eps_gaap": 24.1,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 33,
      "yahoo_ok": true
     },
@@ -310,16 +310,16 @@
      "eps": 17.5043,
      "eps_gaap": 17.14,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 11,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 23.4153,
+     "eps": 23.4245,
      "eps_gaap": 23.12,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 13,
      "yahoo_ok": true
     },
@@ -348,19 +348,19 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 1.5065,
+     "eps": 1.5007,
      "eps_gaap": 1.31,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 24,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 1.7068,
+     "eps": 1.7014,
      "eps_gaap": 1.49,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 24,
      "yahoo_ok": true
     },
@@ -389,19 +389,19 @@
    "est": [
     {
      "fin": "2027-03-31",
-     "eps": 7.8485,
+     "eps": 7.8445,
      "eps_gaap": 7.85,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 23,
      "yahoo_ok": true
     },
     {
      "fin": "2028-03-31",
-     "eps": 8.1106,
+     "eps": 8.0958,
      "eps_gaap": 8.1,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 23,
      "yahoo_ok": true
     },
@@ -430,19 +430,19 @@
    "est": [
     {
      "fin": "2027-05-31",
-     "eps": 1.2528,
+     "eps": 1.223,
      "eps_gaap": 1.25,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
-     "analistas": 38,
+     "fecha": "2026-12-19",
+     "analistas": 39,
      "yahoo_ok": true
     },
     {
      "fin": "2028-05-31",
-     "eps": 1.3115,
+     "eps": 1.2612,
      "eps_gaap": 1.34,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 41,
      "yahoo_ok": true
     },
@@ -471,19 +471,19 @@
    "est": [
     {
      "fin": "2027-03-31",
-     "eps": 42.6782,
+     "eps": 42.5362,
      "eps_gaap": 51.54,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 29,
      "yahoo_ok": true
     },
     {
      "fin": "2028-03-31",
-     "eps": 60.5915,
+     "eps": 60.6153,
      "eps_gaap": 54.04,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 29,
      "yahoo_ok": true
     },
@@ -515,7 +515,7 @@
      "eps": 4.9241,
      "eps_gaap": 4.92,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 13,
      "yahoo_ok": true
     },
@@ -524,7 +524,7 @@
      "eps": 4.1696,
      "eps_gaap": 4.17,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 13,
      "yahoo_ok": true
     },
@@ -553,20 +553,20 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 8.398,
+     "eps": 8.396,
      "eps_gaap": 8.3,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
-     "analistas": 23,
+     "fecha": "2026-12-19",
+     "analistas": 24,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 8.5911,
+     "eps": 8.5547,
      "eps_gaap": 8.19,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
-     "analistas": 24,
+     "fecha": "2026-12-19",
+     "analistas": 25,
      "yahoo_ok": true
     },
     {
@@ -594,20 +594,20 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 10.7132,
+     "eps": 10.5941,
      "eps_gaap": 7.32,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 22,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 11.2904,
+     "eps": 11.2508,
      "eps_gaap": 10.01,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
-     "analistas": 21,
+     "fecha": "2026-12-19",
+     "analistas": 23,
      "yahoo_ok": true
     },
     {
@@ -639,14 +639,14 @@
      "eps_gaap": 12.8,
      "fuente": "TIKR",
      "fecha": "2026-11-26",
-     "yahoo_distinto": 12.7962
+     "yahoo_distinto": 12.7986
     },
     {
      "fin": "2027-12-31",
-     "eps": 10.6921,
+     "eps": 10.6962,
      "eps_gaap": 10.67,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 59,
      "yahoo_ok": true
     },
@@ -675,19 +675,19 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 8.0836,
+     "eps": 8.0849,
      "eps_gaap": 6.16,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 46,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 17.6388,
+     "eps": 17.6406,
      "eps_gaap": 15.37,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 49,
      "yahoo_ok": true
     },
@@ -716,20 +716,20 @@
    "est": [
     {
      "fin": "2027-08-31",
-     "eps": 175.0381,
+     "eps": 180.4536,
      "eps_gaap": 173.13,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
-     "analistas": 35,
+     "fecha": "2026-12-19",
+     "analistas": 29,
      "yahoo_ok": true
     },
     {
      "fin": "2028-08-31",
-     "eps": 203.5924,
+     "eps": 206.0443,
      "eps_gaap": 199.89,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
-     "analistas": 36,
+     "fecha": "2026-12-19",
+     "analistas": 38,
      "yahoo_ok": true
     },
     {
@@ -760,7 +760,7 @@
      "eps": 9.4339,
      "eps_gaap": 9.43,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 40,
      "yahoo_ok": true
     },
@@ -769,7 +769,7 @@
      "eps": 10.5986,
      "eps_gaap": 10.6,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 36,
      "yahoo_ok": true
     },
@@ -798,19 +798,19 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 41.3712,
+     "eps": 41.4584,
      "eps_gaap": 41.72,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 25,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 56.9816,
+     "eps": 57.0268,
      "eps_gaap": 57.5,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 27,
      "yahoo_ok": true
     },
@@ -848,19 +848,19 @@
     },
     {
      "fin": "2027-11-30",
-     "eps": 28.0325,
+     "eps": 28.0273,
      "eps_gaap": 21.43,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 38,
      "yahoo_ok": true
     },
     {
      "fin": "2028-11-30",
-     "eps": 30.8803,
+     "eps": 30.8057,
      "eps_gaap": 24.36,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 36,
      "yahoo_ok": true
     }
@@ -886,7 +886,7 @@
      "eps": 22.7256,
      "eps_gaap": 22.49,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 3,
      "yahoo_ok": true
     },
@@ -895,7 +895,7 @@
      "eps": 22.8166,
      "eps_gaap": 20.0,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 3,
      "yahoo_ok": true
     },
@@ -924,19 +924,19 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 8.2721,
+     "eps": 8.2658,
      "eps_gaap": 7.89,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 7,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 8.0648,
+     "eps": 7.9648,
      "eps_gaap": 7.7,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 7,
      "yahoo_ok": true
     },
@@ -968,16 +968,16 @@
      "eps": 5.8519,
      "eps_gaap": 2.12,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 20,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 6.1405,
+     "eps": 6.1376,
      "eps_gaap": 3.55,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 21,
      "yahoo_ok": true
     },
@@ -1009,7 +1009,7 @@
      "eps": 36.5889,
      "eps_gaap": 36.59,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 23,
      "yahoo_ok": true
     },
@@ -1018,7 +1018,7 @@
      "eps": 51.6287,
      "eps_gaap": 51.89,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 23,
      "yahoo_ok": true
     },
@@ -1047,19 +1047,19 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 11.4051,
+     "eps": 11.3824,
      "eps_gaap": 11.41,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 11,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 13.1554,
+     "eps": 13.1285,
      "eps_gaap": 12.95,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 13,
      "yahoo_ok": true
     },
@@ -1088,10 +1088,10 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 18.3962,
+     "eps": 18.3953,
      "eps_gaap": 18.39,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 23,
      "yahoo_ok": true
     },
@@ -1100,7 +1100,7 @@
      "eps": 20.1561,
      "eps_gaap": 20.17,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 25,
      "yahoo_ok": true
     },
@@ -1129,20 +1129,20 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 3.3489,
+     "eps": 3.3485,
      "eps_gaap": 3.42,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
-     "analistas": 26,
+     "fecha": "2026-12-19",
+     "analistas": 27,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 3.5326,
+     "eps": 3.5277,
      "eps_gaap": 3.52,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
-     "analistas": 26,
+     "fecha": "2026-12-19",
+     "analistas": 27,
      "yahoo_ok": true
     },
     {
@@ -1170,19 +1170,19 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 4.3713,
+     "eps": 4.3564,
      "eps_gaap": 2.82,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 19,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 5.0907,
+     "eps": 5.0802,
      "eps_gaap": 3.75,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 17,
      "yahoo_ok": true
     },
@@ -1211,19 +1211,19 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 16.7547,
+     "eps": 16.7531,
      "eps_gaap": 16.31,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 25,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 18.578,
+     "eps": 18.5756,
      "eps_gaap": 17.43,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 25,
      "yahoo_ok": true
     },
@@ -1252,19 +1252,19 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 20.0556,
+     "eps": 20.054,
      "eps_gaap": 19.63,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 41,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 23.1969,
+     "eps": 23.1877,
      "eps_gaap": 23.06,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 42,
      "yahoo_ok": true
     },
@@ -1296,16 +1296,16 @@
      "eps": 3.5846,
      "eps_gaap": 3.57,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 41,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 3.7576,
+     "eps": 3.7565,
      "eps_gaap": 3.76,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 46,
      "yahoo_ok": true
     },
@@ -1334,19 +1334,19 @@
    "est": [
     {
      "fin": "2027-06-30",
-     "eps": 6.9987,
+     "eps": 6.9964,
      "eps_gaap": 6.87,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 21,
      "yahoo_ok": true
     },
     {
      "fin": "2028-06-30",
-     "eps": 7.4417,
+     "eps": 7.4393,
      "eps_gaap": 7.38,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 20,
      "yahoo_ok": true
     },
@@ -1375,19 +1375,19 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 8.3455,
+     "eps": 8.3449,
      "eps_gaap": 7.24,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 17,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 9.008,
+     "eps": 9.0045,
      "eps_gaap": 8.43,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 17,
      "yahoo_ok": true
     },
@@ -1416,20 +1416,20 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 20.6075,
+     "eps": 20.7052,
      "eps_gaap": 19.42,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
-     "analistas": 27,
+     "fecha": "2026-12-19",
+     "analistas": 26,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 23.4588,
+     "eps": 23.646,
      "eps_gaap": 22.15,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
-     "analistas": 27,
+     "fecha": "2026-12-19",
+     "analistas": 25,
      "yahoo_ok": true
     },
     {
@@ -1457,20 +1457,20 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 1.7274,
+     "eps": 1.7258,
      "eps_gaap": 0.98,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
-     "analistas": 33,
+     "fecha": "2026-12-19",
+     "analistas": 34,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 2.165,
+     "eps": 2.1543,
      "eps_gaap": 1.45,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
-     "analistas": 33,
+     "fecha": "2026-12-19",
+     "analistas": 34,
      "yahoo_ok": true
     },
     {
@@ -1498,19 +1498,19 @@
    "est": [
     {
      "fin": "2027-10-31",
-     "eps": 19.4023,
+     "eps": 19.3817,
      "eps_gaap": 19.16,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 36,
      "yahoo_ok": true
     },
     {
      "fin": "2028-10-31",
-     "eps": 24.9367,
+     "eps": 24.7953,
      "eps_gaap": 24.7,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 30,
      "yahoo_ok": true
     },
@@ -1539,19 +1539,19 @@
    "est": [
     {
      "fin": "2027-09-30",
-     "eps": 7.6223,
+     "eps": 7.6237,
      "eps_gaap": 6.87,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 27,
      "yahoo_ok": true
     },
     {
      "fin": "2028-09-30",
-     "eps": 8.5807,
+     "eps": 8.5822,
      "eps_gaap": 7.67,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 26,
      "yahoo_ok": true
     },
@@ -1583,7 +1583,7 @@
      "eps": 22.9502,
      "eps_gaap": 20.57,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 31,
      "yahoo_ok": true
     },
@@ -1592,7 +1592,7 @@
      "eps": 25.9014,
      "eps_gaap": 23.42,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 30,
      "yahoo_ok": true
     },
@@ -1621,19 +1621,19 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 5.5838,
+     "eps": 5.5835,
      "eps_gaap": 5.07,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 45,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 5.9045,
+     "eps": 5.904,
      "eps_gaap": 5.72,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 45,
      "yahoo_ok": true
     },
@@ -1665,7 +1665,7 @@
      "eps": 0.8539,
      "eps_gaap": 0.85,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 17,
      "yahoo_ok": true
     },
@@ -1674,7 +1674,7 @@
      "eps": 1.0456,
      "eps_gaap": 1.06,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 17,
      "yahoo_ok": true
     },
@@ -1703,19 +1703,19 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 3.6733,
+     "eps": 3.5239,
      "eps_gaap": 4.6,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
-     "analistas": 3,
+     "fecha": "2026-12-19",
+     "analistas": 4,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 6.383,
+     "eps": 5.9734,
      "eps_gaap": 6.63,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 6,
      "yahoo_ok": true
     },
@@ -1782,11 +1782,11 @@
     "2023-12-31": 828.25,
     "2024-12-31": 1052.5,
     "2025-12-31": 1480.0,
-    "2026-12-31": 1655.0,
-    "2027-12-31": 1655.0,
-    "2028-12-31": 1655.0
+    "2026-12-31": 1650.0,
+    "2027-12-31": 1650.0,
+    "2028-12-31": 1650.0
    },
-   "tc_hoy": 1655.0
+   "tc_hoy": 1650.0
   },
   "VIST": {
    "moneda_tikr": "USD",
@@ -1804,19 +1804,19 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 189.4948,
+     "eps": 193.444,
      "eps_gaap": 187.74,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 4,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 215.3585,
+     "eps": 217.3855,
      "eps_gaap": 182.67,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 6,
      "yahoo_ok": true
     },
@@ -1848,7 +1848,7 @@
      "eps": 0.4603,
      "eps_gaap": 0.45,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 4,
      "yahoo_ok": true
     },
@@ -1857,7 +1857,7 @@
      "eps": 0.4661,
      "eps_gaap": 0.49,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 4,
      "yahoo_ok": true
     },
@@ -1890,7 +1890,7 @@
      "eps_gaap": 7.37,
      "fuente": "TIKR",
      "fecha": "2026-11-26",
-     "yahoo_distinto": 10990.16
+     "yahoo_distinto": 10038.799
     },
     {
      "fin": "2027-12-31",
@@ -1898,7 +1898,7 @@
      "eps_gaap": 9.74,
      "fuente": "TIKR",
      "fecha": "2026-11-26",
-     "yahoo_distinto": 15958.711
+     "yahoo_distinto": 13710.0625
     },
     {
      "fin": "2028-12-31",
@@ -1958,11 +1958,11 @@
     "2023-12-31": 828.25,
     "2024-12-31": 1052.5,
     "2025-12-31": 1480.0,
-    "2026-12-31": 1655.0,
-    "2027-12-31": 1655.0,
-    "2028-12-31": 1655.0
+    "2026-12-31": 1650.0,
+    "2027-12-31": 1650.0,
+    "2028-12-31": 1650.0
    },
-   "tc_hoy": 1655.0
+   "tc_hoy": 1650.0
   },
   "CB": {
    "moneda_tikr": "USD",
@@ -1980,19 +1980,19 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 29.1116,
+     "eps": 29.1095,
      "eps_gaap": 28.05,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 25,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 29.4625,
+     "eps": 29.4607,
      "eps_gaap": 29.29,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 25,
      "yahoo_ok": true
     },
@@ -2021,20 +2021,20 @@
    "est": [
     {
      "fin": "2027-01-31",
-     "eps": 17.2895,
+     "eps": 17.2911,
      "eps_gaap": 10.42,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
-     "analistas": 49,
+     "fecha": "2026-12-19",
+     "analistas": 50,
      "yahoo_ok": true
     },
     {
      "fin": "2028-01-31",
-     "eps": 16.0997,
+     "eps": 16.1033,
      "eps_gaap": 9.8,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
-     "analistas": 52,
+     "fecha": "2026-12-19",
+     "analistas": 53,
      "yahoo_ok": true
     },
     {
@@ -2062,11 +2062,11 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 8.86,
+     "eps": 7.8381,
      "eps_gaap": 8.76,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
-     "analistas": 2,
+     "fecha": "2026-12-19",
+     "analistas": 4,
      "yahoo_ok": true
     },
     {
@@ -2074,7 +2074,7 @@
      "eps": 5.9271,
      "eps_gaap": 7.37,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 5,
      "yahoo_ok": true
     },
@@ -2142,7 +2142,7 @@
      "eps": 2.78,
      "eps_gaap": 1.7,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 1,
      "yahoo_ok": true
     },
@@ -2151,7 +2151,7 @@
      "eps": 3.33,
      "eps_gaap": null,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 1,
      "yahoo_ok": true
     },
@@ -2180,20 +2180,20 @@
    "est": [
     {
      "fin": "2027-08-31",
-     "eps": 22.8283,
+     "eps": 22.8566,
      "eps_gaap": 22.84,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 33,
      "yahoo_ok": true
     },
     {
      "fin": "2028-08-31",
-     "eps": 25.0536,
+     "eps": 24.9476,
      "eps_gaap": 25.15,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
-     "analistas": 31,
+     "fecha": "2026-12-19",
+     "analistas": 33,
      "yahoo_ok": true
     },
     {
@@ -2221,20 +2221,20 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 12.9396,
+     "eps": 12.9446,
      "eps_gaap": 12.78,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
-     "analistas": 30,
+     "fecha": "2026-12-19",
+     "analistas": 32,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 13.6443,
+     "eps": 13.6273,
      "eps_gaap": 13.69,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
-     "analistas": 31,
+     "fecha": "2026-12-19",
+     "analistas": 33,
      "yahoo_ok": true
     },
     {
@@ -2262,19 +2262,19 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 17.9368,
+     "eps": 17.9174,
      "eps_gaap": 16.47,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 19,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 20.102,
+     "eps": 20.0799,
      "eps_gaap": 17.84,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 24,
      "yahoo_ok": true
     },
@@ -2303,19 +2303,19 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 23.8937,
+     "eps": 23.8701,
      "eps_gaap": 24.88,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 14,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 25.6727,
+     "eps": 25.6247,
      "eps_gaap": 25.53,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 15,
      "yahoo_ok": true
     },
@@ -2344,19 +2344,19 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 27.0231,
+     "eps": 27.0546,
      "eps_gaap": 26.6,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 26,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 32.1459,
+     "eps": 32.1402,
      "eps_gaap": 31.77,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 27,
      "yahoo_ok": true
     },
@@ -2385,19 +2385,19 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 13.1713,
+     "eps": 13.1863,
      "eps_gaap": 13.02,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 24,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 14.4587,
+     "eps": 14.452,
      "eps_gaap": 14.32,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 24,
      "yahoo_ok": true
     },
@@ -2426,20 +2426,20 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 13.6537,
+     "eps": 13.4928,
      "eps_gaap": 12.83,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
-     "analistas": 20,
+     "fecha": "2026-12-19",
+     "analistas": 22,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 12.298,
+     "eps": 12.1821,
      "eps_gaap": 12.81,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
-     "analistas": 24,
+     "fecha": "2026-12-19",
+     "analistas": 25,
      "yahoo_ok": true
     },
     {
@@ -2467,19 +2467,19 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 23.7406,
+     "eps": 23.7593,
      "eps_gaap": 23.55,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 10,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 23.1921,
+     "eps": 23.209,
      "eps_gaap": 24.84,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 11,
      "yahoo_ok": true
     },
@@ -2511,7 +2511,7 @@
      "eps": 0.8033,
      "eps_gaap": 0.78,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 4,
      "yahoo_ok": true
     },
@@ -2520,7 +2520,7 @@
      "eps": 0.8336,
      "eps_gaap": 0.82,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 4,
      "yahoo_ok": true
     },
@@ -2549,19 +2549,19 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 12.0137,
+     "eps": 12.1817,
      "eps_gaap": 10.94,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 5,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 11.8942,
+     "eps": 12.0854,
      "eps_gaap": 12.57,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 9,
      "yahoo_ok": true
     },
@@ -2590,20 +2590,20 @@
    "est": [
     {
      "fin": "2026-12-31",
-     "eps": 3.0487,
+     "eps": 3.0396,
      "eps_gaap": 1.54,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 23,
      "yahoo_ok": true
     },
     {
      "fin": "2027-12-31",
-     "eps": 2.9401,
+     "eps": 2.8549,
      "eps_gaap": 2.02,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
-     "analistas": 24,
+     "fecha": "2026-12-19",
+     "analistas": 23,
      "yahoo_ok": true
     },
     {
@@ -2631,19 +2631,19 @@
    "est": [
     {
      "fin": "2027-01-31",
-     "eps": 2.8881,
+     "eps": 2.8896,
      "eps_gaap": 2.86,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
-     "analistas": 41,
+     "fecha": "2026-12-19",
+     "analistas": 42,
      "yahoo_ok": true
     },
     {
      "fin": "2028-01-31",
-     "eps": 3.2267,
+     "eps": 3.2271,
      "eps_gaap": 3.2,
      "fuente": "Yahoo",
-     "fecha": "2026-12-13",
+     "fecha": "2026-12-19",
      "analistas": 43,
      "yahoo_ok": true
     },
