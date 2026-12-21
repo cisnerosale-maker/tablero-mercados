@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-21T18:51-03:00",
+ "actualizado": "2026-12-21T19:41-03:00",
  "fund_actualizado": "2026-12-21T15:43-03:00",
  "dolar": {
   "mep": 1672.6,
@@ -664,10 +664,10 @@
    "ant": 1.104736,
    "p30": null,
    "f30": null,
-   "panio": 1.060521,
+   "panio": 1.06103,
    "fanio": "2025-12-31",
    "fuente": "argentinadatos.com (CAFCI)",
-   "anio_por_ytd": 4.18
+   "anio_por_ytd": 4.13
   },
   "FC:PRPEDOB": {
    "moneda": "USD",
@@ -677,10 +677,10 @@
    "ant": 1.681537,
    "p30": null,
    "f30": null,
-   "panio": 1.690464,
+   "panio": 1.6781,
    "fanio": "2025-12-31",
    "fuente": "argentinadatos.com (CAFCI)",
-   "anio_por_ytd": -0.92
+   "anio_por_ytd": -0.19
   }
  },
  "fundamentos": {
