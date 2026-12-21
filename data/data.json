@@ -1,16 +1,16 @@
 {
- "actualizado": "2026-12-21T19:02-03:00",
+ "actualizado": "2026-12-21T19:12-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
    "unidad": "US$/lb",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 5.495,
+   "valor": 5.501,
    "anterior": 5.383,
-   "var_pct": 2.08,
+   "var_pct": 2.19,
    "mm50": 5.979,
    "mm200": 6.184,
-   "prom_anio": 6.126,
+   "prom_anio": 6.127,
    "max52": 6.804,
    "min52": 5.222,
    "fecha": "2026-12-21",
@@ -134,16 +134,16 @@
     5.222,
     5.411,
     5.383,
-    5.495
+    5.501
    ]
   },
   "oro": {
    "nombre": "Oro",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 3635.0,
+   "valor": 3635.8,
    "anterior": 3677.9,
-   "var_pct": -1.17,
+   "var_pct": -1.14,
    "mm50": 3881.9,
    "mm200": 4303.9,
    "prom_anio": 4414.2,
@@ -270,16 +270,16 @@
     3638.8,
     3734.6,
     3677.9,
-    3635.0
+    3635.8
    ]
   },
   "plata": {
    "nombre": "Plata",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 42.26,
+   "valor": 42.28,
    "anterior": 42.75,
-   "var_pct": -1.13,
+   "var_pct": -1.09,
    "mm50": 48.66,
    "mm200": 63.58,
    "prom_anio": 67.61,
@@ -406,16 +406,16 @@
     41.38,
     43.32,
     42.75,
-    42.26
+    42.28
    ]
   },
   "brent": {
    "nombre": "Petróleo Brent",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 88.76,
+   "valor": 88.72,
    "anterior": 90.02,
-   "var_pct": -1.4,
+   "var_pct": -1.44,
    "mm50": 98.16,
    "mm200": 96.31,
    "prom_anio": 91.37,
@@ -542,16 +542,16 @@
     86.18,
     89.66,
     90.02,
-    88.76
+    88.72
    ]
   },
   "wti": {
    "nombre": "Petróleo WTI",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 81.83,
+   "valor": 81.8,
    "anterior": 81.25,
-   "var_pct": 0.71,
+   "var_pct": 0.68,
    "mm50": 89.06,
    "mm200": 89.64,
    "prom_anio": 85.05,
@@ -678,7 +678,7 @@
     78.34,
     81.51,
     81.25,
-    81.83
+    81.8
    ]
   },
   "soja": {
@@ -1992,7 +1992,7 @@
    "nombre": "Índice dólar (DXY)",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 106.19,
+   "valor": 106.18,
    "anterior": 106.29,
    "var_pct": -0.1,
    "mm50": 103.46,
@@ -2121,7 +2121,7 @@
     106.62,
     106.05,
     106.29,
-    106.19
+    106.18
    ]
   },
   "ust10": {
