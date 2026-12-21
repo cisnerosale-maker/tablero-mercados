@@ -1,16 +1,16 @@
 {
- "actualizado": "2026-12-21T19:12-03:00",
+ "actualizado": "2026-12-21T19:55-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
    "unidad": "US$/lb",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 5.501,
+   "valor": 5.498,
    "anterior": 5.383,
-   "var_pct": 2.19,
+   "var_pct": 2.15,
    "mm50": 5.979,
    "mm200": 6.184,
-   "prom_anio": 6.127,
+   "prom_anio": 6.126,
    "max52": 6.804,
    "min52": 5.222,
    "fecha": "2026-12-21",
@@ -134,16 +134,16 @@
     5.222,
     5.411,
     5.383,
-    5.501
+    5.498
    ]
   },
   "oro": {
    "nombre": "Oro",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 3635.8,
+   "valor": 3634.6,
    "anterior": 3677.9,
-   "var_pct": -1.14,
+   "var_pct": -1.18,
    "mm50": 3881.9,
    "mm200": 4303.9,
    "prom_anio": 4414.2,
@@ -270,7 +270,7 @@
     3638.8,
     3734.6,
     3677.9,
-    3635.8
+    3634.6
    ]
   },
   "plata": {
@@ -279,7 +279,7 @@
    "fuente": "Yahoo Finance (demora ~15 min)",
    "valor": 42.28,
    "anterior": 42.75,
-   "var_pct": -1.09,
+   "var_pct": -1.08,
    "mm50": 48.66,
    "mm200": 63.58,
    "prom_anio": 67.61,
@@ -413,9 +413,9 @@
    "nombre": "Petróleo Brent",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 88.72,
+   "valor": 88.73,
    "anterior": 90.02,
-   "var_pct": -1.44,
+   "var_pct": -1.43,
    "mm50": 98.16,
    "mm200": 96.31,
    "prom_anio": 91.37,
@@ -542,16 +542,16 @@
     86.18,
     89.66,
     90.02,
-    88.72
+    88.73
    ]
   },
   "wti": {
    "nombre": "Petróleo WTI",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 81.8,
+   "valor": 81.81,
    "anterior": 81.25,
-   "var_pct": 0.68,
+   "var_pct": 0.69,
    "mm50": 89.06,
    "mm200": 89.64,
    "prom_anio": 85.05,
@@ -678,7 +678,7 @@
     78.34,
     81.51,
     81.25,
-    81.8
+    81.81
    ]
   },
   "soja": {
@@ -1992,9 +1992,9 @@
    "nombre": "Índice dólar (DXY)",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 106.18,
+   "valor": 106.13,
    "anterior": 106.29,
-   "var_pct": -0.1,
+   "var_pct": -0.15,
    "mm50": 103.46,
    "mm200": 100.74,
    "prom_anio": 100.24,
@@ -2121,7 +2121,7 @@
     106.62,
     106.05,
     106.29,
-    106.18
+    106.13
    ]
   },
   "ust10": {
@@ -2401,11 +2401,11 @@
    "nombre": "Peso chileno",
    "unidad": "CLP por US$",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 1005.13,
+   "valor": 1004.43,
    "anterior": 1012.5,
-   "var_pct": -0.73,
-   "mm50": 998.52,
-   "mm200": 939.37,
+   "var_pct": -0.8,
+   "mm50": 998.51,
+   "mm200": 939.36,
    "prom_anio": 926.75,
    "max52": 1040.67,
    "min52": 852.37,
@@ -2530,9 +2530,9 @@
     997.39,
     1014.73,
     1012.5,
-    1005.13
+    1004.43
    ],
-   "en_pesos": 1.6197
+   "en_pesos": 1.6208
   },
   "eurusd": {
    "nombre": "Euro",
