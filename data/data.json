@@ -1,14 +1,14 @@
 {
- "actualizado": "2026-12-21T17:47-03:00",
+ "actualizado": "2026-12-21T18:14-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
    "unidad": "US$/lb",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 5.485,
+   "valor": 5.493,
    "anterior": 5.383,
-   "var_pct": 1.9,
-   "mm50": 5.978,
+   "var_pct": 2.04,
+   "mm50": 5.979,
    "mm200": 6.184,
    "prom_anio": 6.126,
    "max52": 6.804,
@@ -134,17 +134,17 @@
     5.222,
     5.411,
     5.383,
-    5.485
+    5.493
    ]
   },
   "oro": {
    "nombre": "Oro",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 3632.0,
+   "valor": 3634.5,
    "anterior": 3677.9,
-   "var_pct": -1.25,
-   "mm50": 3881.8,
+   "var_pct": -1.18,
+   "mm50": 3881.9,
    "mm200": 4303.9,
    "prom_anio": 4414.2,
    "max52": 5318.4,
@@ -270,16 +270,16 @@
     3638.8,
     3734.6,
     3677.9,
-    3632.0
+    3634.5
    ]
   },
   "plata": {
    "nombre": "Plata",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 42.19,
+   "valor": 42.22,
    "anterior": 42.75,
-   "var_pct": -1.31,
+   "var_pct": -1.23,
    "mm50": 48.66,
    "mm200": 63.58,
    "prom_anio": 67.61,
@@ -406,7 +406,7 @@
     41.38,
     43.32,
     42.75,
-    42.19
+    42.22
    ]
   },
   "brent": {
@@ -549,9 +549,9 @@
    "nombre": "Petróleo WTI",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 81.67,
+   "valor": 81.74,
    "anterior": 81.25,
-   "var_pct": 0.52,
+   "var_pct": 0.6,
    "mm50": 89.06,
    "mm200": 89.64,
    "prom_anio": 85.05,
@@ -678,7 +678,7 @@
     78.34,
     81.51,
     81.25,
-    81.67
+    81.74
    ]
   },
   "soja": {
@@ -1117,12 +1117,12 @@
    "nombre": "S&P 500",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 7345.36,
+   "valor": 7349.16,
    "anterior": 7301.33,
-   "var_pct": 0.6,
-   "mm50": 7429.7,
-   "mm200": 7382.44,
-   "prom_anio": 7295.87,
+   "var_pct": 0.66,
+   "mm50": 7429.77,
+   "mm200": 7382.46,
+   "prom_anio": 7295.88,
    "max52": 7818.93,
    "min52": 6343.72,
    "fecha": "2026-12-21",
@@ -1246,19 +1246,19 @@
     6974.08,
     7196.6,
     7301.33,
-    7345.36
+    7349.16
    ]
   },
   "nasdaq": {
    "nombre": "Nasdaq Composite",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 24975.84,
+   "valor": 25017.28,
    "anterior": 24888.18,
-   "var_pct": 0.35,
-   "mm50": 24980.19,
-   "mm200": 25285.31,
-   "prom_anio": 24900.21,
+   "var_pct": 0.52,
+   "mm50": 24981.02,
+   "mm200": 25285.52,
+   "prom_anio": 24900.38,
    "max52": 27599.79,
    "min52": 20794.64,
    "fecha": "2026-12-21",
@@ -1382,19 +1382,19 @@
     23448.5,
     24420.18,
     24888.18,
-    24975.84
+    25017.28
    ]
   },
   "dji": {
    "nombre": "Dow Jones",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 49822.28,
+   "valor": 49799.83,
    "anterior": 49574.63,
-   "var_pct": 0.5,
-   "mm50": 51051.84,
-   "mm200": 50840.27,
-   "prom_anio": 50545.69,
+   "var_pct": 0.45,
+   "mm50": 51051.39,
+   "mm200": 50840.16,
+   "prom_anio": 50545.6,
    "max52": 54349.12,
    "min52": 45166.64,
    "fecha": "2026-12-21",
@@ -1518,19 +1518,19 @@
     47916.42,
     48973.79,
     49574.63,
-    49822.28
+    49799.83
    ]
   },
   "merval": {
    "nombre": "Merval",
    "unidad": "puntos (MSCI, base 100.000)",
    "fuente": "Rava (MSCI Merval) + historia S&P reescalada",
-   "valor": 95478.0,
+   "valor": 95312.0,
    "anterior": 93080.0,
-   "var_pct": 2.58,
+   "var_pct": 2.4,
    "mm50": null,
    "mm200": null,
-   "prom_anio": 88315.0,
+   "prom_anio": 88311.0,
    "max52": 102278.0,
    "min52": 81146.0,
    "fecha": "2026-12-21",
@@ -1577,19 +1577,19 @@
     87880.0,
     91019.0,
     93080.0,
-    95478.0
+    95312.0
    ]
   },
   "bovespa": {
    "nombre": "Ibovespa",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 167320.0,
+   "valor": 167535.0,
    "anterior": 165061.0,
-   "var_pct": 1.37,
-   "mm50": 177324.0,
-   "mm200": 179211.0,
-   "prom_anio": 179050.0,
+   "var_pct": 1.5,
+   "mm50": 177328.0,
+   "mm200": 179212.0,
+   "prom_anio": 179051.0,
    "max52": 209067.0,
    "min52": 157327.0,
    "fecha": "2026-12-21",
@@ -1713,16 +1713,16 @@
     163610.0,
     165026.0,
     165061.0,
-    167320.0
+    167535.0
    ]
   },
   "ipsa": {
    "nombre": "Chile: ETF ECH (en US$)",
    "unidad": "US$",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 34.73,
+   "valor": 34.69,
    "anterior": 34.6,
-   "var_pct": 0.38,
+   "var_pct": 0.27,
    "mm50": 35.43,
    "mm200": 39.04,
    "prom_anio": 39.93,
@@ -1849,16 +1849,16 @@
     34.79,
     34.96,
     34.6,
-    34.73
+    34.69
    ]
   },
   "vix": {
    "nombre": "VIX",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 16.95,
+   "valor": 16.91,
    "anterior": 17.39,
-   "var_pct": -2.53,
+   "var_pct": -2.76,
    "mm50": 21.38,
    "mm200": 18.8,
    "prom_anio": 18.79,
@@ -1985,7 +1985,7 @@
     23.77,
     20.38,
     17.39,
-    16.95
+    16.91
    ]
   },
   "dxy": {
@@ -1994,7 +1994,7 @@
    "fuente": "Yahoo Finance (demora ~15 min)",
    "valor": 106.2,
    "anterior": 106.29,
-   "var_pct": -0.08,
+   "var_pct": -0.09,
    "mm50": 103.46,
    "mm200": 100.74,
    "prom_anio": 100.24,
@@ -2401,9 +2401,9 @@
    "nombre": "Peso chileno",
    "unidad": "CLP por US$",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 1004.55,
+   "valor": 1004.43,
    "anterior": 1012.5,
-   "var_pct": -0.79,
+   "var_pct": -0.8,
    "mm50": 998.51,
    "mm200": 939.36,
    "prom_anio": 926.75,
@@ -2530,9 +2530,9 @@
     997.39,
     1014.73,
     1012.5,
-    1004.55
+    1004.43
    ],
-   "en_pesos": 1.6206
+   "en_pesos": 1.6208
   },
   "eurusd": {
    "nombre": "Euro",
@@ -2807,7 +2807,7 @@
     1655.0
    ],
    "compra": 1605.0,
-   "actualizado": "2026-12-21T17:05:00.000Z"
+   "actualizado": "2026-12-21T18:05:00.000Z"
   },
   "mep": {
    "nombre": "Dólar MEP",
@@ -2945,7 +2945,7 @@
     1672.6
    ],
    "compra": 1657.3,
-   "actualizado": "2026-12-21T20:05:00.000Z"
+   "actualizado": "2026-12-21T21:05:00.000Z"
   },
   "ccl": {
    "nombre": "Dólar CCL",
@@ -3083,7 +3083,7 @@
     1762.4
    ],
    "compra": 1757.6,
-   "actualizado": "2026-12-21T20:05:00.000Z"
+   "actualizado": "2026-12-21T21:05:00.000Z"
   },
   "mayorista": {
    "nombre": "Dólar mayorista",
@@ -4281,9 +4281,9 @@
    "nombre": "Merval en dólares",
    "unidad": "puntos US$ (CCL)",
    "fuente": "Cálculo propio: Merval / CCL",
-   "valor": 54.17,
+   "valor": 54.08,
    "anterior": 53.24,
-   "var_pct": 1.75,
+   "var_pct": 1.57,
    "mm50": null,
    "mm200": null,
    "prom_anio": 51.69,
@@ -4333,13 +4333,14 @@
     50.31,
     52.06,
     53.24,
-    54.18
+    54.08
    ]
   }
  },
  "errores": [
   "IPSA: Yahoo no tiene el índice actualizado con ningún código conocido; se muestra el ETF ECH (en US$)",
   "Yahoo no trajo la rueda del 15/12 para merval: se usa el último precio guardado de esa rueda",
-  "Peso chileno (mindicador): HTTPSConnectionPool(host='mindicador.cl', port=443): Read timed out. (read timeout=60); se usa Yahoo"
+  "Peso chileno (mindicador): HTTPSConnectionPool(host='mindicador.cl', port=443): Read timed out. (read timeout=60); se usa Yahoo",
+  "TPM Chile (mindicador): 500 Server Error: Internal Server Error for url: https://mindicador.cl/api/tpm/2025; se usa el BIS"
  ]
 }
