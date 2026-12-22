@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-21T20:51-03:00",
+ "actualizado": "2026-12-22T00:21-03:00",
  "fuente": "Yahoo Finance",
  "tickers": {
   "AAPL": {
@@ -10,15 +10,15 @@
    "dist_ma200": 9.9,
    "max52": 358.54,
    "min52": 246.63,
-   "pe_ltm": 37.0,
-   "pe_ntm": 32.3,
-   "ev_ebitda": 28.84,
-   "pvl": 44.28,
+   "pe_ltm": 37.05,
+   "pe_ntm": 32.35,
+   "ev_ebitda": 29.2,
+   "pvl": 44.34,
    "nombre": "Apple Inc.",
    "moneda": "USD",
    "prox_balance": "2026-11-02",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "ADBE": {
    "precio": 202.61,
@@ -37,15 +37,15 @@
    "dist_ma200": 21.1,
    "max52": 321.89,
    "min52": 188.79,
-   "pe_ltm": 26.93,
-   "pe_ntm": 22.8,
-   "ev_ebitda": 19.1,
-   "pvl": 23.95,
+   "pe_ltm": 26.88,
+   "pe_ntm": 22.76,
+   "ev_ebitda": 18.9,
+   "pvl": 23.91,
    "nombre": "Automatic Data Processing, Inc.",
    "moneda": "USD",
    "prox_balance": "2027-01-27",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "AMAT": {
    "precio": 317.75,
@@ -55,15 +55,15 @@
    "dist_ma200": -28.4,
    "max52": 723.0,
    "min52": 256.41,
-   "pe_ltm": 24.64,
-   "pe_ntm": 12.61,
-   "ev_ebitda": 21.51,
-   "pvl": 9.46,
+   "pe_ltm": 25.04,
+   "pe_ntm": 12.81,
+   "ev_ebitda": 20.81,
+   "pvl": 9.62,
    "nombre": "Applied Materials, Inc.",
    "moneda": "USD",
    "prox_balance": "2026-11-12",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "AMD": {
    "precio": 504.94,
@@ -91,15 +91,15 @@
    "dist_ma200": -11.5,
    "max52": 1989.44,
    "min52": 1056.02,
-   "pe_ltm": 34.44,
-   "pe_ntm": 21.8,
-   "ev_ebitda": 1886.08,
-   "pvl": 1198.2,
+   "pe_ltm": 34.76,
+   "pe_ntm": 22.0,
+   "ev_ebitda": 1852.05,
+   "pvl": 1209.46,
    "nombre": "ASML Holding N.V. - New York Re",
    "moneda": "USD",
    "prox_balance": "2027-01-27",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "AXP": {
    "precio": 299.53,
@@ -127,15 +127,15 @@
    "dist_ma200": -13.5,
    "max52": 64.81,
    "min52": 44.21,
-   "pe_ltm": 11.11,
-   "pe_ntm": 9.11,
+   "pe_ltm": 11.01,
+   "pe_ntm": 9.1,
    "ev_ebitda": null,
-   "pvl": 1.2,
+   "pvl": 1.19,
    "nombre": "Bank of America Corporation",
    "moneda": "USD",
    "prox_balance": "2027-01-15",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "BBD": {
    "precio": 2.51,
@@ -154,15 +154,15 @@
    "dist_ma200": -12.0,
    "max52": 219.68,
    "min52": 144.91,
-   "pe_ltm": 15.99,
-   "pe_ntm": 12.46,
-   "ev_ebitda": 12.1,
-   "pvl": -10.92,
+   "pe_ltm": 15.87,
+   "pe_ntm": 12.37,
+   "ev_ebitda": 11.95,
+   "pvl": -10.84,
    "nombre": "Booking Holdings Inc. Common St",
    "moneda": "USD",
    "prox_balance": "2026-11-03",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "BMA": {
    "precio": 61.03,
@@ -181,15 +181,15 @@
    "dist_ma200": 0.1,
    "max52": 49.17,
    "min52": 35.95,
-   "pe_ltm": 41.44,
-   "pe_ntm": 12.44,
+   "pe_ltm": 41.37,
+   "pe_ntm": 11.57,
    "ev_ebitda": 14.89,
-   "pvl": 2.15,
+   "pvl": 2.16,
    "nombre": "Brookfield Corporation Ltd.",
    "moneda": "USD",
    "prox_balance": "2026-11-12",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "BRK.B": {
    "precio": 577.74,
@@ -208,7 +208,7 @@
    "dist_ma200": -12.7,
    "max52": 145.67,
    "min52": 104.29,
-   "pe_ltm": 10.56,
+   "pe_ltm": 10.55,
    "pe_ntm": 8.42,
    "ev_ebitda": null,
    "pvl": 0.96,
@@ -216,7 +216,7 @@
    "moneda": "USD",
    "prox_balance": "2027-01-14",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "CAT": {
    "precio": 581.44,
@@ -226,15 +226,15 @@
    "dist_ma200": -26.0,
    "max52": 1064.9,
    "min52": 510.45,
-   "pe_ltm": 22.62,
-   "pe_ntm": 17.96,
-   "ev_ebitda": 17.67,
-   "pvl": 12.31,
+   "pe_ltm": 22.35,
+   "pe_ntm": 18.06,
+   "ev_ebitda": 17.95,
+   "pvl": 12.38,
    "nombre": "Caterpillar, Inc.",
    "moneda": "USD",
    "prox_balance": "2027-02-02",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "CB": {
    "precio": 355.37,
@@ -244,15 +244,15 @@
    "dist_ma200": 3.8,
    "max52": 381.28,
    "min52": 299.98,
-   "pe_ltm": 12.32,
-   "pe_ntm": 11.99,
-   "ev_ebitda": 11.28,
-   "pvl": 1.85,
+   "pe_ltm": 12.46,
+   "pe_ntm": 12.06,
+   "ev_ebitda": 11.3,
+   "pvl": 1.86,
    "nombre": "Chubb Limited",
    "moneda": "USD",
    "prox_balance": "2026-10-20",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "CBRS": {
    "precio": 141.38,
@@ -261,14 +261,14 @@
    "max52": 311.07,
    "min52": 81.71,
    "pe_ltm": null,
-   "pe_ntm": 74.25,
-   "ev_ebitda": -43.43,
-   "pvl": 3.67,
+   "pe_ntm": 75.42,
+   "ev_ebitda": -43.01,
+   "pvl": 3.74,
    "nombre": "Cerebras Systems Inc.",
    "moneda": "USD",
    "prox_balance": "2026-11-12",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "COF": {
    "precio": 170.37,
@@ -278,15 +278,15 @@
    "dist_ma200": -13.1,
    "max52": 257.94,
    "min52": 163.51,
-   "pe_ltm": 10.48,
-   "pe_ntm": 7.17,
+   "pe_ltm": 10.44,
+   "pe_ntm": 7.15,
    "ev_ebitda": null,
-   "pvl": 0.98,
+   "pvl": 0.97,
    "nombre": "Capital One Financial Corporati",
    "moneda": "USD",
    "prox_balance": "2027-01-26",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "COST": {
    "precio": 1030.56,
@@ -296,15 +296,15 @@
    "dist_ma200": 4.5,
    "max52": 1113.74,
    "min52": 850.0,
-   "pe_ltm": 47.02,
+   "pe_ltm": 46.05,
    "pe_ntm": 41.12,
-   "ev_ebitda": 31.02,
-   "pvl": 19.17,
+   "ev_ebitda": 30.7,
+   "pvl": 19.16,
    "nombre": "Costco Wholesale Corporation",
    "moneda": "USD",
    "prox_balance": "2027-03-04",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "CRESY": {
    "precio": 8.5,
@@ -323,15 +323,15 @@
    "dist_ma200": -12.0,
    "max52": 131.38,
    "min52": 79.2,
-   "pe_ltm": 16.37,
-   "pe_ntm": 15.01,
-   "ev_ebitda": 9.66,
-   "pvl": 2.31,
+   "pe_ltm": 16.41,
+   "pe_ntm": 15.04,
+   "ev_ebitda": 9.77,
+   "pvl": 2.32,
    "nombre": "CRH PLC",
    "moneda": "USD",
    "prox_balance": "2026-10-29",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "CRM": {
    "precio": 155.35,
@@ -341,15 +341,15 @@
    "dist_ma200": -20.9,
    "max52": 266.23,
    "min52": 150.12,
-   "pe_ltm": 13.86,
-   "pe_ntm": 9.66,
-   "ev_ebitda": 12.25,
+   "pe_ltm": 13.85,
+   "pe_ntm": 9.65,
+   "ev_ebitda": 12.11,
    "pvl": 3.02,
    "nombre": "Salesforce, Inc.",
    "moneda": "USD",
    "prox_balance": "2026-12-02",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "CVNA": {
    "precio": 81.05,
@@ -359,15 +359,15 @@
    "dist_ma200": 18.3,
    "max52": 95.69,
    "min52": 56.26,
-   "pe_ltm": 38.05,
-   "pe_ntm": 37.84,
-   "ev_ebitda": 22.82,
+   "pe_ltm": 37.87,
+   "pe_ntm": 37.7,
+   "ev_ebitda": 23.2,
    "pvl": 13.44,
    "nombre": "Carvana Co.",
    "moneda": "USD",
    "prox_balance": "2026-10-28",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "DECK": {
    "precio": 75.68,
@@ -377,15 +377,15 @@
    "dist_ma200": -19.6,
    "max52": 120.94,
    "min52": 73.0,
-   "pe_ltm": 9.94,
-   "pe_ntm": 9.35,
+   "pe_ltm": 10.02,
+   "pe_ntm": 9.27,
    "ev_ebitda": 6.79,
-   "pvl": 4.4,
+   "pvl": 4.36,
    "nombre": "Deckers Outdoor Corporation",
    "moneda": "USD",
    "prox_balance": "2026-10-22",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "DHR": {
    "precio": 238.5,
@@ -395,15 +395,15 @@
    "dist_ma200": 17.4,
    "max52": 242.05,
    "min52": 161.91,
-   "pe_ltm": 39.56,
-   "pe_ntm": 25.52,
-   "ev_ebitda": 22.55,
-   "pvl": 3.12,
+   "pe_ltm": 39.68,
+   "pe_ntm": 25.6,
+   "ev_ebitda": 23.0,
+   "pvl": 3.13,
    "nombre": "Danaher Corporation",
    "moneda": "USD",
    "prox_balance": "2026-10-21",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "DIS": {
    "precio": 130.73,
@@ -414,14 +414,14 @@
    "max52": 133.17,
    "min52": 92.42,
    "pe_ltm": 22.74,
-   "pe_ntm": 15.23,
-   "ev_ebitda": 11.92,
+   "pe_ntm": 15.24,
+   "ev_ebitda": 12.04,
    "pvl": 2.03,
    "nombre": "Walt Disney Company (The)",
    "moneda": "USD",
    "prox_balance": "2026-11-17",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "EQX": {
    "precio": 9.39,
@@ -431,15 +431,15 @@
    "dist_ma200": -19.5,
    "max52": 18.76,
    "min52": 8.39,
-   "pe_ltm": 22.43,
-   "pe_ntm": 7.14,
-   "ev_ebitda": 5.97,
+   "pe_ltm": 21.84,
+   "pe_ntm": 7.11,
+   "ev_ebitda": 6.05,
    "pvl": 1.1,
    "nombre": "Equinox Gold Corp.",
    "moneda": "USD",
    "prox_balance": "2026-11-09",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "FDS": {
    "precio": 302.8,
@@ -449,15 +449,15 @@
    "dist_ma200": 13.8,
    "max52": 343.74,
    "min52": 190.06,
-   "pe_ltm": 19.51,
-   "pe_ntm": 14.04,
-   "ev_ebitda": 12.86,
-   "pvl": 5.21,
+   "pe_ltm": 20.78,
+   "pe_ntm": 13.93,
+   "ev_ebitda": 12.83,
+   "pvl": 5.33,
    "nombre": "FactSet Research Systems Inc.",
    "moneda": "USD",
    "prox_balance": "2026-12-17",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "FICO": {
    "precio": 614.04,
@@ -467,15 +467,15 @@
    "dist_ma200": -38.1,
    "max52": 1771.69,
    "min52": 592.47,
-   "pe_ltm": 16.88,
-   "pe_ntm": 12.03,
-   "ev_ebitda": 14.21,
-   "pvl": -3.38,
+   "pe_ltm": 16.91,
+   "pe_ntm": 12.05,
+   "ev_ebitda": 13.9,
+   "pvl": -3.39,
    "nombre": "Fair Isaac Corporation",
    "moneda": "USD",
    "prox_balance": "2026-11-04",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "FINV": {
    "precio": 3.04,
@@ -503,15 +503,15 @@
    "dist_ma200": 1.0,
    "max52": 70.36,
    "min52": 27.73,
-   "pe_ltm": 18.42,
+   "pe_ltm": 18.4,
    "pe_ntm": 6.6,
-   "ev_ebitda": 5.84,
+   "ev_ebitda": 5.9,
    "pvl": 0.81,
    "nombre": "Globant S.A.",
    "moneda": "USD",
    "prox_balance": "2026-11-19",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "GOOGL": {
    "precio": 290.16,
@@ -530,15 +530,15 @@
    "dist_ma200": -9.6,
    "max52": 407.56,
    "min52": 224.85,
-   "pe_ltm": 8.14,
-   "pe_ntm": 6.79,
-   "ev_ebitda": 8.37,
-   "pvl": 1.0,
+   "pe_ltm": 8.22,
+   "pe_ntm": 6.85,
+   "ev_ebitda": 8.43,
+   "pvl": 1.01,
    "nombre": "Group 1 Automotive, Inc.",
    "moneda": "USD",
    "prox_balance": "2026-10-28",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "HCC": {
    "precio": 85.98,
@@ -548,15 +548,15 @@
    "dist_ma200": -3.2,
    "max52": 110.28,
    "min52": 76.56,
-   "pe_ltm": 19.65,
-   "pe_ntm": 11.11,
-   "ev_ebitda": 8.43,
-   "pvl": 1.95,
+   "pe_ltm": 18.86,
+   "pe_ntm": 11.1,
+   "ev_ebitda": 8.67,
+   "pvl": 1.94,
    "nombre": "Warrior Met Coal, Inc.",
    "moneda": "USD",
    "prox_balance": "2026-11-04",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "IBKR": {
    "precio": 83.03,
@@ -566,15 +566,15 @@
    "dist_ma200": -0.7,
    "max52": 98.19,
    "min52": 63.69,
-   "pe_ltm": 31.43,
-   "pe_ntm": 25.59,
+   "pe_ltm": 31.21,
+   "pe_ntm": 25.41,
    "ev_ebitda": null,
-   "pvl": 6.1,
+   "pvl": 6.05,
    "nombre": "Interactive Brokers Group, Inc.",
    "moneda": "USD",
    "prox_balance": "2026-10-15",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "INTU": {
    "precio": 276.47,
@@ -584,15 +584,15 @@
    "dist_ma200": -17.2,
    "max52": 676.55,
    "min52": 255.07,
-   "pe_ltm": 15.58,
-   "pe_ntm": 10.71,
-   "ev_ebitda": 10.52,
-   "pvl": 4.02,
+   "pe_ltm": 15.74,
+   "pe_ntm": 10.67,
+   "ev_ebitda": 10.47,
+   "pvl": 4.01,
    "nombre": "Intuit Inc.",
    "moneda": "USD",
    "prox_balance": "2026-11-19",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "IRS": {
    "precio": 11.72,
@@ -611,15 +611,15 @@
    "dist_ma200": -14.7,
    "max52": 10.16,
    "min52": 6.47,
-   "pe_ltm": 8.48,
-   "pe_ntm": 8.24,
+   "pe_ltm": 8.51,
+   "pe_ntm": 8.27,
    "ev_ebitda": null,
    "pvl": 1.66,
    "nombre": "Itau Unibanco Banco Holding SA",
    "moneda": "USD",
    "prox_balance": "2027-02-03",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "JNJ": {
    "precio": 254.43,
@@ -629,15 +629,15 @@
    "dist_ma200": 0.6,
    "max52": 285.75,
    "min52": 204.31,
-   "pe_ltm": 38.3,
-   "pe_ntm": 22.54,
-   "ev_ebitda": 18.52,
-   "pvl": 7.49,
+   "pe_ltm": 38.43,
+   "pe_ntm": 22.61,
+   "ev_ebitda": 18.55,
+   "pvl": 7.51,
    "nombre": "Johnson & Johnson",
    "moneda": "USD",
    "prox_balance": "2027-01-26",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "JPM": {
    "precio": 305.93,
@@ -648,14 +648,14 @@
    "max52": 365.18,
    "min52": 282.84,
    "pe_ltm": 12.69,
-   "pe_ntm": 11.94,
+   "pe_ntm": 11.95,
    "ev_ebitda": null,
    "pvl": 2.31,
    "nombre": "JP Morgan Chase & Co.",
    "moneda": "USD",
    "prox_balance": "2027-01-14",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "KO": {
    "precio": 92.78,
@@ -665,15 +665,15 @@
    "dist_ma200": 8.5,
    "max52": 99.48,
    "min52": 67.54,
-   "pe_ltm": 27.18,
-   "pe_ntm": 26.23,
-   "ev_ebitda": 24.64,
-   "pvl": 10.67,
+   "pe_ltm": 27.21,
+   "pe_ntm": 26.26,
+   "ev_ebitda": 24.49,
+   "pvl": 10.68,
    "nombre": "Coca-Cola Company (The)",
    "moneda": "USD",
    "prox_balance": "2026-10-27",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "MA": {
    "precio": 658.99,
@@ -683,15 +683,15 @@
    "dist_ma200": 18.1,
    "max52": 677.43,
    "min52": 471.55,
-   "pe_ltm": 34.47,
-   "pe_ntm": 28.41,
-   "ev_ebitda": 25.36,
-   "pvl": 85.07,
+   "pe_ltm": 34.48,
+   "pe_ntm": 28.42,
+   "ev_ebitda": 25.51,
+   "pvl": 85.11,
    "nombre": "Mastercard Incorporated",
    "moneda": "USD",
    "prox_balance": "2026-10-29",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "MCD": {
    "precio": 281.54,
@@ -701,15 +701,15 @@
    "dist_ma200": 2.2,
    "max52": 341.06,
    "min52": 230.88,
-   "pe_ltm": 22.02,
-   "pe_ntm": 20.64,
-   "ev_ebitda": 16.77,
-   "pvl": -578.56,
+   "pe_ltm": 22.05,
+   "pe_ntm": 20.67,
+   "ev_ebitda": 16.72,
+   "pvl": -579.3,
    "nombre": "McDonald's Corporation",
    "moneda": "USD",
    "prox_balance": "2026-11-04",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "MCO": {
    "precio": 479.14,
@@ -719,15 +719,15 @@
    "dist_ma200": 2.1,
    "max52": 539.61,
    "min52": 412.23,
-   "pe_ltm": 30.9,
-   "pe_ntm": 25.76,
-   "ev_ebitda": 21.59,
-   "pvl": 25.27,
+   "pe_ltm": 28.85,
+   "pe_ntm": 25.8,
+   "ev_ebitda": 21.92,
+   "pvl": 25.28,
    "nombre": "Moody's Corporation",
    "moneda": "USD",
    "prox_balance": "2026-10-21",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "MELI": {
    "precio": 1488.75,
@@ -764,15 +764,15 @@
    "dist_ma200": -0.6,
    "max52": 1213.56,
    "min52": 265.92,
-   "pe_ltm": 7.64,
-   "pe_ntm": 3.85,
-   "ev_ebitda": 5.4,
-   "pvl": 4.89,
+   "pe_ltm": 7.69,
+   "pe_ntm": 3.88,
+   "ev_ebitda": 5.35,
+   "pvl": 4.93,
    "nombre": "Micron Technology, Inc.",
    "moneda": "USD",
    "prox_balance": "2026-12-17",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "NFLX": {
    "precio": 63.07,
@@ -782,15 +782,15 @@
    "dist_ma200": -18.6,
    "max52": 107.79,
    "min52": 56.73,
-   "pe_ltm": 17.87,
-   "pe_ntm": 16.74,
-   "ev_ebitda": 16.42,
-   "pvl": 8.82,
+   "pe_ltm": 17.92,
+   "pe_ntm": 16.79,
+   "ev_ebitda": 16.81,
+   "pvl": 8.84,
    "nombre": "Netflix, Inc.",
    "moneda": "USD",
    "prox_balance": "2027-01-21",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "NKE": {
    "precio": 32.39,
@@ -800,15 +800,15 @@
    "dist_ma200": -21.7,
    "max52": 66.3,
    "min52": 31.75,
-   "pe_ltm": 18.1,
-   "pe_ntm": 25.13,
-   "ev_ebitda": 10.59,
-   "pvl": 3.08,
+   "pe_ltm": 18.2,
+   "pe_ntm": 25.16,
+   "ev_ebitda": 10.79,
+   "pvl": 3.1,
    "nombre": "Nike, Inc.",
    "moneda": "USD",
    "prox_balance": "2026-12-17",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "NU": {
    "precio": 12.87,
@@ -818,15 +818,15 @@
    "dist_ma200": -5.7,
    "max52": 18.76,
    "min52": 11.27,
-   "pe_ltm": 16.02,
-   "pe_ntm": 12.38,
+   "pe_ltm": 15.89,
+   "pe_ntm": 12.28,
    "ev_ebitda": null,
-   "pvl": 4.38,
+   "pvl": 4.34,
    "nombre": "Nu Holdings Ltd.",
    "moneda": "USD",
    "prox_balance": "2026-11-12",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "NVDA": {
    "precio": 141.44,
@@ -845,15 +845,15 @@
    "dist_ma200": -10.4,
    "max52": 63.98,
    "min52": 35.29,
-   "pe_ltm": 9.69,
-   "pe_ntm": 10.9,
-   "ev_ebitda": 1.42,
-   "pvl": 5.16,
+   "pe_ltm": 9.66,
+   "pe_ntm": 10.86,
+   "ev_ebitda": 1.41,
+   "pvl": 5.14,
    "nombre": "Novo Nordisk A/S",
    "moneda": "USD",
    "prox_balance": "2027-02-03",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "ONON": {
    "precio": 28.5,
@@ -881,15 +881,15 @@
    "dist_ma200": -4.0,
    "max52": 170.49,
    "min52": 123.73,
-   "pe_ltm": 16.95,
-   "pe_ntm": 16.08,
-   "ev_ebitda": 12.04,
-   "pvl": 8.42,
+   "pe_ltm": 16.85,
+   "pe_ntm": 15.99,
+   "ev_ebitda": 11.86,
+   "pvl": 8.37,
    "nombre": "Pepsico, Inc.",
    "moneda": "USD",
    "prox_balance": "2027-02-10",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "PFE": {
    "precio": 26.11,
@@ -899,15 +899,15 @@
    "dist_ma200": -3.6,
    "max52": 30.79,
    "min52": 23.67,
-   "pe_ltm": 37.67,
-   "pe_ntm": 8.83,
-   "ev_ebitda": 7.88,
-   "pvl": 1.66,
+   "pe_ltm": 37.3,
+   "pe_ntm": 9.07,
+   "ev_ebitda": 7.95,
+   "pvl": 1.67,
    "nombre": "Pfizer, Inc.",
    "moneda": "USD",
    "prox_balance": "2027-02-02",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "PG": {
    "precio": 173.06,
@@ -917,15 +917,15 @@
    "dist_ma200": 14.2,
    "max52": 177.08,
    "min52": 138.04,
-   "pe_ltm": 25.77,
-   "pe_ntm": 23.32,
-   "ev_ebitda": 17.08,
-   "pvl": 7.4,
+   "pe_ltm": 25.71,
+   "pe_ntm": 23.26,
+   "ev_ebitda": 16.97,
+   "pvl": 7.38,
    "nombre": "Procter & Gamble Company (The)",
    "moneda": "USD",
    "prox_balance": "2027-01-22",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "PLTR": {
    "precio": 207.04,
@@ -935,15 +935,15 @@
    "dist_ma200": 31.0,
    "max52": 209.05,
    "min52": 107.27,
-   "pe_ltm": 139.88,
-   "pe_ntm": 81.9,
-   "ev_ebitda": 143.64,
-   "pvl": 44.71,
+   "pe_ltm": 136.21,
+   "pe_ntm": 80.68,
+   "ev_ebitda": 145.63,
+   "pvl": 44.42,
    "nombre": "Palantir Technologies Inc.",
    "moneda": "USD",
    "prox_balance": "2026-11-02",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "PM": {
    "precio": 180.68,
@@ -953,15 +953,15 @@
    "dist_ma200": -1.6,
    "max52": 211.28,
    "min52": 153.25,
-   "pe_ltm": 26.04,
-   "pe_ntm": 20.04,
-   "ev_ebitda": 16.16,
-   "pvl": -35.44,
+   "pe_ltm": 26.07,
+   "pe_ntm": 20.07,
+   "ev_ebitda": 16.14,
+   "pvl": -35.48,
    "nombre": "Philip Morris International Inc",
    "moneda": "USD",
    "prox_balance": "2026-10-21",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "PS": {
    "precio": 37.56,
@@ -970,14 +970,14 @@
    "max52": 59.75,
    "min52": 24.2,
    "pe_ltm": null,
-   "pe_ntm": 42.69,
-   "ev_ebitda": 416.87,
-   "pvl": 11.06,
+   "pe_ntm": 42.02,
+   "ev_ebitda": 450.1,
+   "pvl": 11.07,
    "nombre": "Pershing Square Inc.",
    "moneda": "USD",
    "prox_balance": "2027-02-08",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "PYPL": {
    "precio": 55.42,
@@ -987,15 +987,15 @@
    "dist_ma200": 7.2,
    "max52": 62.3,
    "min52": 39.08,
-   "pe_ltm": 10.54,
-   "pe_ntm": 9.35,
-   "ev_ebitda": 7.66,
-   "pvl": 2.37,
+   "pe_ltm": 10.58,
+   "pe_ntm": 9.39,
+   "ev_ebitda": 7.67,
+   "pvl": 2.38,
    "nombre": "PayPal Holdings, Inc.",
    "moneda": "USD",
    "prox_balance": "2027-02-02",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "RIO": {
    "precio": 78.13,
@@ -1023,15 +1023,15 @@
    "dist_ma200": 16.4,
    "max52": 54.65,
    "min52": 39.12,
-   "pe_ltm": 25.99,
-   "pe_ntm": 9.63,
-   "ev_ebitda": 9.34,
+   "pe_ltm": 26.01,
+   "pe_ntm": 5.25,
+   "ev_ebitda": 9.46,
    "pvl": 1.53,
    "nombre": "Sanofi",
    "moneda": "USD",
    "prox_balance": "2027-01-28",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "SPGI": {
    "precio": 465.43,
@@ -1041,15 +1041,15 @@
    "dist_ma200": 10.6,
    "max52": 516.89,
    "min52": 369.69,
-   "pe_ltm": 27.85,
-   "pe_ntm": 23.11,
-   "ev_ebitda": 17.89,
-   "pvl": 6.86,
+   "pe_ltm": 27.8,
+   "pe_ntm": 23.07,
+   "ev_ebitda": 18.03,
+   "pvl": 6.85,
    "nombre": "S&P Global Inc.",
    "moneda": "USD",
    "prox_balance": "2026-10-27",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "SPY": {
    "precio": 731.48,
@@ -1086,15 +1086,15 @@
    "dist_ma200": 3.3,
    "max52": 488.73,
    "min52": 298.32,
-   "pe_ltm": 414.63,
-   "pe_ntm": 182.85,
-   "ev_ebitda": 149.23,
-   "pvl": 17.44,
+   "pe_ltm": 435.04,
+   "pe_ntm": 180.85,
+   "ev_ebitda": 148.54,
+   "pvl": 17.33,
    "nombre": "Tesla, Inc.",
    "moneda": "USD",
    "prox_balance": "2026-10-21",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "TSM": {
    "precio": 358.04,
@@ -1113,15 +1113,15 @@
    "dist_ma200": -15.3,
    "max52": 87.59,
    "min52": 57.61,
-   "pe_ltm": 35.46,
-   "pe_ntm": 13.69,
-   "ev_ebitda": 16.75,
-   "pvl": 4.44,
+   "pe_ltm": 36.4,
+   "pe_ntm": 13.72,
+   "ev_ebitda": 16.9,
+   "pvl": 4.45,
    "nombre": "Uber Technologies, Inc.",
    "moneda": "USD",
    "prox_balance": "2026-11-04",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "UNH": {
    "precio": 348.73,
@@ -1131,15 +1131,15 @@
    "dist_ma200": -7.0,
    "max52": 436.35,
    "min52": 259.02,
-   "pe_ltm": 19.87,
-   "pe_ntm": 14.65,
-   "ev_ebitda": 12.61,
-   "pvl": 3.16,
+   "pe_ltm": 20.01,
+   "pe_ntm": 14.76,
+   "ev_ebitda": 12.65,
+   "pvl": 3.19,
    "nombre": "UnitedHealth Group Incorporated",
    "moneda": "USD",
-   "prox_balance": "2026-10-13",
+   "prox_balance": "2027-01-15",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "UNP": {
    "precio": 282.65,
@@ -1149,15 +1149,15 @@
    "dist_ma200": 1.6,
    "max52": 310.62,
    "min52": 221.69,
-   "pe_ltm": 21.66,
-   "pe_ntm": 19.42,
-   "ev_ebitda": 14.72,
-   "pvl": 7.58,
+   "pe_ltm": 21.81,
+   "pe_ntm": 19.56,
+   "ev_ebitda": 14.76,
+   "pvl": 7.63,
    "nombre": "Union Pacific Corporation",
    "moneda": "USD",
    "prox_balance": "2026-10-22",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "V": {
    "precio": 432.7,
@@ -1176,15 +1176,15 @@
    "dist_ma200": 19.8,
    "max52": 323.04,
    "min52": 151.43,
-   "pe_ltm": 40.6,
-   "pe_ntm": 26.08,
-   "ev_ebitda": 32.27,
-   "pvl": 5.4,
+   "pe_ltm": 40.75,
+   "pe_ntm": 26.17,
+   "ev_ebitda": 32.04,
+   "pvl": 5.42,
    "nombre": "Veeva Systems Inc.",
    "moneda": "USD",
    "prox_balance": "2026-12-03",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "VIST": {
    "precio": 50.41,
@@ -1203,15 +1203,15 @@
    "dist_ma200": 2.4,
    "max52": 134.2,
    "min52": 102.63,
-   "pe_ltm": 43.91,
-   "pe_ntm": 37.54,
-   "ev_ebitda": 22.68,
-   "pvl": 9.8,
+   "pe_ltm": 46.26,
+   "pe_ntm": 37.7,
+   "ev_ebitda": 22.66,
+   "pvl": 9.62,
    "nombre": "Walmart Inc.",
    "moneda": "USD",
    "prox_balance": "2027-02-18",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "XOM": {
    "precio": 155.9,
@@ -1221,15 +1221,15 @@
    "dist_ma200": -1.0,
    "max52": 187.25,
    "min52": 116.69,
-   "pe_ltm": 15.6,
-   "pe_ntm": 12.79,
-   "ev_ebitda": 8.44,
+   "pe_ltm": 15.61,
+   "pe_ntm": 12.8,
+   "ev_ebitda": 8.53,
    "pvl": 2.39,
    "nombre": "ExxonMobil Holdings Corporation",
    "moneda": "USD",
    "prox_balance": "2026-10-30",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   },
   "YPF": {
    "precio": 37.25,
@@ -1248,16 +1248,18 @@
    "dist_ma200": -4.8,
    "max52": 131.1,
    "min52": 69.1,
-   "pe_ltm": 13.93,
-   "pe_ntm": 12.87,
-   "ev_ebitda": 10.01,
-   "pvl": 10.1,
+   "pe_ltm": 13.89,
+   "pe_ntm": 12.82,
+   "ev_ebitda": 10.15,
+   "pvl": 10.08,
    "nombre": "Zoetis Inc.",
    "moneda": "USD",
    "prox_balance": "2026-11-05",
    "ratios_fuente": "Yahoo",
-   "ratios_fecha": "2026-12-21"
+   "ratios_fecha": "2026-12-22"
   }
  },
- "avisos": []
+ "avisos": [
+  "Yahoo no trajo la rueda del 21/12 para TGNO4.BA: se usa el último precio guardado de esa rueda"
+ ]
 }
