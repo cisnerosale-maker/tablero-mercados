@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-22T18:28-03:00",
+ "actualizado": "2026-12-22T18:44-03:00",
  "fuente": "Yahoo Finance",
  "tickers": {
   "AAPL": {
@@ -1052,11 +1052,11 @@
    "ratios_fecha": "2026-12-22"
   },
   "SPY": {
-   "precio": 728.57,
+   "precio": 728.7,
    "fecha": "2026-12-22",
-   "var_dia": -0.4,
+   "var_dia": -0.38,
    "ma200": 736.43,
-   "dist_ma200": -1.1,
+   "dist_ma200": -1.0,
    "max52": 779.09,
    "min52": 631.97
   },
