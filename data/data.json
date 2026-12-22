@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-22T18:55-03:00",
+ "actualizado": "2026-12-22T19:32-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
@@ -7,7 +7,7 @@
    "fuente": "Yahoo Finance (demora ~15 min)",
    "valor": 5.481,
    "anterior": 5.416,
-   "var_pct": 1.19,
+   "var_pct": 1.2,
    "mm50": 5.953,
    "mm200": 6.182,
    "prom_anio": 6.124,
@@ -141,9 +141,9 @@
    "nombre": "Oro",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 3614.0,
+   "valor": 3615.8,
    "anterior": 3635.9,
-   "var_pct": -0.6,
+   "var_pct": -0.55,
    "mm50": 3870.4,
    "mm200": 4296.5,
    "prom_anio": 4410.9,
@@ -270,16 +270,16 @@
     3734.6,
     3677.9,
     3635.9,
-    3614.0
+    3615.8
    ]
   },
   "plata": {
    "nombre": "Plata",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 41.67,
+   "valor": 41.76,
    "anterior": 41.92,
-   "var_pct": -0.6,
+   "var_pct": -0.39,
    "mm50": 48.29,
    "mm200": 63.37,
    "prom_anio": 67.5,
@@ -406,16 +406,16 @@
     43.32,
     42.75,
     41.92,
-    41.67
+    41.76
    ]
   },
   "brent": {
    "nombre": "Petróleo Brent",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 91.46,
+   "valor": 91.52,
    "anterior": 90.61,
-   "var_pct": 0.94,
+   "var_pct": 1.0,
    "mm50": 97.89,
    "mm200": 96.28,
    "prom_anio": 91.38,
@@ -542,16 +542,16 @@
     89.66,
     90.02,
     90.61,
-    91.46
+    91.52
    ]
   },
   "wti": {
    "nombre": "Petróleo WTI",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 84.53,
+   "valor": 84.52,
    "anterior": 81.94,
-   "var_pct": 3.16,
+   "var_pct": 3.15,
    "mm50": 88.88,
    "mm200": 89.59,
    "prom_anio": 85.05,
@@ -678,7 +678,7 @@
     81.51,
     81.25,
     81.94,
-    84.53
+    84.52
    ]
   },
   "soja": {
@@ -1993,9 +1993,9 @@
    "nombre": "Índice dólar (DXY)",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 106.13,
+   "valor": 106.14,
    "anterior": 106.16,
-   "var_pct": -0.03,
+   "var_pct": -0.02,
    "mm50": 103.53,
    "mm200": 100.77,
    "prom_anio": 100.26,
@@ -2122,7 +2122,7 @@
     106.05,
     106.29,
     106.16,
-    106.13
+    106.14
    ]
   },
   "ust10": {
