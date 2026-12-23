@@ -1,14 +1,14 @@
 {
- "actualizado": "2026-12-23T18:45-03:00",
+ "actualizado": "2026-12-23T19:19-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
    "unidad": "US$/lb",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 5.497,
+   "valor": 5.509,
    "anterior": 5.389,
-   "var_pct": 2.0,
-   "mm50": 5.927,
+   "var_pct": 2.23,
+   "mm50": 5.928,
    "mm200": 6.18,
    "prom_anio": 6.121,
    "max52": 6.804,
@@ -134,16 +134,16 @@
     5.383,
     5.416,
     5.389,
-    5.497
+    5.509
    ]
   },
   "oro": {
    "nombre": "Oro",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 3638.4,
+   "valor": 3641.4,
    "anterior": 3607.3,
-   "var_pct": 0.86,
+   "var_pct": 0.95,
    "mm50": 3859.5,
    "mm200": 4288.4,
    "prom_anio": 4407.8,
@@ -270,17 +270,17 @@
     3677.9,
     3635.9,
     3607.3,
-    3638.4
+    3641.4
    ]
   },
   "plata": {
    "nombre": "Plata",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 42.21,
+   "valor": 42.29,
    "anterior": 40.98,
-   "var_pct": 3.0,
-   "mm50": 47.93,
+   "var_pct": 3.2,
+   "mm50": 47.94,
    "mm200": 63.13,
    "prom_anio": 67.4,
    "max52": 115.08,
@@ -406,16 +406,16 @@
     42.75,
     41.92,
     40.98,
-    42.21
+    42.29
    ]
   },
   "brent": {
    "nombre": "Petróleo Brent",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 88.31,
+   "valor": 88.3,
    "anterior": 93.9,
-   "var_pct": -5.95,
+   "var_pct": -5.96,
    "mm50": 97.59,
    "mm200": 96.3,
    "prom_anio": 91.38,
@@ -542,17 +542,17 @@
     90.02,
     90.61,
     93.9,
-    88.31
+    88.3
    ]
   },
   "wti": {
    "nombre": "Petróleo WTI",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 81.23,
+   "valor": 81.18,
    "anterior": 84.34,
-   "var_pct": -3.69,
-   "mm50": 88.62,
+   "var_pct": -3.75,
+   "mm50": 88.61,
    "mm200": 89.58,
    "prom_anio": 85.03,
    "max52": 112.95,
@@ -678,7 +678,7 @@
     81.25,
     81.94,
     84.34,
-    81.23
+    81.18
    ]
   },
   "soja": {
@@ -2404,17 +2404,16 @@
    "nombre": "Peso chileno",
    "unidad": "CLP por US$",
    "fuente": "Banco Central de Chile (dólar observado)",
-   "valor": 1010.87,
-   "anterior": 1005.62,
-   "var_pct": 0.52,
-   "mm50": 1003.19,
-   "mm200": 940.33,
-   "prom_anio": 928.19,
+   "valor": 1017.05,
+   "anterior": 1010.87,
+   "var_pct": 0.61,
+   "mm50": 1003.91,
+   "mm200": 940.8,
+   "prom_anio": 928.55,
    "max52": 1044.08,
    "min52": 854.25,
-   "fecha": "2026-12-23",
+   "fecha": "2026-12-24",
    "serie": [
-    921.7,
     921.74,
     926.25,
     927.36,
@@ -2533,9 +2532,10 @@
     1012.7,
     1013.92,
     1005.62,
-    1010.87
+    1010.87,
+    1017.05
    ],
-   "en_pesos": 1.6115
+   "en_pesos": 1.6017
   },
   "eurusd": {
    "nombre": "Euro",
