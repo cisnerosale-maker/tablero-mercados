@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-23T18:44-03:00",
+ "actualizado": "2026-12-23T18:45-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
@@ -277,9 +277,9 @@
    "nombre": "Plata",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 42.22,
+   "valor": 42.21,
    "anterior": 40.98,
-   "var_pct": 3.02,
+   "var_pct": 3.0,
    "mm50": 47.93,
    "mm200": 63.13,
    "prom_anio": 67.4,
@@ -406,7 +406,7 @@
     42.75,
     41.92,
     40.98,
-    42.22
+    42.21
    ]
   },
   "brent": {
@@ -549,9 +549,9 @@
    "nombre": "Petróleo WTI",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 81.22,
+   "valor": 81.23,
    "anterior": 84.34,
-   "var_pct": -3.7,
+   "var_pct": -3.69,
    "mm50": 88.62,
    "mm200": 89.58,
    "prom_anio": 85.03,
@@ -678,7 +678,7 @@
     81.25,
     81.94,
     84.34,
-    81.22
+    81.23
    ]
   },
   "soja": {
