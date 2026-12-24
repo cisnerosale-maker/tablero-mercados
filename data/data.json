@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T18:06-03:00",
+ "actualizado": "2026-12-24T18:21-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
@@ -1526,12 +1526,12 @@
    "nombre": "Merval",
    "unidad": "puntos (MSCI, base 100.000)",
    "fuente": "Rava (MSCI Merval) + historia S&P reescalada",
-   "valor": 95538.0,
+   "valor": 95299.0,
    "anterior": 95132.0,
-   "var_pct": 0.43,
+   "var_pct": 0.17,
    "mm50": null,
    "mm200": null,
-   "prom_anio": 88784.0,
+   "prom_anio": 88778.0,
    "max52": 102278.0,
    "min52": 81146.0,
    "fecha": "2026-12-24",
@@ -1581,7 +1581,7 @@
     95351.0,
     95973.0,
     95132.0,
-    95538.0
+    95299.0
    ]
   },
   "bovespa": {
@@ -2811,7 +2811,7 @@
     1655.0
    ],
    "compra": 1605.0,
-   "actualizado": "2026-12-24T17:05:00.000Z"
+   "actualizado": "2026-12-24T18:05:00.000Z"
   },
   "mep": {
    "nombre": "Dólar MEP",
@@ -2949,7 +2949,7 @@
     1928.8
    ],
    "compra": 1597.0,
-   "actualizado": "2026-12-24T20:05:00.000Z"
+   "actualizado": "2026-12-24T21:05:00.000Z"
   },
   "ccl": {
    "nombre": "Dólar CCL",
@@ -3087,7 +3087,7 @@
     1751.3
    ],
    "compra": 1748.8,
-   "actualizado": "2026-12-24T20:05:00.000Z"
+   "actualizado": "2026-12-24T21:05:00.000Z"
   },
   "mayorista": {
    "nombre": "Dólar mayorista",
@@ -3612,12 +3612,12 @@
    "nombre": "Riesgo país Argentina",
    "unidad": "puntos básicos",
    "fuente": "EMBI JP Morgan vía argentinadatos + Rava",
-   "valor": 792.0,
+   "valor": 791.0,
    "anterior": 792.0,
-   "var_pct": 0.0,
+   "var_pct": -0.13,
    "mm50": 866.0,
    "mm200": 598.0,
-   "prom_anio": 587.0,
+   "prom_anio": 586.0,
    "max52": 1094.0,
    "min52": 402.0,
    "fecha": "2026-12-24",
@@ -3741,7 +3741,7 @@
     785.0,
     793.0,
     792.0,
-    792.0
+    791.0
    ]
   },
   "riesgo_br": {
@@ -4288,9 +4288,9 @@
    "nombre": "Merval en dólares",
    "unidad": "puntos US$ (CCL)",
    "fuente": "Cálculo propio: Merval / CCL",
-   "valor": 54.55,
+   "valor": 54.42,
    "anterior": 54.8,
-   "var_pct": -0.45,
+   "var_pct": -0.7,
    "mm50": null,
    "mm200": null,
    "prom_anio": 51.81,
@@ -4342,7 +4342,7 @@
     52.81,
     54.25,
     54.8,
-    54.55
+    54.42
    ]
   }
  },
