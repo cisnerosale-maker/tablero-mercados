@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T16:32-03:00",
+ "actualizado": "2026-12-24T16:48-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
@@ -2134,7 +2134,7 @@
    "fuente": "Yahoo Finance (demora ~15 min)",
    "valor": 5.03,
    "anterior": 5.03,
-   "var_pct": 0.04,
+   "var_pct": 0.0,
    "mm50": 4.99,
    "mm200": 4.7,
    "prom_anio": 4.6,
