@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T16:01-03:00",
+ "actualizado": "2026-12-24T16:16-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
@@ -2134,7 +2134,7 @@
    "fuente": "Yahoo Finance (demora ~15 min)",
    "valor": 5.03,
    "anterior": 5.03,
-   "var_pct": 0.0,
+   "var_pct": 0.04,
    "mm50": 4.99,
    "mm200": 4.7,
    "prom_anio": 4.6,
@@ -2811,7 +2811,7 @@
     1655.0
    ],
    "compra": 1605.0,
-   "actualizado": "2026-12-24T15:40:00.000Z"
+   "actualizado": "2026-12-24T16:05:00.000Z"
   },
   "mep": {
    "nombre": "Dólar MEP",
@@ -2949,7 +2949,7 @@
     1928.8
    ],
    "compra": 1597.0,
-   "actualizado": "2026-12-24T18:40:00.000Z"
+   "actualizado": "2026-12-24T19:05:00.000Z"
   },
   "ccl": {
    "nombre": "Dólar CCL",
@@ -3087,7 +3087,7 @@
     1751.3
    ],
    "compra": 1748.8,
-   "actualizado": "2026-12-24T18:40:00.000Z"
+   "actualizado": "2026-12-24T19:05:00.000Z"
   },
   "mayorista": {
    "nombre": "Dólar mayorista",
