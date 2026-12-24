@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-23T19:22-03:00",
+ "actualizado": "2026-12-23T23:38-03:00",
  "fuente": "Yahoo Finance",
  "tickers": {
   "AAPL": {
@@ -50,7 +50,7 @@
   "AMAT": {
    "precio": 302.12,
    "fecha": "2026-12-23",
-   "var_dia": 0.73,
+   "var_dia": 0.72,
    "ma200": 443.13,
    "dist_ma200": -31.8,
    "max52": 723.0,
@@ -1260,6 +1260,6 @@
   }
  },
  "avisos": [
-  "Yahoo no trajo la rueda del 22/12 para AAPL, ADBE, ADP, AMAT, AMD, AMZN, ASML, AXP y 75 más: se usa el último precio guardado de esa rueda"
+  "Yahoo no trajo la rueda del 23/12 para BABA, CBRS, CVNA, EQX, FINV, GLOB, HCC, META y 10 más: se usa el último precio guardado de esa rueda"
  ]
 }
