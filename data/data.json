@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T18:21-03:00",
+ "actualizado": "2026-12-24T18:37-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
@@ -2405,17 +2405,16 @@
    "nombre": "Peso chileno",
    "unidad": "CLP por US$",
    "fuente": "Banco Central de Chile (dólar observado)",
-   "valor": 1017.05,
-   "anterior": 1010.87,
-   "var_pct": 0.61,
-   "mm50": 1003.91,
-   "mm200": 940.8,
-   "prom_anio": 928.55,
+   "valor": 1015.18,
+   "anterior": 1017.05,
+   "var_pct": -0.18,
+   "mm50": 1004.47,
+   "mm200": 941.3,
+   "prom_anio": 928.89,
    "max52": 1044.08,
    "min52": 854.25,
-   "fecha": "2026-12-24",
+   "fecha": "2026-12-28",
    "serie": [
-    921.74,
     926.25,
     927.36,
     935.71,
@@ -2534,9 +2533,10 @@
     1013.92,
     1005.62,
     1010.87,
-    1017.05
+    1017.05,
+    1015.18
    ],
-   "en_pesos": 1.6017
+   "en_pesos": 1.6046
   },
   "eurusd": {
    "nombre": "Euro",
