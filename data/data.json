@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T15:46-03:00",
+ "actualizado": "2026-12-24T16:01-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
@@ -413,9 +413,9 @@
    "nombre": "Petróleo Brent",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 88.07,
+   "valor": 88.22,
    "anterior": 90.65,
-   "var_pct": -2.85,
+   "var_pct": -2.68,
    "mm50": 97.28,
    "mm200": 96.29,
    "prom_anio": 91.37,
@@ -542,7 +542,7 @@
     90.61,
     93.9,
     90.65,
-    88.07
+    88.22
    ]
   },
   "wti": {
