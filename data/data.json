@@ -1,14 +1,14 @@
 {
- "actualizado": "2026-12-23T19:19-03:00",
+ "actualizado": "2026-12-23T21:32-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
    "unidad": "US$/lb",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 5.509,
+   "valor": 5.496,
    "anterior": 5.389,
-   "var_pct": 2.23,
-   "mm50": 5.928,
+   "var_pct": 1.99,
+   "mm50": 5.927,
    "mm200": 6.18,
    "prom_anio": 6.121,
    "max52": 6.804,
@@ -134,17 +134,17 @@
     5.383,
     5.416,
     5.389,
-    5.509
+    5.496
    ]
   },
   "oro": {
    "nombre": "Oro",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 3641.4,
+   "valor": 3633.6,
    "anterior": 3607.3,
-   "var_pct": 0.95,
-   "mm50": 3859.5,
+   "var_pct": 0.73,
+   "mm50": 3859.4,
    "mm200": 4288.4,
    "prom_anio": 4407.8,
    "max52": 5318.4,
@@ -270,17 +270,17 @@
     3677.9,
     3635.9,
     3607.3,
-    3641.4
+    3633.6
    ]
   },
   "plata": {
    "nombre": "Plata",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 42.29,
+   "valor": 42.19,
    "anterior": 40.98,
-   "var_pct": 3.2,
-   "mm50": 47.94,
+   "var_pct": 2.97,
+   "mm50": 47.93,
    "mm200": 63.13,
    "prom_anio": 67.4,
    "max52": 115.08,
@@ -406,16 +406,16 @@
     42.75,
     41.92,
     40.98,
-    42.29
+    42.19
    ]
   },
   "brent": {
    "nombre": "Petróleo Brent",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 88.3,
+   "valor": 88.38,
    "anterior": 93.9,
-   "var_pct": -5.96,
+   "var_pct": -5.88,
    "mm50": 97.59,
    "mm200": 96.3,
    "prom_anio": 91.38,
@@ -542,17 +542,17 @@
     90.02,
     90.61,
     93.9,
-    88.3
+    88.38
    ]
   },
   "wti": {
    "nombre": "Petróleo WTI",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 81.18,
+   "valor": 81.24,
    "anterior": 84.34,
-   "var_pct": -3.75,
-   "mm50": 88.61,
+   "var_pct": -3.68,
+   "mm50": 88.62,
    "mm200": 89.58,
    "prom_anio": 85.03,
    "max52": 112.95,
@@ -678,7 +678,7 @@
     81.25,
     81.94,
     84.34,
-    81.18
+    81.24
    ]
   },
   "soja": {
@@ -1995,9 +1995,9 @@
    "nombre": "Índice dólar (DXY)",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 106.34,
+   "valor": 106.35,
    "anterior": 106.13,
-   "var_pct": 0.2,
+   "var_pct": 0.21,
    "mm50": 103.62,
    "mm200": 100.81,
    "prom_anio": 100.29,
@@ -2124,7 +2124,7 @@
     106.29,
     106.16,
     106.13,
-    106.34
+    106.35
    ]
   },
   "ust10": {
@@ -2810,7 +2810,7 @@
     1655.0
    ],
    "compra": 1605.0,
-   "actualizado": "2026-12-23T18:05:00.000Z"
+   "actualizado": "2026-12-23T18:55:00.000Z"
   },
   "mep": {
    "nombre": "Dólar MEP",
@@ -2948,7 +2948,7 @@
     1663.1
    ],
    "compra": 1655.9,
-   "actualizado": "2026-12-23T21:05:00.000Z"
+   "actualizado": "2026-12-23T23:40:00.000Z"
   },
   "ccl": {
    "nombre": "Dólar CCL",
@@ -3086,7 +3086,7 @@
     1751.3
    ],
    "compra": 1748.8,
-   "actualizado": "2026-12-23T21:05:00.000Z"
+   "actualizado": "2026-12-23T23:40:00.000Z"
   },
   "mayorista": {
    "nombre": "Dólar mayorista",
