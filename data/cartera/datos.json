@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-25T17:36-03:00",
+ "actualizado": "2026-12-25T17:51-03:00",
  "fund_actualizado": "2026-12-24T23:35-03:00",
  "dolar": {
   "mep": 1928.8,
@@ -1331,8 +1331,8 @@
    "fuente": "Yahoo (LTM) y FactSet (NTM)",
    "beta": 1.0,
    "pe_ltm": 22.46,
-   "pe_ntm": 16.6,
-   "fecha_ntm": "2026-12-11"
+   "pe_ntm": 16.9,
+   "fecha_ntm": "2026-12-18"
   }
  },
  "betas": {
