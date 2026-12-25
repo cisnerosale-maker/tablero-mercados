@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-25T17:20-03:00",
+ "actualizado": "2026-12-25T17:35-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
@@ -3612,7 +3612,7 @@
   "riesgo_ar": {
    "nombre": "Riesgo país Argentina",
    "unidad": "puntos básicos",
-   "fuente": "EMBI JP Morgan vía argentinadatos + Rava + dato en curso",
+   "fuente": "EMBI JP Morgan vía argentinadatos + Rava",
    "valor": 791.0,
    "anterior": 791.0,
    "var_pct": 0.0,
