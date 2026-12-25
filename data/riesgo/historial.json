@@ -1948,6 +1948,88 @@
      ]
     }
    }
+  },
+  "2026-12-25": {
+   "eeuu": {
+    "fecha_datos": "2026-12-24",
+    "val": 63.5,
+    "sen": 27.2,
+    "postura": "Normal",
+    "ind": {
+     "pe_fwd": [
+      17.45,
+      43.8
+     ],
+     "erp": [
+      2.861,
+      78.5
+     ],
+     "cape": [
+      39.23,
+      91.1
+     ],
+     "concentracion": [
+      -5.81,
+      43.1
+     ],
+     "amplitud": [
+      60.0,
+      33.0
+     ],
+     "tendencia": [
+      -4.96,
+      29.8
+     ],
+     "credito": [
+      -2.4,
+      44.5
+     ],
+     "volatilidad": [
+      14.82,
+      15.6
+     ],
+     "revisiones": [
+      1.476,
+      8.7
+     ]
+    }
+   },
+   "argentina": {
+    "fecha_datos": "2026-12-25",
+    "val": 74.6,
+    "sen": 61.5,
+    "postura": "Reducir exposición",
+    "ind": {
+     "merval_usd": [
+      2275.21,
+      85.7
+     ],
+     "rp_nivel": [
+      791.0,
+      54.1
+     ],
+     "rp_cambio": [
+      184.0,
+      65.7
+     ],
+     "merval_tend": [
+      -33.26,
+      100.0
+     ],
+     "reservas": [
+      3187.0,
+      18.8
+     ],
+     "tcr": [
+      85.42,
+      89.6
+     ],
+     "brecha": [
+      5.82,
+      19.5
+     ]
+    }
+   }
   }
  }
 }
