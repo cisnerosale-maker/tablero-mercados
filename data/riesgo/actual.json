@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-25T23:40-03:00",
+ "actualizado": "2026-12-26T14:12-03:00",
  "errores": [
   "FRED DFII10 no respondió (HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): R); se usa la curva real del Tesoro",
   "FRED High Yield (BAMLH0A0HYM2): FRED no respondió en esta corrida",
@@ -27,12 +27,12 @@
    "2007-07-30",
    "2026-12-24"
   ],
-  "tnx": [
-   7781,
-   "1996-01-02",
-   "2026-12-24"
+  "merv_sp": [
+   1,
+   "2026-10-16",
+   "2026-10-16"
   ],
-  "irx": [
+  "tnx": [
    7781,
    "1996-01-02",
    "2026-12-24"
@@ -67,11 +67,6 @@
    "2023-01-03",
    "2026-12-24"
   ],
-  "curva": [
-   7781,
-   "1996-01-02",
-   "2026-12-24"
-  ],
   "cape": [
    194,
    "1872-01-01",
@@ -103,13 +98,13 @@
    "2026-12-25"
   ],
   "merval": [
-   45,
-   "2026-10-19",
+   46,
+   "2026-10-16",
    "2026-12-24"
   ],
   "merval_usd": [
-   45,
-   "2026-10-19",
+   46,
+   "2026-10-16",
    "2026-12-24"
   ],
   "reservas": [
@@ -4404,7 +4399,7 @@
    },
    {
     "f": "2024-07-12",
-    "val": 91.2,
+    "val": 91.3,
     "sen": 13.7,
     "cv": 40,
     "cs": 55
@@ -5719,12 +5714,6 @@
     "valor": "2,87%",
     "fecha": "2026-12-24",
     "nota": "Componente de la prima de riesgo. Más alta = más competencia para las acciones."
-   },
-   {
-    "nombre": "Curva 10 años − 3 meses",
-    "valor": "+0,70 pp",
-    "fecha": "2026-12-24",
-    "nota": "Invertida (negativa) anticipó recesiones con 6 a 24 meses de demora. Solo de referencia: no suma al puntaje."
    }
   ],
   "factset": [
