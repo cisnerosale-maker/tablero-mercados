@@ -10,6 +10,10 @@ on:
     - cron: "17 15 * * 1-5"      # 12:17
     - cron: "52 17 * * 1-5"      # 14:52
     - cron: "26 20 * * 1-5"      # 17:26
+    # Además, un arranque por hora de 10:23 a 18:23 (lunes a viernes): GitHub a veces demora horas o descarta
+    # los anteriores (pasó del 14 al 21/12/2026). Si ya hay un ciclo corriendo, este espera y el siguiente lo reemplaza
+    # (por eso aparecen ejecuciones «cancelled» sin haber corrido: es normal).
+    - cron: "23 13-21 * * 1-5"
   workflow_dispatch:
     inputs:
       ciclo:
