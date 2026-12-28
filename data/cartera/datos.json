@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-28T20:01-03:00",
+ "actualizado": "2026-12-28T20:29-03:00",
  "fund_actualizado": "2026-12-28T15:40-03:00",
  "dolar": {
   "mep": 1652.0,
@@ -667,9 +667,10 @@
    "ant": 1.105016,
    "p30": 1.088177,
    "f30": "2026-11-28",
-   "panio": 1.087904,
-   "fanio": "2026-11-26",
+   "panio": 1.060574,
+   "fanio": "2025-12-31",
    "fuente": "argentinadatos.com (CAFCI)",
+   "anio_por_ytd": 4.37,
    "base_propia": true
   },
   "FC:PRPEDOB": {
@@ -680,9 +681,10 @@
    "ant": 1.685835,
    "p30": 1.583119,
    "f30": "2026-11-28",
-   "panio": 1.563757,
-   "fanio": "2026-11-26",
+   "panio": 1.687662,
+   "fanio": "2025-12-31",
    "fuente": "argentinadatos.com (CAFCI)",
+   "anio_por_ytd": 0.23,
    "base_propia": true
   }
  },
@@ -1686,8 +1688,7 @@
  "manual": {},
  "avisos": [],
  "diagnostico": {
-  "fci_iol": "HTTPSConnectionPool(host='iol.invertironline.com', port=443): Read timed out. (read timeout=40)",
-  "fci_iol_n": 0,
+  "fci_iol_n": 23,
   "fci_cafci": "Expecting value: line 1 column 1 (char 0)"
  }
 }
