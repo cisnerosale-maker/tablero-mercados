@@ -1,13 +1,13 @@
 {
- "actualizado": "2026-12-28T18:45-03:00",
+ "actualizado": "2026-12-28T20:02-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
    "unidad": "US$/lb",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 5.475,
+   "valor": 5.477,
    "anterior": 5.455,
-   "var_pct": 0.36,
+   "var_pct": 0.4,
    "mm50": 5.882,
    "mm200": 6.176,
    "prom_anio": 6.115,
@@ -134,16 +134,16 @@
     5.389,
     5.411,
     5.455,
-    5.475
+    5.477
    ]
   },
   "oro": {
    "nombre": "Oro",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 3606.2,
+   "valor": 3607.0,
    "anterior": 3646.7,
-   "var_pct": -1.11,
+   "var_pct": -1.09,
    "mm50": 3838.6,
    "mm200": 4273.1,
    "prom_anio": 4401.4,
@@ -270,16 +270,16 @@
     3607.3,
     3618.6,
     3646.7,
-    3606.2
+    3607.0
    ]
   },
   "plata": {
    "nombre": "Plata",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 42.04,
+   "valor": 42.1,
    "anterior": 42.42,
-   "var_pct": -0.91,
+   "var_pct": -0.76,
    "mm50": 47.36,
    "mm200": 62.7,
    "prom_anio": 67.19,
@@ -406,16 +406,16 @@
     40.98,
     41.46,
     42.42,
-    42.04
+    42.1
    ]
   },
   "brent": {
    "nombre": "Petróleo Brent",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 88.11,
+   "valor": 88.07,
    "anterior": 90.8,
-   "var_pct": -2.96,
+   "var_pct": -3.01,
    "mm50": 96.98,
    "mm200": 96.24,
    "prom_anio": 91.37,
@@ -542,16 +542,16 @@
     93.9,
     90.65,
     90.8,
-    88.11
+    88.07
    ]
   },
   "wti": {
    "nombre": "Petróleo WTI",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 80.17,
+   "valor": 80.12,
    "anterior": 80.93,
-   "var_pct": -0.94,
+   "var_pct": -1.0,
    "mm50": 87.98,
    "mm200": 89.47,
    "prom_anio": 84.99,
@@ -678,7 +678,7 @@
     84.34,
     81.29,
     80.93,
-    80.17
+    80.12
    ]
   },
   "soja": {
@@ -1997,9 +1997,9 @@
    "nombre": "Índice dólar (DXY)",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 106.42,
+   "valor": 106.41,
    "anterior": 106.06,
-   "var_pct": 0.34,
+   "var_pct": 0.33,
    "mm50": 103.77,
    "mm200": 100.88,
    "prom_anio": 100.33,
@@ -2126,7 +2126,7 @@
     106.11,
     106.37,
     106.06,
-    106.42
+    106.41
    ]
   },
   "ust10": {
@@ -2812,7 +2812,7 @@
     1655.0
    ],
    "compra": 1605.0,
-   "actualizado": "2026-12-28T21:05:00.000Z"
+   "actualizado": "2026-12-28T21:55:00.000Z"
   },
   "mep": {
    "nombre": "Dólar MEP",
@@ -2950,7 +2950,7 @@
     1652.0
    ],
    "compra": 1646.2,
-   "actualizado": "2026-12-28T21:03:00.000Z"
+   "actualizado": "2026-12-28T22:18:00.000Z"
   },
   "ccl": {
    "nombre": "Dólar CCL",
@@ -3088,7 +3088,7 @@
     1743.5
    ],
    "compra": 1742.4,
-   "actualizado": "2026-12-28T21:03:00.000Z"
+   "actualizado": "2026-12-28T22:18:00.000Z"
   },
   "mayorista": {
    "nombre": "Dólar mayorista",
@@ -4355,6 +4355,6 @@
  },
  "errores": [
   "IPSA: Yahoo no tiene el índice actualizado con ningún código conocido; se muestra el ETF ECH (en US$)",
-  "Yahoo no trajo la rueda del 15/12, 25/12 para eurusd, merval, usdbrl, usdclp: se usa el último precio guardado de esa rueda"
+  "Yahoo no trajo la rueda del 15/12, 25/12, 28/12 para eurusd, merval, usdbrl, usdclp: se usa el último precio guardado de esa rueda"
  ]
 }
