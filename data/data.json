@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T18:04-03:00",
+ "actualizado": "2026-12-29T18:20-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
@@ -141,10 +141,10 @@
    "nombre": "Oro",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 3556.0,
+   "valor": 3553.2,
    "anterior": 3603.1,
-   "var_pct": -1.31,
-   "mm50": 3826.0,
+   "var_pct": -1.38,
+   "mm50": 3825.9,
    "mm200": 4265.5,
    "prom_anio": 4398.0,
    "max52": 5318.4,
@@ -270,16 +270,16 @@
     3618.6,
     3646.7,
     3603.1,
-    3556.0
+    3553.2
    ]
   },
   "plata": {
    "nombre": "Plata",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 41.36,
+   "valor": 41.33,
    "anterior": 41.55,
-   "var_pct": -0.46,
+   "var_pct": -0.54,
    "mm50": 47.04,
    "mm200": 62.5,
    "prom_anio": 67.08,
@@ -406,16 +406,16 @@
     41.46,
     42.42,
     41.55,
-    41.36
+    41.33
    ]
   },
   "brent": {
    "nombre": "Petróleo Brent",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 86.91,
+   "valor": 86.88,
    "anterior": 90.15,
-   "var_pct": -3.59,
+   "var_pct": -3.63,
    "mm50": 96.56,
    "mm200": 96.17,
    "prom_anio": 91.36,
@@ -542,16 +542,16 @@
     90.65,
     90.8,
     90.15,
-    86.91
+    86.88
    ]
   },
   "wti": {
    "nombre": "Petróleo WTI",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 78.76,
+   "valor": 78.73,
    "anterior": 79.89,
-   "var_pct": -1.41,
+   "var_pct": -1.45,
    "mm50": 87.52,
    "mm200": 89.37,
    "prom_anio": 84.97,
@@ -678,7 +678,7 @@
     81.29,
     80.93,
     79.89,
-    78.76
+    78.73
    ]
   },
   "soja": {
@@ -1589,12 +1589,12 @@
    "nombre": "Ibovespa",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 168386.0,
+   "valor": 168361.0,
    "anterior": 166997.0,
-   "var_pct": 0.83,
-   "mm50": 174118.0,
+   "var_pct": 0.82,
+   "mm50": 174117.0,
    "mm200": 178932.0,
-   "prom_anio": 178856.0,
+   "prom_anio": 178855.0,
    "max52": 209067.0,
    "min52": 158142.0,
    "fecha": "2026-12-29",
@@ -1718,16 +1718,16 @@
     165945.0,
     166987.0,
     166997.0,
-    168386.0
+    168361.0
    ]
   },
   "ipsa": {
    "nombre": "Chile: ETF ECH (en US$)",
    "unidad": "US$",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 33.99,
+   "valor": 33.96,
    "anterior": 34.35,
-   "var_pct": -1.03,
+   "var_pct": -1.14,
    "mm50": 35.13,
    "mm200": 38.9,
    "prom_anio": 39.82,
@@ -1854,16 +1854,16 @@
     34.49,
     34.51,
     34.35,
-    33.99
+    33.96
    ]
   },
   "vix": {
    "nombre": "VIX",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 15.55,
+   "valor": 15.51,
    "anterior": 15.43,
-   "var_pct": 0.78,
+   "var_pct": 0.52,
    "mm50": 21.21,
    "mm200": 18.57,
    "prom_anio": 18.73,
@@ -1990,20 +1990,20 @@
     15.68,
     14.82,
     15.43,
-    15.55
+    15.51
    ]
   },
   "dxy": {
    "nombre": "Índice dólar (DXY)",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 106.79,
+   "valor": 106.77,
    "anterior": 106.4,
-   "var_pct": 0.37,
+   "var_pct": 0.35,
    "mm50": 103.87,
    "mm200": 100.91,
    "prom_anio": 100.36,
-   "max52": 106.79,
+   "max52": 106.77,
    "min52": 96.22,
    "fecha": "2026-12-29",
    "serie": [
@@ -2126,7 +2126,7 @@
     106.37,
     106.06,
     106.4,
-    106.79
+    106.77
    ]
   },
   "ust10": {
@@ -2812,7 +2812,7 @@
     1655.0
    ],
    "compra": 1605.0,
-   "actualizado": "2026-12-28T21:55:00.000Z"
+   "actualizado": "2026-12-29T21:05:00.000Z"
   },
   "mep": {
    "nombre": "Dólar MEP",
@@ -2950,7 +2950,7 @@
     1652.7
    ],
    "compra": 1630.5,
-   "actualizado": "2026-12-29T20:01:00.000Z"
+   "actualizado": "2026-12-29T21:01:00.000Z"
   },
   "ccl": {
    "nombre": "Dólar CCL",
@@ -3088,7 +3088,7 @@
     1741.1
    ],
    "compra": 1735.0,
-   "actualizado": "2026-12-29T20:01:00.000Z"
+   "actualizado": "2026-12-29T21:01:00.000Z"
   },
   "mayorista": {
    "nombre": "Dólar mayorista",
