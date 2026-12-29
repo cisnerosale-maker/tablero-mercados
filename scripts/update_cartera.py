@@ -151,10 +151,13 @@ def dolares(avisos):
         try:
             ccl_h = {x["fecha"][:10].replace("/", "-"): num(x.get("venta"))
                      for x in get_json("https://api.argentinadatos.com/v1/cotizaciones/dolares/contadoconliqui")}
-            malos = [f for f, v in serie if not mep_es_valido(v, ccl_h.get(f))]
+            # Solo el último año y medio: antes hubo épocas con el MEP por encima del CCL, y para la
+            # Cartera alcanza con el último año (variación del día, 30 días y del año).
+            desde = (hoy() - dt.timedelta(days=550)).isoformat()
+            malos = [f for f, v in serie if f >= desde and not mep_es_valido(v, ccl_h.get(f))]
             if malos:
                 serie = [(f, v) for f, v in serie if f not in set(malos)]
-                avisos.append(f"Historia MEP: se descartó el dato de {', '.join(f'{f[8:10]}/{f[5:7]}' for f in malos)} "
+                avisos.append(f"Historia MEP: se descartó el dato de {', '.join(f'{f[8:10]}/{f[5:7]}/{f[:4]}' for f in malos)} "
                               "porque la fuente lo informó más de 2% por encima del CCL")
         except Exception as e:  # noqa: BLE001
             avisos.append(f"Historia CCL (argentinadatos), sin control del MEP: {e}")
