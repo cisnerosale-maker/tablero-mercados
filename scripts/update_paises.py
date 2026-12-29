@@ -468,6 +468,14 @@ def bases_dolares_ar(avisos):
             out[casa] = [[d, v] for d, v in pts if d >= desde and v]
         except Exception as e:
             avisos.append(f"Historia dólar {casa}: {e}")
+    # Control del MEP: un MEP más de 2% por encima del CCL de la misma fecha es un error de la fuente
+    # (pasó del 24 al 26/12/2026: $1.928,8 con el CCL en $1.751) y se descarta. Misma regla que el Tablero.
+    if out.get("bolsa") and out.get("contadoconliqui"):
+        ccl = dict(out["contadoconliqui"])
+        malos = [d for d, v in out["bolsa"] if ccl.get(d) and v > ccl[d] * 1.02]
+        if malos:
+            out["bolsa"] = [[d, v] for d, v in out["bolsa"] if d not in set(malos)]
+            avisos.append(f"Historia dólar MEP: se descartó el dato de {', '.join(malos)} (más de 2% por encima del CCL)")
     return out
 
 

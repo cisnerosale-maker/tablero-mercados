@@ -218,6 +218,19 @@ CASAS = {
 }
 
 
+def mep_es_valido(mep, ccl) -> bool:
+    """
+    Control del MEP: en la práctica el MEP cotiza por debajo del CCL (en el último año, entre 1% y 6%
+    abajo; nunca arriba). Un MEP más de 2% por encima del CCL de la misma fecha es un error de la fuente
+    (pasó del 24 al 27/12/2026: dolarapi informó $1.928,8 con el CCL en $1.751) y no se usa.
+    """
+    if not mep:
+        return False
+    if not ccl:
+        return True
+    return mep <= ccl * 1.02
+
+
 def fetch_dolares(items: dict, errors: list) -> dict:
     """Devuelve {casa: {fecha: venta}} para usar en otros cálculos."""
     hist_by_casa: dict[str, dict[str, float]] = {}
@@ -228,6 +241,7 @@ def fetch_dolares(items: dict, errors: list) -> dict:
     except Exception as e:
         errors.append(f"dolarapi: {e}")
 
+    # Primera pasada: historia (argentinadatos) + valor del momento (dolarapi) de cada dólar.
     for key, (casa, nombre) in CASAS.items():
         try:
             hist = get_json(f"https://api.argentinadatos.com/v1/cotizaciones/dolares/{casa}")
@@ -252,10 +266,31 @@ def fetch_dolares(items: dict, errors: list) -> dict:
                         d -= dt.timedelta(days=1)
                     by_date[d.strftime("%Y-%m-%d")] = float(cur["venta"])
             hist_by_casa[key] = by_date
+        except Exception as e:
+            errors.append(f"{nombre}: {e}")
+
+    # Control del MEP contra el CCL de la misma fecha: los valores imposibles se descartan.
+    mep_h, ccl_h = hist_by_casa.get("mep"), hist_by_casa.get("ccl") or {}
+    if mep_h:
+        malos = [d for d, v in mep_h.items() if not mep_es_valido(v, ccl_h.get(d))]
+        for d in malos:
+            del mep_h[d]
+        if malos:
+            errors.append(f"Dólar MEP: se descartó el dato de {', '.join(f'{d[8:10]}/{d[5:7]}' for d in sorted(malos))} "
+                          "porque la fuente lo informó más de 2% por encima del CCL (error de la fuente)")
+
+    # Segunda pasada: arma los indicadores.
+    for key, (casa, nombre) in CASAS.items():
+        by_date = hist_by_casa.get(key)
+        if not by_date:
+            continue
+        try:
+            cur = actual.get(casa)
             pts = sorted(by_date.items())
             st = series_stats(pts, 2)
             it = item(nombre, "$ por US$", "dolarapi.com / argentinadatos.com", **st)
-            if cur:
+            ccl_cur = clean((actual.get("contadoconliqui") or {}).get("venta"))
+            if cur and not (key == "mep" and not mep_es_valido(clean(cur.get("venta")), ccl_cur)):
                 it["compra"] = clean(cur.get("compra"))
                 it["actualizado"] = cur.get("fechaActualizacion")
             items[key] = it

@@ -128,6 +128,10 @@ def dolares(avisos):
                 ccl = num(x.get("venta"))
     except Exception as e:  # noqa: BLE001
         avisos.append(f"Dólar (dolarapi): {e}")
+    if mep and not mep_es_valido(mep, ccl):
+        avisos.append(f"Dólar MEP: dolarapi informó ${mep:,.1f}, más de 2% por encima del CCL (error de la fuente); "
+                      "se usa el último MEP válido del Tablero")
+        mep = None
     if not mep or not ccl:
         it = load(DATA_TABLERO, {}).get("items", {})
         mep = mep or num(it.get("mep", {}).get("valor"))
@@ -142,7 +146,32 @@ def dolares(avisos):
         serie.sort()
     except Exception as e:  # noqa: BLE001
         avisos.append(f"Historia MEP (argentinadatos): {e}")
+    # Control de la historia del MEP contra el CCL de la misma fecha.
+    if serie:
+        try:
+            ccl_h = {x["fecha"][:10].replace("/", "-"): num(x.get("venta"))
+                     for x in get_json("https://api.argentinadatos.com/v1/cotizaciones/dolares/contadoconliqui")}
+            malos = [f for f, v in serie if not mep_es_valido(v, ccl_h.get(f))]
+            if malos:
+                serie = [(f, v) for f, v in serie if f not in set(malos)]
+                avisos.append(f"Historia MEP: se descartó el dato de {', '.join(f'{f[8:10]}/{f[5:7]}' for f in malos)} "
+                              "porque la fuente lo informó más de 2% por encima del CCL")
+        except Exception as e:  # noqa: BLE001
+            avisos.append(f"Historia CCL (argentinadatos), sin control del MEP: {e}")
     return mep, ccl, serie, fuente
+
+
+def mep_es_valido(mep, ccl) -> bool:
+    """
+    El MEP cotiza por debajo del CCL (en el último año, entre 1% y 6% abajo; nunca arriba). Un MEP más de
+    2% por encima del CCL de la misma fecha es un error de la fuente (pasó del 24 al 27/12/2026: dolarapi
+    informó $1.928,8 con el CCL en $1.751) y no se usa. Es la misma regla que usa el Tablero.
+    """
+    if not mep:
+        return False
+    if not ccl:
+        return True
+    return mep <= ccl * 1.02
 
 
 # ---------------------------------------------------------------- BYMA (data912)
