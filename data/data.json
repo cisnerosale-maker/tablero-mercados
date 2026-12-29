@@ -1,13 +1,13 @@
 {
- "actualizado": "2026-12-28T22:28-03:00",
+ "actualizado": "2026-12-29T00:06-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
    "unidad": "US$/lb",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 5.509,
+   "valor": 5.486,
    "anterior": 5.455,
-   "var_pct": 0.98,
+   "var_pct": 0.57,
    "mm50": 5.882,
    "mm200": 6.176,
    "prom_anio": 6.115,
@@ -134,7 +134,7 @@
     5.389,
     5.411,
     5.455,
-    5.509
+    5.486
    ]
   },
   "oro": {
@@ -277,9 +277,9 @@
    "nombre": "Plata",
    "unidad": "US$/oz",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 42.5,
+   "valor": 42.43,
    "anterior": 42.42,
-   "var_pct": 0.18,
+   "var_pct": 0.01,
    "mm50": 47.37,
    "mm200": 62.7,
    "prom_anio": 67.19,
@@ -406,16 +406,16 @@
     40.98,
     41.46,
     42.42,
-    42.5
+    42.43
    ]
   },
   "brent": {
    "nombre": "Petróleo Brent",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 88.76,
+   "valor": 88.83,
    "anterior": 90.8,
-   "var_pct": -2.25,
+   "var_pct": -2.17,
    "mm50": 96.99,
    "mm200": 96.24,
    "prom_anio": 91.37,
@@ -542,16 +542,16 @@
     93.9,
     90.65,
     90.8,
-    88.76
+    88.83
    ]
   },
   "wti": {
    "nombre": "Petróleo WTI",
    "unidad": "US$/barril",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 80.73,
+   "valor": 80.79,
    "anterior": 80.93,
-   "var_pct": -0.25,
+   "var_pct": -0.17,
    "mm50": 87.99,
    "mm200": 89.47,
    "prom_anio": 85.0,
@@ -678,16 +678,16 @@
     84.34,
     81.29,
     80.93,
-    80.73
+    80.79
    ]
   },
   "soja": {
    "nombre": "Soja (Chicago)",
    "unidad": "US$/tn",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 461.2,
+   "valor": 461.7,
    "anterior": 470.0,
-   "var_pct": -1.86,
+   "var_pct": -1.76,
    "mm50": 456.4,
    "mm200": 445.4,
    "prom_anio": 437.7,
@@ -814,9 +814,9 @@
     465.7,
     472.1,
     470.0,
-    461.2
+    461.7
    ],
-   "chicago_cents_bu": 1255.25,
+   "chicago_cents_bu": 1256.5,
    "rosario": {
     "ars_tn": 585000.0,
     "var_pct": 1.39,
@@ -829,9 +829,9 @@
    "nombre": "Maíz (Chicago)",
    "unidad": "US$/tn",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 172.6,
+   "valor": 173.2,
    "anterior": 175.5,
-   "var_pct": -1.63,
+   "var_pct": -1.29,
    "mm50": 175.3,
    "mm200": 180.6,
    "prom_anio": 178.6,
@@ -958,9 +958,9 @@
     174.3,
     176.0,
     175.5,
-    172.6
+    173.2
    ],
-   "chicago_cents_bu": 438.5,
+   "chicago_cents_bu": 440.0,
    "rosario": {
     "ars_tn": 291600.0,
     "var_pct": 0.07,
@@ -974,9 +974,9 @@
    "nombre": "Trigo (Chicago)",
    "unidad": "US$/tn",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 198.1,
+   "valor": 198.8,
    "anterior": 202.2,
-   "var_pct": -2.0,
+   "var_pct": -1.68,
    "mm50": 213.3,
    "mm200": 230.7,
    "prom_anio": 224.7,
@@ -1103,9 +1103,9 @@
     201.2,
     203.3,
     202.2,
-    198.1
+    198.8
    ],
-   "chicago_cents_bu": 539.25,
+   "chicago_cents_bu": 541.0,
    "rosario": {
     "ars_tn": 332100.0,
     "var_pct": 0.06,
@@ -1997,9 +1997,9 @@
    "nombre": "Índice dólar (DXY)",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 106.36,
+   "valor": 106.41,
    "anterior": 106.06,
-   "var_pct": 0.29,
+   "var_pct": 0.33,
    "mm50": 103.77,
    "mm200": 100.88,
    "prom_anio": 100.33,
@@ -2126,7 +2126,7 @@
     106.11,
     106.37,
     106.06,
-    106.36
+    106.41
    ]
   },
   "ust10": {
@@ -3506,12 +3506,12 @@
    "valor": 20.25,
    "anterior": 20.25,
    "var_pct": 0.0,
-   "mm50": 19.53,
+   "mm50": 19.55,
    "mm200": null,
-   "prom_anio": 19.45,
+   "prom_anio": 19.46,
    "max52": 20.25,
    "min52": 19.25,
-   "fecha": "2026-12-28",
+   "fecha": "2026-12-29",
    "serie": [
     19.25,
     19.25,
@@ -3569,6 +3569,7 @@
     19.25,
     19.25,
     19.25,
+    20.25,
     20.25,
     20.25,
     20.25,
@@ -4031,7 +4032,7 @@
    "prom_anio": 14.33,
    "max52": 14.75,
    "min52": 13.75,
-   "fecha": "2026-12-28",
+   "fecha": "2026-12-29",
    "serie": [
     14.0,
     14.0,
@@ -4049,7 +4050,7 @@
     14.0,
     14.0,
     14.0,
-    14.0,
+    13.75,
     13.75,
     13.75,
     13.75,
@@ -4355,6 +4356,6 @@
  },
  "errores": [
   "IPSA: Yahoo no tiene el índice actualizado con ningún código conocido; se muestra el ETF ECH (en US$)",
-  "Yahoo no trajo la rueda del 15/12, 25/12, 28/12 para eurusd, ipsa, merval, usdbrl, usdclp: se usa el último precio guardado de esa rueda"
+  "Yahoo no trajo la rueda del 15/12, 25/12 para eurusd, merval, usdbrl, usdclp: se usa el último precio guardado de esa rueda"
  ]
 }
