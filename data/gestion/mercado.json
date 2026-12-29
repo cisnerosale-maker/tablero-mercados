@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T01:22-03:00",
+ "actualizado": "2026-12-29T08:36-03:00",
  "fuente": "Yahoo Finance",
  "tickers": {
   "AAPL": {
@@ -1274,7 +1274,5 @@
    "ratios_fecha": "2026-12-29"
   }
  },
- "avisos": [
-  "Yahoo no trajo la rueda del 28/12 para TGNO4.BA: se usa el último precio guardado de esa rueda"
- ]
+ "avisos": []
 }
