@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-30T20:12-03:00",
+ "actualizado": "2026-12-30T20:14-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
@@ -1998,13 +1998,13 @@
    "nombre": "Índice dólar (DXY)",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 106.97,
+   "valor": 106.98,
    "anterior": 106.81,
-   "var_pct": 0.15,
+   "var_pct": 0.16,
    "mm50": 103.97,
    "mm200": 100.95,
    "prom_anio": 100.39,
-   "max52": 106.97,
+   "max52": 106.98,
    "min52": 96.22,
    "fecha": "2026-12-30",
    "serie": [
@@ -2127,7 +2127,7 @@
     106.06,
     106.4,
     106.81,
-    106.97
+    106.98
    ]
   },
   "ust10": {
