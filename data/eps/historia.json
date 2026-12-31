@@ -11140,6 +11140,13 @@
      "eps_ltm": 2.09,
      "fuente": "stockmcp",
      "cargado": "2026-11-19"
+    },
+    {
+     "fin": "2026-11-30",
+     "eps": 0.37,
+     "eps_ltm": 1.92,
+     "fuente": "Yahoo",
+     "cargado": "2026-12-31"
     }
    ],
    "splits": [],
@@ -11263,6 +11270,11 @@
      "fecha": "2026-08-31",
      "cargado": "2026-11-19",
      "fuente": "stockmcp"
+    },
+    "2026-11-30": {
+     "cierre": 36.27,
+     "fecha": "2026-11-30",
+     "cargado": "2026-12-31"
     }
    }
   },
