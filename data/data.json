@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-31T18:20-03:00",
+ "actualizado": "2026-12-31T18:21-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
@@ -1862,9 +1862,9 @@
    "nombre": "VIX",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 17.54,
+   "valor": 17.58,
    "anterior": 16.82,
-   "var_pct": 4.28,
+   "var_pct": 4.52,
    "mm50": 21.22,
    "mm200": 18.49,
    "prom_anio": 18.72,
@@ -1991,7 +1991,7 @@
     15.43,
     15.55,
     16.82,
-    17.54
+    17.58
    ]
   },
   "dxy": {
