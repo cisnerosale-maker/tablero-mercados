@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-31T16:17-03:00",
+ "actualizado": "2026-12-31T16:33-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
@@ -1117,7 +1117,7 @@
    "nombre": "S&P 500",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 7241.29,
+   "valor": 7241.45,
    "anterior": 7331.44,
    "var_pct": -1.23,
    "mm50": 7377.26,
@@ -1246,19 +1246,19 @@
     7418.97,
     7393.4,
     7331.44,
-    7241.29
+    7241.45
    ]
   },
   "nasdaq": {
    "nombre": "Nasdaq Composite",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 24386.6,
+   "valor": 24384.64,
    "anterior": 24729.82,
-   "var_pct": -1.39,
-   "mm50": 24726.09,
+   "var_pct": -1.4,
+   "mm50": 24726.05,
    "mm200": 25369.14,
-   "prom_anio": 24899.6,
+   "prom_anio": 24899.59,
    "max52": 27599.79,
    "min52": 20794.64,
    "fecha": "2026-12-31",
@@ -1382,19 +1382,19 @@
     25090.63,
     24936.33,
     24729.82,
-    24386.6
+    24384.64
    ]
   },
   "dji": {
    "nombre": "Dow Jones",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 49392.25,
+   "valor": 49403.78,
    "anterior": 49962.51,
-   "var_pct": -1.14,
-   "mm50": 50790.1,
-   "mm200": 50943.55,
-   "prom_anio": 50533.25,
+   "var_pct": -1.12,
+   "mm50": 50790.33,
+   "mm200": 50943.61,
+   "prom_anio": 50533.3,
    "max52": 54349.12,
    "min52": 45166.64,
    "fecha": "2026-12-31",
@@ -1518,7 +1518,7 @@
     50481.92,
     50455.94,
     49962.51,
-    49392.25
+    49403.78
    ]
   },
   "merval": {
@@ -1726,9 +1726,9 @@
    "nombre": "Chile: ETF ECH (en US$)",
    "unidad": "US$",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 33.94,
+   "valor": 34.04,
    "anterior": 34.21,
-   "var_pct": -0.77,
+   "var_pct": -0.48,
    "mm50": 35.01,
    "mm200": 38.84,
    "prom_anio": 39.77,
@@ -1855,16 +1855,16 @@
     34.35,
     33.96,
     34.21,
-    33.94
+    34.04
    ]
   },
   "vix": {
    "nombre": "VIX",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 18.63,
+   "valor": 18.45,
    "anterior": 16.82,
-   "var_pct": 10.76,
+   "var_pct": 9.69,
    "mm50": 21.24,
    "mm200": 18.49,
    "prom_anio": 18.72,
@@ -1991,20 +1991,20 @@
     15.43,
     15.55,
     16.82,
-    18.63
+    18.45
    ]
   },
   "dxy": {
    "nombre": "Índice dólar (DXY)",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 107.42,
+   "valor": 107.43,
    "anterior": 107.0,
-   "var_pct": 0.39,
+   "var_pct": 0.41,
    "mm50": 104.09,
    "mm200": 100.99,
    "prom_anio": 100.42,
-   "max52": 107.42,
+   "max52": 107.43,
    "min52": 96.22,
    "fecha": "2026-12-31",
    "serie": [
@@ -2127,7 +2127,7 @@
     106.4,
     106.81,
     107.0,
-    107.42
+    107.43
    ]
   },
   "ust10": {
