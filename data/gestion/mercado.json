@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-31T18:25-03:00",
+ "actualizado": "2026-12-31T18:41-03:00",
  "fuente": "Yahoo Finance",
  "tickers": {
   "AAPL": {
@@ -439,11 +439,11 @@
    "ratios_fecha": "2026-12-31"
   },
   "EQX": {
-   "precio": 8.94,
+   "precio": 8.88,
    "fecha": "2026-12-31",
-   "var_dia": 1.59,
+   "var_dia": 0.91,
    "ma200": 11.44,
-   "dist_ma200": -21.8,
+   "dist_ma200": -22.4,
    "max52": 18.76,
    "min52": 8.39,
    "pe_ltm": 22.07,
@@ -1067,7 +1067,7 @@
    "ratios_fecha": "2026-12-31"
   },
   "SPY": {
-   "precio": 723.38,
+   "precio": 723.41,
    "fecha": "2026-12-31",
    "var_dia": -0.85,
    "ma200": 738.34,
