@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-31T18:21-03:00",
+ "actualizado": "2026-12-31T18:36-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
@@ -1862,10 +1862,10 @@
    "nombre": "VIX",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 17.58,
+   "valor": 17.69,
    "anterior": 16.82,
-   "var_pct": 4.52,
-   "mm50": 21.22,
+   "var_pct": 5.17,
+   "mm50": 21.23,
    "mm200": 18.49,
    "prom_anio": 18.72,
    "max52": 35.89,
@@ -1991,20 +1991,20 @@
     15.43,
     15.55,
     16.82,
-    17.58
+    17.69
    ]
   },
   "dxy": {
    "nombre": "Índice dólar (DXY)",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 107.5,
+   "valor": 107.49,
    "anterior": 107.0,
-   "var_pct": 0.46,
+   "var_pct": 0.45,
    "mm50": 104.09,
    "mm200": 100.99,
    "prom_anio": 100.42,
-   "max52": 107.5,
+   "max52": 107.49,
    "min52": 96.22,
    "fecha": "2026-12-31",
    "serie": [
@@ -2127,7 +2127,7 @@
     106.4,
     106.81,
     107.0,
-    107.5
+    107.49
    ]
   },
   "ust10": {
