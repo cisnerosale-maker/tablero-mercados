@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-31T15:30-03:00",
+ "actualizado": "2026-12-31T15:46-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
@@ -1117,12 +1117,12 @@
    "nombre": "S&P 500",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 7230.9,
+   "valor": 7236.79,
    "anterior": 7331.44,
-   "var_pct": -1.37,
-   "mm50": 7377.05,
-   "mm200": 7404.6,
-   "prom_anio": 7297.6,
+   "var_pct": -1.29,
+   "mm50": 7377.17,
+   "mm200": 7404.63,
+   "prom_anio": 7297.62,
    "max52": 7818.93,
    "min52": 6343.72,
    "fecha": "2026-12-31",
@@ -1246,19 +1246,19 @@
     7418.97,
     7393.4,
     7331.44,
-    7230.9
+    7236.79
    ]
   },
   "nasdaq": {
    "nombre": "Nasdaq Composite",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 24338.37,
+   "valor": 24360.96,
    "anterior": 24729.82,
-   "var_pct": -1.58,
-   "mm50": 24725.13,
-   "mm200": 25368.9,
-   "prom_anio": 24899.41,
+   "var_pct": -1.49,
+   "mm50": 24725.58,
+   "mm200": 25369.02,
+   "prom_anio": 24899.5,
    "max52": 27599.79,
    "min52": 20794.64,
    "fecha": "2026-12-31",
@@ -1382,19 +1382,19 @@
     25090.63,
     24936.33,
     24729.82,
-    24338.37
+    24360.96
    ]
   },
   "dji": {
    "nombre": "Dow Jones",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 49314.38,
+   "valor": 49359.44,
    "anterior": 49962.51,
-   "var_pct": -1.3,
-   "mm50": 50788.54,
-   "mm200": 50943.16,
-   "prom_anio": 50532.94,
+   "var_pct": -1.21,
+   "mm50": 50789.45,
+   "mm200": 50943.39,
+   "prom_anio": 50533.12,
    "max52": 54349.12,
    "min52": 45166.64,
    "fecha": "2026-12-31",
@@ -1518,7 +1518,7 @@
     50481.92,
     50455.94,
     49962.51,
-    49314.38
+    49359.44
    ]
   },
   "merval": {
@@ -1726,9 +1726,9 @@
    "nombre": "Chile: ETF ECH (en US$)",
    "unidad": "US$",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 33.98,
+   "valor": 34.09,
    "anterior": 34.21,
-   "var_pct": -0.67,
+   "var_pct": -0.35,
    "mm50": 35.01,
    "mm200": 38.84,
    "prom_anio": 39.77,
@@ -1855,17 +1855,17 @@
     34.35,
     33.96,
     34.21,
-    33.98
+    34.09
    ]
   },
   "vix": {
    "nombre": "VIX",
    "unidad": "puntos",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 19.21,
+   "valor": 19.01,
    "anterior": 16.82,
-   "var_pct": 14.21,
-   "mm50": 21.26,
+   "var_pct": 13.02,
+   "mm50": 21.25,
    "mm200": 18.49,
    "prom_anio": 18.72,
    "max52": 35.89,
@@ -1991,7 +1991,7 @@
     15.43,
     15.55,
     16.82,
-    19.21
+    19.01
    ]
   },
   "dxy": {
@@ -2134,9 +2134,9 @@
    "nombre": "Bono EE.UU. 10 años",
    "unidad": "% anual",
    "fuente": "Yahoo Finance (demora ~15 min)",
-   "valor": 5.2,
+   "valor": 5.21,
    "anterior": 5.06,
-   "var_pct": 2.85,
+   "var_pct": 2.97,
    "mm50": 4.99,
    "mm200": 4.72,
    "prom_anio": 4.61,
@@ -2263,7 +2263,7 @@
     5.04,
     5.06,
     5.06,
-    5.2
+    5.21
    ]
   },
   "usdbrl": {
