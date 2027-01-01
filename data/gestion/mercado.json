@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-31T22:59-03:00",
+ "actualizado": "2026-12-31T23:45-03:00",
  "fuente": "Yahoo Finance",
  "tickers": {
   "AAPL": {
@@ -1274,7 +1274,5 @@
    "ratios_fecha": "2026-12-31"
   }
  },
- "avisos": [
-  "Yahoo no trajo la rueda del 31/12 para AAPL, ADBE, ADP, AMAT, AMD, AMZN, ANT, ASML y 76 más: se usa el último precio guardado de esa rueda"
- ]
+ "avisos": []
 }
