@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-31T19:53-03:00",
+ "actualizado": "2026-12-31T22:28-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
@@ -2813,7 +2813,7 @@
     1655.0
    ],
    "compra": 1605.0,
-   "actualizado": "2026-12-30T21:05:00.000Z"
+   "actualizado": "2026-12-30T21:55:00.000Z"
   },
   "mep": {
    "nombre": "Dólar MEP",
@@ -2951,7 +2951,7 @@
     1667.5
    ],
    "compra": 1641.4,
-   "actualizado": "2026-12-31T21:06:00.000Z"
+   "actualizado": "2027-01-01T01:21:00.000Z"
   },
   "ccl": {
    "nombre": "Dólar CCL",
@@ -3089,7 +3089,7 @@
     1750.6
    ],
    "compra": 1742.2,
-   "actualizado": "2026-12-31T21:06:00.000Z"
+   "actualizado": "2027-01-01T01:21:00.000Z"
   },
   "mayorista": {
    "nombre": "Dólar mayorista",
@@ -4359,6 +4359,6 @@
  },
  "errores": [
   "IPSA: Yahoo no tiene el índice actualizado con ningún código conocido; se muestra el ETF ECH (en US$)",
-  "Yahoo no trajo la rueda del 25/12 para eurusd, usdbrl, usdclp: se usa el último precio guardado de esa rueda"
+  "Yahoo no trajo la rueda del 25/12, 31/12 para eurusd, ipsa, usdbrl, usdclp: se usa el último precio guardado de esa rueda"
  ]
 }
