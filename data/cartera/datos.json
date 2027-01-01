@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-31T19:56-03:00",
+ "actualizado": "2026-12-31T22:59-03:00",
  "fund_actualizado": "2026-12-31T19:56-03:00",
  "dolar": {
   "mep": 1667.5,
@@ -1686,7 +1686,9 @@
   }
  },
  "manual": {},
- "avisos": [],
+ "avisos": [
+  "Yahoo no trajo la rueda del 31/12 para ADBE, AMD, AMZN, AXP, BABA, BBD, BMA, BRK-B y 19 más: se usa el último precio guardado de esa rueda"
+ ],
  "diagnostico": {
   "fci_iol_n": 23,
   "fci_cafci": "Expecting value: line 1 column 1 (char 0)"
