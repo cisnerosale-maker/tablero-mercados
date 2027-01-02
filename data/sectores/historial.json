@@ -7650,6 +7650,261 @@
      null
     ]
    }
+  },
+  "2027-01-02": {
+   "Communication Services": {
+    "dif": -9.2,
+    "pe": [
+     16.66,
+     16.66
+    ],
+    "pe_fwd": [
+     17.03,
+     null
+    ],
+    "pb": [
+     4.47,
+     null
+    ],
+    "ev_ebitda": [
+     13.08,
+     null
+    ],
+    "ps": [
+     2.2,
+     null
+    ]
+   },
+   "Consumer Discretionary": {
+    "dif": -3.0,
+    "pe": [
+     24.51,
+     24.51
+    ],
+    "pe_fwd": [
+     25.11,
+     null
+    ],
+    "pb": [
+     7.82,
+     null
+    ],
+    "ev_ebitda": [
+     19.18,
+     null
+    ],
+    "ps": [
+     2.53,
+     null
+    ]
+   },
+   "Consumer Staples": {
+    "dif": 17.0,
+    "pe": [
+     24.84,
+     24.84
+    ],
+    "pe_fwd": [
+     23.59,
+     null
+    ],
+    "pb": [
+     7.67,
+     null
+    ],
+    "ev_ebitda": [
+     17.06,
+     null
+    ],
+    "ps": [
+     1.45,
+     null
+    ]
+   },
+   "Energy": {
+    "dif": -18.2,
+    "pe": [
+     13.67,
+     13.67
+    ],
+    "pe_fwd": [
+     11.54,
+     null
+    ],
+    "pb": [
+     2.5,
+     null
+    ],
+    "ev_ebitda": [
+     7.35,
+     null
+    ],
+    "ps": [
+     1.58,
+     null
+    ]
+   },
+   "Financials": {
+    "dif": 9.2,
+    "pe": [
+     15.71,
+     15.71
+    ],
+    "pe_fwd": [
+     14.58,
+     null
+    ],
+    "pb": [
+     2.46,
+     null
+    ],
+    "ev_ebitda": [
+     18.86,
+     null
+    ],
+    "ps": [
+     3.4,
+     null
+    ]
+   },
+   "Health Care": {
+    "dif": 40.7,
+    "pe": [
+     30.39,
+     30.39
+    ],
+    "pe_fwd": [
+     19.17,
+     null
+    ],
+    "pb": [
+     6.05,
+     null
+    ],
+    "ev_ebitda": [
+     18.67,
+     null
+    ],
+    "ps": [
+     1.77,
+     null
+    ]
+   },
+   "Industrials": {
+    "dif": 21.6,
+    "pe": [
+     25.53,
+     25.53
+    ],
+    "pe_fwd": [
+     22.1,
+     null
+    ],
+    "pb": [
+     7.08,
+     null
+    ],
+    "ev_ebitda": [
+     17.57,
+     null
+    ],
+    "ps": [
+     2.85,
+     null
+    ]
+   },
+   "Information Technology": {
+    "dif": -5.4,
+    "pe": [
+     25.27,
+     25.27
+    ],
+    "pe_fwd": [
+     16.22,
+     null
+    ],
+    "pb": [
+     11.77,
+     null
+    ],
+    "ev_ebitda": [
+     19.52,
+     null
+    ],
+    "ps": [
+     7.19,
+     null
+    ]
+   },
+   "Materials": {
+    "dif": 14.2,
+    "pe": [
+     21.85,
+     21.85
+    ],
+    "pe_fwd": [
+     16.92,
+     null
+    ],
+    "pb": [
+     3.18,
+     null
+    ],
+    "ev_ebitda": [
+     12.7,
+     null
+    ],
+    "ps": [
+     1.81,
+     null
+    ]
+   },
+   "Real Estate": {
+    "dif": null,
+    "pe": [
+     30.08,
+     30.08
+    ],
+    "pe_fwd": [
+     34.88,
+     null
+    ],
+    "pb": [
+     3.25,
+     null
+    ],
+    "ev_ebitda": [
+     21.93,
+     null
+    ],
+    "ps": [
+     5.63,
+     null
+    ]
+   },
+   "Utilities": {
+    "dif": -9.2,
+    "pe": [
+     17.39,
+     17.39
+    ],
+    "pe_fwd": [
+     16.84,
+     null
+    ],
+    "pb": [
+     2.21,
+     null
+    ],
+    "ev_ebitda": [
+     13.48,
+     null
+    ],
+    "ps": [
+     2.68,
+     null
+    ]
+   }
   }
  }
 }
