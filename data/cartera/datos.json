@@ -1,18 +1,18 @@
 {
- "actualizado": "2027-01-01T23:42-03:00",
- "fund_actualizado": "2027-01-01T23:42-03:00",
+ "actualizado": "2027-01-02T11:34-03:00",
+ "fund_actualizado": "2027-01-02T11:33-03:00",
  "dolar": {
   "mep": 1667.5,
   "ccl": 1750.6,
   "fuente": "dolarapi.com",
   "mep_ant": 1667.5,
   "mep_30": 1662.3,
-  "f30": "2026-12-02",
+  "f30": "2026-12-03",
   "mep_anio": 1667.5,
   "fanio": "2026-12-31"
  },
  "bases": {
-  "d30": "2026-12-02",
+  "d30": "2026-12-03",
   "anio": "2026-12-31"
  },
  "precios": {
@@ -21,10 +21,10 @@
    "precio": 10190.0,
    "ant": 10240.176867,
    "var_dia": -0.49,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
-   "p30": 8950.0,
-   "f30": "2026-12-02",
+   "p30": 8710.0,
+   "f30": "2026-12-03",
    "panio": 10190.0,
    "fanio": "2026-12-30"
   },
@@ -33,10 +33,10 @@
    "precio": 1440.0,
    "ant": 1457.932571,
    "var_dia": -1.23,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
-   "p30": 1446.0,
-   "f30": "2026-12-02",
+   "p30": 1440.0,
+   "f30": "2026-12-03",
    "panio": 1440.0,
    "fanio": "2026-12-30"
   },
@@ -45,10 +45,10 @@
    "precio": 5485.0,
    "ant": 5480.067939,
    "var_dia": 0.09,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
-   "p30": 4690.0,
-   "f30": "2026-12-02",
+   "p30": 4625.0,
+   "f30": "2026-12-03",
    "panio": 5495.0,
    "fanio": "2026-12-30"
   },
@@ -57,10 +57,10 @@
    "precio": 2040.0,
    "ant": 2030.052742,
    "var_dia": 0.49,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
-   "p30": 1920.0,
-   "f30": "2026-12-02",
+   "p30": 1965.0,
+   "f30": "2026-12-03",
    "panio": 2025.0,
    "fanio": "2026-12-30"
   },
@@ -69,10 +69,10 @@
    "precio": 4975.0,
    "ant": 4975.0,
    "var_dia": 0.0,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
-   "p30": 4430.0,
-   "f30": "2026-12-02",
+   "p30": 4307.5,
+   "f30": "2026-12-03",
    "panio": 4975.0,
    "fanio": "2026-12-30"
   },
@@ -81,10 +81,10 @@
    "precio": 6635.0,
    "ant": 6629.696243,
    "var_dia": 0.08,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
-   "p30": 6015.0,
-   "f30": "2026-12-02",
+   "p30": 5700.0,
+   "f30": "2026-12-03",
    "panio": 6630.0,
    "fanio": "2026-12-30"
   },
@@ -93,10 +93,10 @@
    "precio": 2855.0,
    "ant": 2877.444064,
    "var_dia": -0.78,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
-   "p30": 2800.0,
-   "f30": "2026-12-02",
+   "p30": 2757.5,
+   "f30": "2026-12-03",
    "panio": 2825.0,
    "fanio": "2026-12-30"
   },
@@ -105,8 +105,8 @@
    "precio": 82.190002,
    "fecha": "2026-12-31",
    "ant": 81.580002,
-   "p30": 88.239998,
-   "f30": "2026-12-02",
+   "p30": 87.260002,
+   "f30": "2026-12-03",
    "panio": 82.190002,
    "fanio": "2026-12-31",
    "fuente": "Yahoo Finance"
@@ -116,8 +116,8 @@
    "precio": 2.78,
    "fecha": "2026-12-31",
    "ant": 2.74,
-   "p30": 2.55,
-   "f30": "2026-12-02",
+   "p30": 2.79,
+   "f30": "2026-12-03",
    "panio": 2.78,
    "fanio": "2026-12-31",
    "fuente": "Yahoo Finance"
@@ -127,8 +127,8 @@
    "precio": 281.25,
    "fecha": "2026-12-31",
    "ant": 282.049988,
-   "p30": 291.630005,
-   "f30": "2026-12-02",
+   "p30": 291.709991,
+   "f30": "2026-12-03",
    "panio": 281.25,
    "fanio": "2026-12-31",
    "fuente": "Yahoo Finance"
@@ -138,8 +138,8 @@
    "precio": 703.130005,
    "fecha": "2026-12-31",
    "ant": 705.190002,
-   "p30": 646.299988,
-   "f30": "2026-12-02",
+   "p30": 627.51001,
+   "f30": "2026-12-03",
    "panio": 703.130005,
    "fanio": "2026-12-31",
    "fuente": "Yahoo Finance"
@@ -149,8 +149,8 @@
    "precio": 27.93,
    "fecha": "2026-12-31",
    "ant": 28.42,
-   "p30": 30.74,
-   "f30": "2026-12-02",
+   "p30": 31.469999,
+   "f30": "2026-12-03",
    "panio": 27.93,
    "fanio": "2026-12-31",
    "fuente": "Yahoo Finance"
@@ -160,8 +160,8 @@
    "precio": 48.450001,
    "fecha": "2026-12-31",
    "ant": 48.52,
-   "p30": 50.650002,
-   "f30": "2026-12-02",
+   "p30": 50.790001,
+   "f30": "2026-12-03",
    "panio": 48.450001,
    "fanio": "2026-12-31",
    "fuente": "Yahoo Finance"
@@ -171,8 +171,8 @@
    "precio": 24.27,
    "fecha": "2026-12-31",
    "ant": 24.209999,
-   "p30": 23.049999,
-   "f30": "2026-12-02",
+   "p30": 22.889999,
+   "f30": "2026-12-03",
    "panio": 24.27,
    "fanio": "2026-12-31",
    "fuente": "Yahoo Finance"
@@ -182,10 +182,10 @@
    "precio": 7970.0,
    "ant": 8074.974671,
    "var_dia": -1.3,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
-   "p30": 8850.0,
-   "f30": "2026-12-02",
+   "p30": 8615.0,
+   "f30": "2026-12-03",
    "panio": 7950.0,
    "fanio": "2026-12-30"
   },
@@ -194,10 +194,10 @@
    "precio": 82625.0,
    "ant": 82625.0,
    "var_dia": 0.0,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
-   "p30": 79425.0,
-   "f30": "2026-12-02",
+   "p30": 85575.0,
+   "f30": "2026-12-03",
    "panio": 82200.0,
    "fanio": "2026-12-30"
   },
@@ -206,10 +206,10 @@
    "precio": 3285.0,
    "ant": 3289.934902,
    "var_dia": -0.15,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
-   "p30": 3182.5,
-   "f30": "2026-12-02",
+   "p30": 3140.0,
+   "f30": "2026-12-03",
    "panio": 3285.0,
    "fanio": "2026-12-30"
   },
@@ -218,10 +218,10 @@
    "precio": 35160.0,
    "ant": 35379.351982,
    "var_dia": -0.62,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
-   "p30": 37480.0,
-   "f30": "2026-12-02",
+   "p30": 36440.0,
+   "f30": "2026-12-03",
    "panio": 35160.0,
    "fanio": "2026-12-30"
   },
@@ -230,10 +230,10 @@
    "precio": 15830.0,
    "ant": 15690.355833,
    "var_dia": 0.89,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
-   "p30": 17230.0,
-   "f30": "2026-12-02",
+   "p30": 17020.0,
+   "f30": "2026-12-03",
    "panio": 15700.0,
    "fanio": "2026-12-30"
   },
@@ -242,10 +242,10 @@
    "precio": 4217.5,
    "ant": 4217.5,
    "var_dia": 0.0,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
-   "p30": 4640.0,
-   "f30": "2026-12-02",
+   "p30": 4485.0,
+   "f30": "2026-12-03",
    "panio": 4232.5,
    "fanio": "2026-12-30"
   },
@@ -254,10 +254,10 @@
    "precio": 46920.0,
    "ant": 46561.47663,
    "var_dia": 0.77,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
-   "p30": 46060.0,
-   "f30": "2026-12-02",
+   "p30": 45640.0,
+   "f30": "2026-12-03",
    "panio": 46940.0,
    "fanio": "2026-12-30"
   },
@@ -266,10 +266,10 @@
    "precio": 8480.0,
    "ant": 8539.778449,
    "var_dia": -0.7,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
-   "p30": 8850.0,
-   "f30": "2026-12-02",
+   "p30": 8785.0,
+   "f30": "2026-12-03",
    "panio": 8490.0,
    "fanio": "2026-12-30"
   },
@@ -278,10 +278,10 @@
    "precio": 21280.0,
    "ant": 21590.909091,
    "var_dia": -1.44,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
-   "p30": 22300.0,
-   "f30": "2026-12-02",
+   "p30": 21800.0,
+   "f30": "2026-12-03",
    "panio": 21260.0,
    "fanio": "2026-12-30"
   },
@@ -290,10 +290,10 @@
    "precio": 51275.0,
    "ant": 52124.631493,
    "var_dia": -1.63,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
-   "p30": 47180.0,
-   "f30": "2026-12-02",
+   "p30": 45800.0,
+   "f30": "2026-12-03",
    "panio": 51000.0,
    "fanio": "2026-12-30"
   },
@@ -302,10 +302,10 @@
    "precio": 26920.0,
    "ant": 26740.836396,
    "var_dia": 0.67,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
-   "p30": 27840.0,
-   "f30": "2026-12-02",
+   "p30": 27180.0,
+   "f30": "2026-12-03",
    "panio": 26800.0,
    "fanio": "2026-12-30"
   },
@@ -314,10 +314,10 @@
    "precio": 9965.0,
    "ant": 10100.344618,
    "var_dia": -1.34,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
-   "p30": 11100.0,
-   "f30": "2026-12-02",
+   "p30": 11000.0,
+   "f30": "2026-12-03",
    "panio": 9970.0,
    "fanio": "2026-12-30"
   },
@@ -326,10 +326,11 @@
    "precio": 16650.0,
    "ant": 16830.081876,
    "var_dia": -1.07,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
-   "p30": 17210.0,
-   "f30": "2026-12-02",
+   "hist_fuente": "Yahoo (.BA)",
+   "p30": 17570.0,
+   "f30": "2026-12-03",
    "panio": 16650.0,
    "fanio": "2026-12-30"
   },
@@ -338,10 +339,10 @@
    "precio": 21270.0,
    "ant": 21299.819748,
    "var_dia": -0.14,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
-   "p30": 21640.0,
-   "f30": "2026-12-02",
+   "p30": 21600.0,
+   "f30": "2026-12-03",
    "panio": 21240.0,
    "fanio": "2026-12-30"
   },
@@ -350,10 +351,11 @@
    "precio": 66225.0,
    "ant": 66278.022418,
    "var_dia": -0.08,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
-   "p30": 72425.0,
-   "f30": "2026-12-02",
+   "hist_fuente": "Yahoo (.BA)",
+   "p30": 72700.0,
+   "f30": "2026-12-03",
    "panio": 66225.0,
    "fanio": "2026-12-30"
   },
@@ -362,10 +364,10 @@
    "precio": 42920.0,
    "ant": 42980.172241,
    "var_dia": -0.14,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
-   "p30": 41980.0,
-   "f30": "2026-12-02",
+   "p30": 41720.0,
+   "f30": "2026-12-03",
    "panio": 42900.0,
    "fanio": "2026-12-30"
   },
@@ -374,11 +376,11 @@
    "precio": 30120.0,
    "ant": 30501.265823,
    "var_dia": -1.25,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
    "hist_fuente": "Yahoo (.BA)",
-   "p30": 31120.0,
-   "f30": "2026-12-02",
+   "p30": 29820.0,
+   "f30": "2026-12-03",
    "panio": 30120.0,
    "fanio": "2026-12-30",
    "base_propia": true
@@ -388,15 +390,15 @@
    "precio": 120800.0,
    "ant": 117796.196977,
    "var_dia": 2.55,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
-   "p30": 107850.0,
-   "f30": "2026-12-02",
+   "p30": 107720.0,
+   "f30": "2026-12-03",
    "panio": 120800.0,
    "fanio": "2026-12-30",
    "precio_usd": 73.0,
    "bono": {
-    "tir": 13.43,
+    "tir": 13.44,
     "dur_mod": 3.58,
     "dur_mac": 4.06,
     "paridad": 71.3,
@@ -411,17 +413,17 @@
    "precio": 89200.0,
    "ant": 88046.589675,
    "var_dia": 1.31,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
-   "p30": 82500.0,
-   "f30": "2026-12-02",
+   "p30": 83170.0,
+   "f30": "2026-12-03",
    "panio": 89200.0,
    "fanio": "2026-12-30",
    "precio_usd": 53.66,
    "bono": {
-    "tir": 13.0,
+    "tir": 13.02,
     "dur_mod": 1.42,
-    "dur_mac": 1.61,
+    "dur_mac": 1.6,
     "paridad": 83.5,
     "residual": 64,
     "prox_pago": "2027-01-11",
@@ -434,10 +436,10 @@
    "precio": 119100.0,
    "ant": 118495.672072,
    "var_dia": 0.51,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
-   "p30": 108800.0,
-   "f30": "2026-12-02",
+   "p30": 109350.0,
+   "f30": "2026-12-03",
    "panio": 119100.0,
    "fanio": "2026-12-30",
    "precio_usd": 72.0,
@@ -457,11 +459,11 @@
    "precio": 98.29,
    "ant": 98.29983,
    "var_dia": -0.01,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
    "precio_usd": 98.29,
    "bono": {
-    "tir": 10.07,
+    "tir": 10.08,
     "dur_mod": 2.18,
     "dur_mac": 2.4,
     "paridad": 95.8,
@@ -470,8 +472,8 @@
     "prox_monto": 4.0,
     "vencimiento": "2029-09-08"
    },
-   "p30": 96.9,
-   "f30": "2026-12-02",
+   "p30": 98.99,
+   "f30": "2026-12-03",
    "base_propia": true,
    "panio": 98.29,
    "fanio": "2026-12-31"
@@ -481,7 +483,7 @@
    "precio": 176350.0,
    "ant": 175822.532403,
    "var_dia": 0.3,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
    "precio_usd": 106.9,
    "bono": {
@@ -494,8 +496,8 @@
     "prox_monto": 4.0,
     "vencimiento": "2035-03-31"
    },
-   "p30": 166000.0,
-   "f30": "2026-12-02",
+   "p30": 168920.0,
+   "f30": "2026-12-03",
    "base_propia": true,
    "panio": 176350.0,
    "fanio": "2026-12-31"
@@ -505,12 +507,12 @@
    "precio": 169640.0,
    "ant": 168260.26582,
    "var_dia": 0.82,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
    "precio_usd": 103.0,
    "bono": {
-    "tir": 6.69,
-    "dur_mod": 0.69,
+    "tir": 6.72,
+    "dur_mod": 0.68,
     "dur_mac": 0.73,
     "paridad": 101.0,
     "residual": 100,
@@ -518,8 +520,8 @@
     "prox_monto": 4,
     "vencimiento": "2027-10-03"
    },
-   "p30": 167810.0,
-   "f30": "2026-12-02",
+   "p30": 167010.0,
+   "f30": "2026-12-03",
    "base_propia": true,
    "panio": 169640.0,
    "fanio": "2026-12-31"
@@ -529,21 +531,21 @@
    "precio": 171330.0,
    "ant": 168997.829947,
    "var_dia": 1.38,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
    "precio_usd": 103.2,
    "bono": {
-    "tir": 7.05,
+    "tir": 7.06,
     "dur_mod": 1.77,
-    "dur_mac": 1.9,
+    "dur_mac": 1.89,
     "paridad": 100.1,
     "residual": 100,
     "prox_pago": "2027-01-24",
     "prox_monto": 3.5,
     "vencimiento": "2029-01-23"
    },
-   "p30": 171700.0,
-   "f30": "2026-12-02",
+   "p30": 169750.0,
+   "f30": "2026-12-03",
    "base_propia": true,
    "panio": 171330.0,
    "fanio": "2026-12-31"
@@ -553,21 +555,21 @@
    "precio": 103.3,
    "ant": 103.996778,
    "var_dia": -0.67,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
    "precio_usd": 103.3,
    "bono": {
-    "tir": 5.32,
+    "tir": 5.34,
     "dur_mod": 0.73,
     "dur_mac": 0.77,
-    "paridad": 101.7,
+    "paridad": 101.6,
     "residual": 100,
     "prox_pago": "2027-04-16",
     "prox_monto": 3.75,
     "vencimiento": "2027-10-16"
    },
-   "p30": 103.3,
-   "f30": "2026-12-02",
+   "p30": 104.7,
+   "f30": "2026-12-03",
    "base_propia": true,
    "panio": 103.3,
    "fanio": "2026-12-31"
@@ -577,21 +579,21 @@
    "precio": 110.0,
    "ant": 108.203817,
    "var_dia": 1.66,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
    "precio_usd": 110.0,
    "bono": {
     "tir": 7.16,
     "dur_mod": 4.47,
     "dur_mac": 4.79,
-    "paridad": 106.0,
+    "paridad": 105.9,
     "residual": 100,
     "prox_pago": "2027-01-17",
     "prox_monto": 4.15,
     "vencimiento": "2034-01-17"
    },
-   "p30": 103.8,
-   "f30": "2026-12-02",
+   "p30": 104.1,
+   "f30": "2026-12-03",
    "base_propia": true,
    "panio": 110.0,
    "fanio": "2026-12-31"
@@ -601,12 +603,12 @@
    "precio": 102.0,
    "ant": 102.245389,
    "var_dia": -0.24,
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "fuente": "data912 (BYMA)",
    "precio_usd": 102.0,
    "bono": {
     "tir": 6.46,
-    "dur_mod": 2.12,
+    "dur_mod": 2.11,
     "dur_mac": 2.25,
     "paridad": 101.4,
     "residual": 100,
@@ -614,8 +616,8 @@
     "prox_monto": 3.5,
     "vencimiento": "2029-06-02"
    },
-   "p30": 100.4,
-   "f30": "2026-12-02",
+   "p30": 100.65,
+   "f30": "2026-12-03",
    "base_propia": true,
    "panio": 102.0,
    "fanio": "2026-12-31"
@@ -626,8 +628,8 @@
    "fecha": "2026-12-30",
    "fondo_fuente": "Delta Ahorro Plus - Clase A",
    "ant": 418.60493,
-   "p30": 414.62487,
-   "f30": "2026-12-02",
+   "p30": 414.292734,
+   "f30": "2026-12-03",
    "panio": 419.768254,
    "fanio": "2026-12-30",
    "fuente": "argentinadatos.com (CAFCI)",
@@ -639,8 +641,8 @@
    "fecha": "2026-12-30",
    "fondo_fuente": "Fima Capital Plus - Clase A",
    "ant": 102.452779,
-   "p30": 101.176311,
-   "f30": "2026-12-02",
+   "p30": 101.241838,
+   "f30": "2026-12-03",
    "panio": 102.54521,
    "fanio": "2026-12-30",
    "fuente": "argentinadatos.com (CAFCI)",
@@ -652,8 +654,8 @@
    "fecha": "2026-12-30",
    "fondo_fuente": "Toronto Trust Retorno Total - Clase A",
    "ant": 58.403296,
-   "p30": 57.291555,
-   "f30": "2026-12-02",
+   "p30": 57.233662,
+   "f30": "2026-12-03",
    "panio": 58.648025,
    "fanio": "2026-12-30",
    "fuente": "argentinadatos.com (CAFCI)",
@@ -665,8 +667,8 @@
    "fecha": "2026-12-30",
    "fondo_fuente": "IOL Dólar Ahorro Plus - Clase C",
    "ant": 1.108401,
-   "p30": 1.096339,
-   "f30": "2026-12-02",
+   "p30": 1.096836,
+   "f30": "2026-12-03",
    "panio": 1.108474,
    "fanio": "2026-12-30",
    "fuente": "argentinadatos.com (CAFCI)",
@@ -678,8 +680,8 @@
    "fecha": "2026-12-30",
    "fondo_fuente": "Premier Performance Dólares - Clase B",
    "ant": 1.688199,
-   "p30": 1.574556,
-   "f30": "2026-12-02",
+   "p30": 1.583523,
+   "f30": "2026-12-03",
    "panio": 1.697292,
    "fanio": "2026-12-30",
    "fuente": "argentinadatos.com (CAFCI)",
@@ -689,7 +691,7 @@
  "fundamentos": {
   "ADBE": {
    "fuente": "Yahoo Finance",
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -705,14 +707,14 @@
    "roe": 61.9,
    "yahoo_pe_ltm": 11.07,
    "yahoo_ev_ebitda": 7.73,
-   "eps_ntm": 28.2929,
-   "pe_ntm": 7.15,
+   "eps_ntm": 28.3005,
+   "pe_ntm": 7.14,
    "div_yield": 0.0,
    "prox_balance": "2027-03-11"
   },
   "AMD": {
    "fuente": "Yahoo Finance",
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -728,14 +730,14 @@
    "roe": 11.1,
    "yahoo_pe_ltm": 99.65,
    "yahoo_ev_ebitda": 68.05,
-   "eps_ntm": 8.225,
-   "pe_ntm": 56.7,
+   "eps_ntm": 8.2512,
+   "pe_ntm": 56.52,
    "div_yield": 0.0,
    "prox_balance": "2027-02-02"
   },
   "AMZN": {
    "fuente": "Yahoo Finance",
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -749,16 +751,16 @@
    "ev_ebitda": 16.75,
    "pvl": 4.76,
    "roe": 22.0,
-   "yahoo_pe_ltm": 21.81,
+   "yahoo_pe_ltm": 21.83,
    "yahoo_ev_ebitda": 16.93,
-   "eps_ntm": 12.7923,
-   "pe_ntm": 21.11,
+   "eps_ntm": 12.7866,
+   "pe_ntm": 21.12,
    "div_yield": 0.0,
    "prox_balance": "2027-02-04"
   },
   "AXP": {
    "fuente": "Yahoo Finance",
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -773,14 +775,14 @@
    "roe": 33.8,
    "yahoo_pe_ltm": 16.83,
    "yahoo_ev_ebitda": null,
-   "eps_ntm": 18.4049,
+   "eps_ntm": 18.4098,
    "pe_ntm": 16.23,
-   "div_yield": 1.23,
+   "div_yield": 0.95,
    "prox_balance": "2027-01-29"
   },
   "BABA": {
    "fuente": "Yahoo Finance",
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "avisos": [
     "P/E NTM: el consenso de Yahoo viene en CNY; se convirtió"
    ],
@@ -790,22 +792,22 @@
    "ebitda_metodo": "resultado operativo + amortizaciones (4 trimestres)",
    "base_ltm": "LTM (4 trimestres)",
    "mcap_metodo": "Yahoo",
-   "mcap_balance": 1361560753019.789,
-   "fx_balance": 6.654300212860107,
-   "pe_ltm": 11.65,
-   "ev_ebitda": 17.38,
+   "mcap_balance": 1363750067873.3281,
+   "fx_balance": 6.664999961853027,
+   "pe_ltm": 11.67,
+   "ev_ebitda": 17.41,
    "pvl": 1.16,
    "roe": 9.9,
    "yahoo_pe_ltm": 12.21,
    "yahoo_ev_ebitda": 0.78,
-   "eps_ntm": 56.1803,
+   "eps_ntm": 56.2298,
    "pe_ntm": 9.74,
    "div_yield": 1.28,
    "prox_balance": "2027-02-17"
   },
   "BBD": {
    "fuente": "Yahoo Finance",
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "BRL",
@@ -813,10 +815,10 @@
    "ebitda_metodo": "EBITDA de Yahoo",
    "base_ltm": "LTM (4 trimestres)",
    "mcap_metodo": "Yahoo",
-   "mcap_balance": 155102030075.75977,
-   "fx_balance": 5.716599941253662,
-   "pe_ltm": 11.28,
-   "pvl": 0.8,
+   "mcap_balance": 154798154488.63477,
+   "fx_balance": 5.705399990081787,
+   "pe_ltm": 11.26,
+   "pvl": 0.79,
    "roe": 7.0,
    "yahoo_pe_ltm": 5.4,
    "yahoo_ev_ebitda": null,
@@ -827,7 +829,7 @@
   },
   "BMA": {
    "fuente": "Yahoo Finance",
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "avisos": [
     "P/E NTM: el consenso de Yahoo viene en ARS; se convirtió"
    ],
@@ -846,14 +848,14 @@
    "roe": 8.1,
    "yahoo_pe_ltm": 9.45,
    "yahoo_ev_ebitda": null,
-   "eps_ntm": 10048.8573,
-   "pe_ntm": 10.16,
+   "eps_ntm": 10058.9155,
+   "pe_ntm": 10.15,
    "div_yield": 5.4,
    "prox_balance": "2027-02-24"
   },
   "BRK-B": {
    "fuente": "Yahoo Finance",
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -869,14 +871,14 @@
    "roe": 10.1,
    "yahoo_pe_ltm": 16.43,
    "yahoo_ev_ebitda": -2.04,
-   "eps_ntm": 22.7259,
+   "eps_ntm": 22.7261,
    "pe_ntm": 25.83,
    "div_yield": 0.0,
    "prox_balance": "2027-03-01"
   },
   "CRESY": {
    "fuente": "Yahoo Finance",
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "avisos": [
     "P/E NTM sin dato confiable en Yahoo: verificar en TIKR"
    ],
@@ -896,14 +898,14 @@
    "roe": 10.1,
    "yahoo_pe_ltm": 6.01,
    "yahoo_ev_ebitda": 12.51,
-   "eps_ntm": 0.1653,
+   "eps_ntm": 0.1654,
    "pe_ntm": null,
    "div_yield": 9.1,
    "prox_balance": "2027-02-10"
   },
   "FINV": {
    "fuente": "Yahoo Finance",
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "avisos": [
     "P/E NTM: el consenso de Yahoo viene en CNY; se convirtió"
    ],
@@ -913,21 +915,21 @@
    "ebitda_metodo": "EBITDA de Yahoo",
    "base_ltm": "LTM (Yahoo)",
    "mcap_metodo": "Yahoo",
-   "mcap_balance": 4367492132.150482,
-   "fx_balance": 6.654300212860107,
+   "mcap_balance": 4374514819.442566,
+   "fx_balance": 6.664999961853027,
    "pe_ltm": 2.94,
    "pvl": 0.26,
    "roe": 8.9,
    "yahoo_pe_ltm": 3.23,
    "yahoo_ev_ebitda": -1.14,
-   "eps_ntm": 6.2444,
-   "pe_ntm": 2.96,
+   "eps_ntm": 6.2386,
+   "pe_ntm": 2.97,
    "div_yield": 11.01,
    "prox_balance": "2027-03-22"
   },
   "GGAL": {
    "fuente": "Yahoo Finance",
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "ARS",
@@ -944,14 +946,14 @@
    "roe": 4.7,
    "yahoo_pe_ltm": 16.27,
    "yahoo_ev_ebitda": null,
-   "eps_ntm": 3.5306,
-   "pe_ntm": 8.8,
+   "eps_ntm": 3.5373,
+   "pe_ntm": 8.78,
    "div_yield": 4.48,
    "prox_balance": "2027-03-03"
   },
   "GOOGL": {
    "fuente": "Yahoo Finance",
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -965,16 +967,16 @@
    "ev_ebitda": 18.03,
    "pvl": 5.24,
    "roe": 35.7,
-   "yahoo_pe_ltm": 14.7,
+   "yahoo_pe_ltm": 14.69,
    "yahoo_ev_ebitda": 18.12,
-   "eps_ntm": 19.5209,
-   "pe_ntm": 14.41,
+   "eps_ntm": 19.5082,
+   "pe_ntm": 14.42,
    "div_yield": 0.31,
    "prox_balance": "2027-02-03"
   },
   "IRS": {
    "fuente": "Yahoo Finance",
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "avisos": [
     "P/E NTM sin dato confiable en Yahoo: verificar en TIKR"
    ],
@@ -994,14 +996,14 @@
    "roe": 8.1,
    "yahoo_pe_ltm": 6.66,
    "yahoo_ev_ebitda": 3.17,
-   "eps_ntm": 0.1649,
+   "eps_ntm": 0.165,
    "pe_ntm": null,
    "div_yield": 0.0,
    "prox_balance": "2027-02-03"
   },
   "MELI": {
    "fuente": "Yahoo Finance",
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -1015,16 +1017,16 @@
    "ev_ebitda": 21.3,
    "pvl": 9.14,
    "roe": 23.0,
-   "yahoo_pe_ltm": 39.34,
+   "yahoo_pe_ltm": 39.02,
    "yahoo_ev_ebitda": 21.25,
-   "eps_ntm": 36.6301,
-   "pe_ntm": 40.37,
+   "eps_ntm": 36.6713,
+   "pe_ntm": 40.33,
    "div_yield": 0.0,
    "prox_balance": "2027-02-25"
   },
   "META": {
    "fuente": "Yahoo Finance",
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -1040,14 +1042,14 @@
    "roe": 27.6,
    "yahoo_pe_ltm": 23.99,
    "yahoo_ev_ebitda": 15.75,
-   "eps_ntm": 29.0116,
-   "pe_ntm": 24.24,
+   "eps_ntm": 29.0244,
+   "pe_ntm": 24.23,
    "div_yield": 0.3,
    "prox_balance": "2027-01-27"
   },
   "MSFT": {
    "fuente": "Yahoo Finance",
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -1063,14 +1065,14 @@
    "roe": 30.3,
    "yahoo_pe_ltm": 23.87,
    "yahoo_ev_ebitda": 16.85,
-   "eps_ntm": 22.2062,
-   "pe_ntm": 20.59,
+   "eps_ntm": 22.2177,
+   "pe_ntm": 20.58,
    "div_yield": 0.81,
    "prox_balance": "2027-01-27"
   },
   "NVDA": {
    "fuente": "Yahoo Finance",
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -1086,14 +1088,14 @@
    "roe": 98.8,
    "yahoo_pe_ltm": 14.48,
    "yahoo_ev_ebitda": 13.15,
-   "eps_ntm": 16.1812,
-   "pe_ntm": 8.33,
+   "eps_ntm": 16.2003,
+   "pe_ntm": 8.32,
    "div_yield": 0.56,
    "prox_balance": "2027-02-24"
   },
   "ONON": {
    "fuente": "Yahoo Finance",
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "CHF",
@@ -1109,14 +1111,14 @@
    "roe": 20.2,
    "yahoo_pe_ltm": 17.03,
    "yahoo_ev_ebitda": 29.08,
-   "eps_ntm": 1.5012,
-   "pe_ntm": 18.61,
+   "eps_ntm": 1.5017,
+   "pe_ntm": 18.6,
    "div_yield": 0.0,
    "prox_balance": "2027-03-02"
   },
   "PAM": {
    "fuente": "Yahoo Finance",
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -1133,14 +1135,14 @@
    "roe": 16.4,
    "yahoo_pe_ltm": 5.73,
    "yahoo_ev_ebitda": 5.81,
-   "eps_ntm": 12.1814,
+   "eps_ntm": 12.1811,
    "pe_ntm": 5.88,
    "div_yield": 0.0,
    "prox_balance": "2027-02-24"
   },
   "RIO": {
    "fuente": "Yahoo Finance",
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -1156,14 +1158,14 @@
    "roe": 18.5,
    "yahoo_pe_ltm": 10.53,
    "yahoo_ev_ebitda": 6.37,
-   "eps_ntm": 8.265,
+   "eps_ntm": 8.2642,
    "pe_ntm": 9.4,
    "div_yield": 5.98,
    "prox_balance": "2027-02-18"
   },
   "SFM": {
    "fuente": "Yahoo Finance",
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -1179,14 +1181,14 @@
    "roe": 32.4,
    "yahoo_pe_ltm": 9.26,
    "yahoo_ev_ebitda": 7.67,
-   "eps_ntm": 4.9158,
+   "eps_ntm": 4.9138,
    "pe_ntm": 9.86,
    "div_yield": 0.0,
    "prox_balance": "2027-02-17"
   },
   "T": {
    "fuente": "Yahoo Finance",
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -1202,14 +1204,14 @@
    "roe": 12.2,
    "yahoo_pe_ltm": 12.98,
    "yahoo_ev_ebitda": 7.65,
-   "eps_ntm": 2.4025,
+   "eps_ntm": 2.403,
    "pe_ntm": 10.1,
    "div_yield": 4.58,
    "prox_balance": "2027-01-27"
   },
   "TGNO4.BA": {
    "fuente": "Yahoo Finance",
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "avisos": [
     "estimaciones: 'avg'"
    ],
@@ -1231,7 +1233,7 @@
   },
   "TSM": {
    "fuente": "Yahoo Finance",
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "TWD",
@@ -1247,14 +1249,14 @@
    "roe": 36.1,
    "yahoo_pe_ltm": 21.98,
    "yahoo_ev_ebitda": 3.1,
-   "eps_ntm": 17.5148,
-   "pe_ntm": 19.36,
+   "eps_ntm": 17.531,
+   "pe_ntm": 19.34,
    "div_yield": 1.2,
    "prox_balance": "2027-01-14"
   },
   "V": {
    "fuente": "Yahoo Finance",
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "avisos": [],
    "moneda_cot": "USD",
    "moneda_balance": "USD",
@@ -1268,16 +1270,16 @@
    "ev_ebitda": 26.14,
    "pvl": 22.74,
    "roe": 65.2,
-   "yahoo_pe_ltm": 35.25,
+   "yahoo_pe_ltm": 34.88,
    "yahoo_ev_ebitda": 25.27,
-   "eps_ntm": 15.5812,
-   "pe_ntm": 27.87,
+   "eps_ntm": 15.587,
+   "pe_ntm": 27.86,
    "div_yield": 0.64,
    "prox_balance": "2027-01-26"
   },
   "VIST": {
    "fuente": "Yahoo Finance",
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "avisos": [
     "P/E NTM: el consenso de Yahoo viene en MXN; se convirtió"
    ],
@@ -1287,7 +1289,7 @@
    "ebitda_metodo": "resultado operativo + amortizaciones (4 trimestres)",
    "base_ltm": "LTM (4 trimestres)",
    "mcap_metodo": "Yahoo",
-   "mcap_balance": 5737616896.0,
+   "mcap_balance": 5736045056.0,
    "fx_balance": 1.0,
    "pe_ltm": 6.96,
    "ev_ebitda": 3.46,
@@ -1295,14 +1297,14 @@
    "roe": 23.1,
    "yahoo_pe_ltm": 7.39,
    "yahoo_ev_ebitda": 3.52,
-   "eps_ntm": 191.8122,
+   "eps_ntm": 191.8447,
    "pe_ntm": 5.47,
    "div_yield": 0.0,
    "prox_balance": "2027-03-03"
   },
   "YPF": {
    "fuente": "Yahoo Finance",
-   "fecha": "2027-01-01",
+   "fecha": "2027-01-02",
    "avisos": [
     "ratio del ADR: la cotización indica 1 ADR = 10 acciones (cargado 1); se usa 10",
     "Yahoo informa el balance en ARS pero las cifras están en USD: se corrige"
@@ -1321,10 +1323,10 @@
    "ev_ebitda": 2.74,
    "pvl": 1.1,
    "roe": 15.5,
-   "yahoo_pe_ltm": 7.05,
+   "yahoo_pe_ltm": 7.07,
    "yahoo_ev_ebitda": 1.0,
-   "eps_ntm": 7.8329,
-   "pe_ntm": 4.9,
+   "eps_ntm": 7.8276,
+   "pe_ntm": 4.91,
    "div_yield": 0.0,
    "prox_balance": "2027-02-11"
   },
@@ -1337,108 +1339,108 @@
   }
  },
  "betas": {
-  "META": {
-   "beta": 1.24,
-   "meses": 59
-  },
-  "TSM": {
-   "beta": 1.53,
-   "meses": 59
-  },
-  "CRESY": {
-   "beta": 0.78,
-   "meses": 59
-  },
-  "T": {
-   "beta": 0.26,
-   "meses": 59
-  },
-  "AXP": {
-   "beta": 1.15,
-   "meses": 59
-  },
-  "GGAL": {
-   "beta": 1.37,
-   "meses": 59
-  },
-  "BRK-B": {
-   "beta": 0.57,
-   "meses": 59
-  },
-  "ONON": {
-   "beta": 2.04,
-   "meses": 59
-  },
-  "SFM": {
-   "beta": 0.74,
-   "meses": 59
-  },
-  "PAM": {
-   "beta": 0.88,
-   "meses": 59
-  },
-  "RIO": {
-   "beta": 0.7,
-   "meses": 59
-  },
-  "NVDA": {
-   "beta": 2.37,
-   "meses": 59
-  },
-  "FINV": {
-   "beta": 0.3,
-   "meses": 59
-  },
-  "BMA": {
-   "beta": 1.55,
-   "meses": 59
-  },
   "YPF": {
    "beta": 1.49,
-   "meses": 59
-  },
-  "IRS": {
-   "beta": 1.39,
-   "meses": 59
-  },
-  "BABA": {
-   "beta": 0.53,
    "meses": 59
   },
   "V": {
    "beta": 0.79,
    "meses": 59
   },
-  "BBD": {
-   "beta": 0.79,
+  "AMD": {
+   "beta": 2.57,
    "meses": 59
   },
-  "MSFT": {
-   "beta": 1.07,
+  "META": {
+   "beta": 1.24,
    "meses": 59
   },
-  "VIST": {
-   "beta": 0.74,
-   "meses": 59
-  },
-  "ADBE": {
-   "beta": 1.48,
+  "BMA": {
+   "beta": 1.55,
    "meses": 59
   },
   "AMZN": {
    "beta": 1.47,
    "meses": 59
   },
-  "MELI": {
-   "beta": 1.33,
+  "ONON": {
+   "beta": 2.04,
+   "meses": 59
+  },
+  "CRESY": {
+   "beta": 0.78,
+   "meses": 59
+  },
+  "BRK-B": {
+   "beta": 0.57,
+   "meses": 59
+  },
+  "NVDA": {
+   "beta": 2.37,
+   "meses": 59
+  },
+  "VIST": {
+   "beta": 0.74,
+   "meses": 59
+  },
+  "MSFT": {
+   "beta": 1.07,
+   "meses": 59
+  },
+  "BBD": {
+   "beta": 0.79,
    "meses": 59
   },
   "GOOGL": {
    "beta": 1.21,
    "meses": 59
   },
-  "AMD": {
-   "beta": 2.57,
+  "FINV": {
+   "beta": 0.3,
+   "meses": 59
+  },
+  "BABA": {
+   "beta": 0.53,
+   "meses": 59
+  },
+  "IRS": {
+   "beta": 1.39,
+   "meses": 59
+  },
+  "AXP": {
+   "beta": 1.15,
+   "meses": 59
+  },
+  "RIO": {
+   "beta": 0.7,
+   "meses": 59
+  },
+  "PAM": {
+   "beta": 0.88,
+   "meses": 59
+  },
+  "MELI": {
+   "beta": 1.33,
+   "meses": 59
+  },
+  "TSM": {
+   "beta": 1.53,
+   "meses": 59
+  },
+  "GGAL": {
+   "beta": 1.37,
+   "meses": 59
+  },
+  "SFM": {
+   "beta": 0.74,
+   "meses": 59
+  },
+  "T": {
+   "beta": 0.26,
+   "meses": 59
+  },
+  "ADBE": {
+   "beta": 1.48,
    "meses": 59
   }
  },
@@ -1631,14 +1633,15 @@
    ]
   },
   "BMA": {
-   "fecha": "2026-11-26",
+   "fecha": "2027-01-02",
    "fuente": "TIKR (SEGUIMIENTO NIVELES)",
-   "precio": 50.35,
-   "pe_ltm": 12.48,
-   "pe_ntm": 6.12,
+   "precio": 58.32,
+   "pe_ltm": 11.14,
+   "pe_ntm": 7.62,
    "ev_ebitda": null,
    "usar": [
-    "pe_ltm"
+    "pe_ltm",
+    "pe_ntm"
    ],
    "nota": "P/E LTM de TIKR dividido por el ratio del ADR (TIKR lo informa por acción ordinaria)."
   },
@@ -1683,5 +1686,16 @@
  },
  "manual": {},
  "avisos": [],
- "diagnostico": {}
+ "diagnostico": {
+  "formato_historia": {
+   "date": "2026-12-30",
+   "o": "10190.0",
+   "h": "10440.0",
+   "l": "10040.0",
+   "c": "10190.0",
+   "v": "139476.0",
+   "dr": "-0.0078",
+   "sa": "0.4691"
+  }
+ }
 }
