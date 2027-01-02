@@ -1,5 +1,5 @@
 {
- "actualizado": "2027-01-02T11:33-03:00",
+ "actualizado": "2027-01-02T11:42-03:00",
  "empresas": {
   "ADBE": {
    "fuente": "Yahoo Finance",
@@ -644,108 +644,108 @@
   }
  },
  "betas": {
-  "YPF": {
-   "beta": 1.49,
-   "meses": 59
-  },
-  "V": {
-   "beta": 0.79,
-   "meses": 59
-  },
-  "AMD": {
-   "beta": 2.57,
-   "meses": 59
-  },
-  "META": {
-   "beta": 1.24,
-   "meses": 59
-  },
-  "BMA": {
-   "beta": 1.55,
-   "meses": 59
-  },
-  "AMZN": {
-   "beta": 1.47,
-   "meses": 59
-  },
-  "ONON": {
-   "beta": 2.04,
-   "meses": 59
-  },
-  "CRESY": {
-   "beta": 0.78,
-   "meses": 59
-  },
-  "BRK-B": {
-   "beta": 0.57,
-   "meses": 59
-  },
-  "NVDA": {
-   "beta": 2.37,
+  "GGAL": {
+   "beta": 1.37,
    "meses": 59
   },
   "VIST": {
    "beta": 0.74,
    "meses": 59
   },
-  "MSFT": {
-   "beta": 1.07,
-   "meses": 59
-  },
-  "BBD": {
-   "beta": 0.79,
-   "meses": 59
-  },
-  "GOOGL": {
-   "beta": 1.21,
-   "meses": 59
-  },
-  "FINV": {
-   "beta": 0.3,
-   "meses": 59
-  },
-  "BABA": {
-   "beta": 0.53,
-   "meses": 59
-  },
-  "IRS": {
-   "beta": 1.39,
-   "meses": 59
-  },
-  "AXP": {
-   "beta": 1.15,
-   "meses": 59
-  },
-  "RIO": {
-   "beta": 0.7,
-   "meses": 59
-  },
-  "PAM": {
-   "beta": 0.88,
-   "meses": 59
-  },
-  "MELI": {
-   "beta": 1.33,
+  "META": {
+   "beta": 1.24,
    "meses": 59
   },
   "TSM": {
    "beta": 1.53,
    "meses": 59
   },
-  "GGAL": {
-   "beta": 1.37,
+  "CRESY": {
+   "beta": 0.78,
    "meses": 59
   },
-  "SFM": {
-   "beta": 0.74,
+  "BMA": {
+   "beta": 1.55,
+   "meses": 59
+  },
+  "NVDA": {
+   "beta": 2.37,
+   "meses": 59
+  },
+  "AMD": {
+   "beta": 2.57,
+   "meses": 59
+  },
+  "MSFT": {
+   "beta": 1.07,
+   "meses": 59
+  },
+  "V": {
+   "beta": 0.79,
    "meses": 59
   },
   "T": {
    "beta": 0.26,
    "meses": 59
   },
+  "SFM": {
+   "beta": 0.74,
+   "meses": 59
+  },
+  "MELI": {
+   "beta": 1.33,
+   "meses": 59
+  },
+  "AXP": {
+   "beta": 1.15,
+   "meses": 59
+  },
+  "BABA": {
+   "beta": 0.53,
+   "meses": 59
+  },
+  "PAM": {
+   "beta": 0.88,
+   "meses": 59
+  },
   "ADBE": {
    "beta": 1.48,
+   "meses": 59
+  },
+  "AMZN": {
+   "beta": 1.47,
+   "meses": 59
+  },
+  "GOOGL": {
+   "beta": 1.21,
+   "meses": 59
+  },
+  "RIO": {
+   "beta": 0.7,
+   "meses": 59
+  },
+  "IRS": {
+   "beta": 1.39,
+   "meses": 59
+  },
+  "BBD": {
+   "beta": 0.79,
+   "meses": 59
+  },
+  "ONON": {
+   "beta": 2.04,
+   "meses": 59
+  },
+  "YPF": {
+   "beta": 1.49,
+   "meses": 59
+  },
+  "FINV": {
+   "beta": 0.3,
+   "meses": 59
+  },
+  "BRK-B": {
+   "beta": 0.57,
    "meses": 59
   }
  }
