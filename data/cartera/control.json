@@ -189,14 +189,15 @@
    ]
   },
   "BMA": {
-   "fecha": "2026-11-26",
+   "fecha": "2027-01-02",
    "fuente": "TIKR (SEGUIMIENTO NIVELES)",
-   "precio": 50.35,
-   "pe_ltm": 12.48,
-   "pe_ntm": 6.12,
+   "precio": 58.32,
+   "pe_ltm": 11.14,
+   "pe_ntm": 7.62,
    "ev_ebitda": null,
    "usar": [
-    "pe_ltm"
+    "pe_ltm",
+    "pe_ntm"
    ],
    "nota": "P/E LTM de TIKR dividido por el ratio del ADR (TIKR lo informa por acción ordinaria)."
   },
