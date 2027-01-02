@@ -167,12 +167,12 @@
    "nota": "P/E LTM de TIKR dividido por el ratio del ADR (TIKR lo informa por acción ordinaria)."
   },
   "VIST": {
-   "fecha": "2026-11-26",
+   "fecha": "2027-01-02",
    "fuente": "TIKR (SEGUIMIENTO NIVELES)",
-   "precio": 50.16,
-   "pe_ltm": 7.01,
-   "pe_ntm": 3.23,
-   "ev_ebitda": 3.32,
+   "precio": 52.39,
+   "pe_ltm": 7.32,
+   "pe_ntm": 5.22,
+   "ev_ebitda": 3.38,
    "usar": [
     "pe_ntm"
    ]
