@@ -1,5 +1,5 @@
 {
- "actualizado": "2027-01-01T19:57-03:00",
+ "actualizado": "2027-01-01T22:22-03:00",
  "items": {
   "cobre": {
    "nombre": "Cobre",
@@ -2951,7 +2951,7 @@
     1667.5
    ],
    "compra": 1641.4,
-   "actualizado": "2027-01-01T21:02:00.000Z"
+   "actualizado": "2027-01-02T01:07:00.000Z"
   },
   "ccl": {
    "nombre": "Dólar CCL",
@@ -3089,7 +3089,7 @@
     1750.6
    ],
    "compra": 1742.2,
-   "actualizado": "2027-01-01T21:02:00.000Z"
+   "actualizado": "2027-01-02T01:07:00.000Z"
   },
   "mayorista": {
    "nombre": "Dólar mayorista",
@@ -4361,6 +4361,6 @@
  },
  "errores": [
   "IPSA: Yahoo no tiene el índice actualizado con ningún código conocido; se muestra el ETF ECH (en US$)",
-  "Yahoo no trajo la rueda del 25/12 para eurusd, usdbrl, usdclp: se usa el último precio guardado de esa rueda"
+  "Yahoo no trajo la rueda del 25/12, 01/01 para eurusd, usdbrl, usdclp: se usa el último precio guardado de esa rueda"
  ]
 }
